@@ -27,7 +27,7 @@ class Settings(BaseSettings):
 
     # Core Application Settings
     APP_NAME: str = "ODIN Operations"
-    APP_VERSION: str = "0.1.0"
+    APP_VERSION: str = "0.1.1"
     APP_ENV: str = "development"
     LOG_LEVEL: str = "INFO"
     HOST: str = "127.0.0.1"

@@ -1,7 +1,7 @@
 <p align="center"><img src="packaging/macos/icon_1024.png" width="180" alt="ODIN Operations icon"></p>
 
 # ODIN Operations™
-### Open-source OSINT analytics workstation · Community Edition v0.1
+### Open-source OSINT analytics workstation · Community Edition v0.1.1
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11+%20(tested%203.14)-blue.svg)](https://python.org)
@@ -18,13 +18,26 @@ A free, modular, evidence-based research workstation for analysing public-source
 
 **Ready to use out of the box:** no login, no account, no internet, no sample projects. Open it and create your first investigation.
 
+## Screenshots
+
+<p align="center"><img src="docs/screenshots/01-home.png" alt="Home: evidence-first workflow and active investigation summary" width="100%"></p>
+
+| | |
+|---|---|
+| <img src="docs/screenshots/02-workspace.png" alt="Investigation workspace"><br>**Workspace:** evidence dossier, analytical canvas and inspector for one case | <img src="docs/screenshots/04-networks.png" alt="Network analysis"><br>**Networks:** accounts, hashtags and domains linked by co-occurrence, with communities |
+| <img src="docs/screenshots/03-narratives.png" alt="Narrative lifecycle"><br>**Narratives:** lifecycle by publication date, platform mix and stance | <img src="docs/screenshots/05-propagation.png" alt="Cross-platform propagation"><br>**Propagation:** first-observed platform and inferred cross-platform links |
+| <img src="docs/screenshots/06-integrity.png" alt="Information integrity analysis"><br>**Integrity:** claims, framing, cross-language, provenance, attribution, audience | <img src="docs/screenshots/07-evidence.png" alt="Evidence registry"><br>**Evidence:** tokens bound to verbatim excerpts and SHA-256 content hashes |
+| <img src="docs/screenshots/08-reports.png" alt="Reports"><br>**Reports:** analyst report and executive brief with data-scope disclosure | <img src="docs/screenshots/09-investigations-light.png" alt="Investigations in light theme"><br>**Investigations** (light theme): findings, validation and hypotheses |
+
+<sub>Screenshots use the built-in synthetic demo dataset (`scripts/seed_demo_data.py`). All names, accounts and events are generated, not real.</sub>
+
 > **Status:** community beta. Not production software. Analytic indicators are **not validated on real data**; read [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) before relying on any output.
 
 ---
 
 ## Install on a Mac (easiest)
 
-1. Download `ODIN-Operations-0.1.0-arm64.dmg` from the Releases page.
+1. Download `ODIN-Operations-0.1.1-arm64.dmg` from the Releases page.
 2. Open it and drag **ODIN Operations** into **Applications**.
 3. First launch only: right-click the app, choose **Open**, then **Open** again. The app is free, so it isn't signed with a paid Apple Developer ID.
 
