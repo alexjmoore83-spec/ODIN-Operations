@@ -1,0 +1,1216 @@
+{
+  "version": "frames-lexicons-v1",
+  "description": "Lexical cues per language per detector-supported, sentence-scope category. A cue match is a weak, explainable signal for analyst review, never proof. Cues must not contain country, party, leader or ideology names (enforced by tests). 'type': 'phrase' (literal, whitespace-flexible, apostrophe-flexible) or 'regex' (Python re, compiled with IGNORECASE; bounded quantifiers only). 'weight': 1 (weak / single word) or 2 (discriminative multi-word). Optional 'unless': regex; if it matches the same sentence the cue is ignored (used to suppress sourced statistics and named authorities). Language '_any' holds language-independent cues applied to every language.",
+  "languages": ["en", "fr", "es", "pt", "de", "tr", "ru", "uk", "ar", "fa", "ur", "hi", "zh"],
+  "context_markers": {
+    "reporting": {
+      "en": "\\b(?:said|says|told|stated|claimed|wrote|according to|quoted|declared|tweeted|posted)\\b",
+      "fr": "\\b(?:selon|a déclaré|a dit|affirme|a affirmé|a écrit|d['’]après)\\b",
+      "es": "\\b(?:según|dijo|afirmó|declaró|escribió|aseguró)\\b",
+      "pt": "\\b(?:segundo|disse|afirmou|declarou|de acordo com|escreveu)\\b",
+      "de": "\\b(?:sagte|sagt|laut|zufolge|erklärte|schrieb|behauptete)\\b",
+      "tr": "(?:dedi|göre|açıkladı|ifade etti|iddia etti|yazdı)",
+      "ru": "(?:по словам|заявил\\w*|сказал\\w*|сообщил\\w*|написал\\w*|утверждает)",
+      "uk": "(?:за словами|заявив|заявила|сказав|сказала|повідомив|написав)",
+      "ar": "(?:حسب|بحسب|قال|قالت|وفقا|وفقاً|صرح|صرّح|أضاف|كتب)",
+      "fa": "(?:به گفته|گفت|اظهار کرد|اعلام کرد|نوشت)",
+      "ur": "(?:کے مطابق|نے کہا|کہا کہ|نے لکھا)",
+      "hi": "(?:के अनुसार|ने कहा|कहा कि|ने लिखा)",
+      "zh": "(?:据|據|表示|称|稱|说|說|指出|写道|寫道)"
+    },
+    "distancing": {
+      "en": "\\b(?:no evidence|falsely (?:claim|claimed|claims|say|said|suggest|suggested)|debunk\\w*|baseless|unfounded|myth that|it is (?:false|not true) that|fact-?check\\w*|conspiracy theor(?:y|ies|ist|ists))\\b",
+      "fr": "(?:aucune preuve|faussement|démenti\\w*|infondé\\w*|sans fondement|théories? du complot|fact-check\\w*)",
+      "es": "(?:ninguna prueba|sin pruebas|falsamente|desmentid[oa]s?|infundad[oa]s?|teorías? de la conspiración|teorías conspirativas|bulo)",
+      "pt": "(?:nenhuma prova|sem provas|falsamente|desmentid[oa]s?|infundad[oa]s?|teorias? da conspiração)",
+      "de": "(?:keine belege|keine beweise|fälschlich\\w*|widerlegt|haltlos\\w*|verschwörungstheorie\\w*|verschwörungsmythe\\w*)",
+      "tr": "(?:kanıt yok|asılsız|yalanlandı|komplo teorisi|doğru değil)",
+      "ru": "(?:нет доказательств|без доказательств|ложно|опроверг\\w*|безосновательн\\w*|теори\\w* заговора)",
+      "uk": "(?:немає доказів|без доказів|спростува\\w*|безпідставн\\w*|теорі\\w* змови)",
+      "ar": "(?:لا دليل|دون دليل|بلا دليل|زورا|زوراً|عار عن الصحة|لا أساس له|نظرية المؤامرة|نظريات المؤامرة)",
+      "fa": "(?:هیچ مدرکی|بدون مدرک|بی[\\u200c ]?اساس|تکذیب|نظریه توطئه|تئوری توطئه)",
+      "ur": "(?:کوئی ثبوت نہیں|بے بنیاد|تردید|سازشی نظریہ)",
+      "hi": "(?:कोई सबूत नहीं|निराधार|बेबुनियाद|खंडन|षड्यंत्र सिद्धांत)",
+      "zh": "(?:没有证据|沒有證據|毫无根据|毫無根據|谣言|謠言|辟谣|闢謠|阴谋论|陰謀論|不实|不實)"
+    },
+    "satire_labels": {
+      "en": ["satire", "parody"],
+      "fr": ["satire", "parodie"],
+      "es": ["sátira", "parodia"],
+      "pt": ["sátira", "paródia"],
+      "de": ["satire", "parodie"],
+      "tr": ["hiciv", "parodi"],
+      "ru": ["сатира", "пародия"],
+      "uk": ["сатира", "пародія"],
+      "ar": ["ساخر", "سخرية"],
+      "fa": ["طنز"],
+      "ur": ["طنز"],
+      "hi": ["व्यंग्य"],
+      "zh": ["讽刺", "諷刺", "恶搞", "惡搞"]
+    }
+  },
+  "cues": {
+    "_any": {
+      "urgency_call_to_action": [
+        {"pattern": "(?:\\U0001F6A8|\\u203C\\uFE0F?|\\u26A0\\uFE0F?){2,}", "type": "regex", "weight": 1, "note": "repeats alarm emoji to signal urgency"}
+      ]
+    },
+    "en": {
+      "fear_appeal": [
+        {"pattern": "\\byour (?:children|kids|family|families) (?:will|could|may) (?:be|die|suffer|never)\\b", "type": "regex", "weight": 2, "note": "warns that the reader's own family will be harmed"},
+        {"pattern": "you will be next", "type": "phrase", "weight": 2, "note": "warns the reader that they personally will be harmed next"},
+        {"pattern": "\\b(?:nobody|no one|no-one) is safe\\b", "type": "regex", "weight": 2, "note": "asserts universal, unspecific danger"},
+        {"pattern": "\\b(?:terrifying|horrifying) (?:truth|reality)\\b", "type": "regex", "weight": 2, "note": "dramatises a claim as a frightening revelation"},
+        {"pattern": "\\bthink of your (?:children|kids|family)\\b", "type": "regex", "weight": 2, "note": "appeals to protect one's family as a persuasive lever"},
+        {"pattern": "be very afraid", "type": "phrase", "weight": 2, "note": "explicitly instructs the audience to be afraid"},
+        {"pattern": "\\bcould (?:kill|wipe out) (?:us all|millions|everyone)\\b", "type": "regex", "weight": 2, "note": "asserts catastrophic harm to everyone"},
+        {"pattern": "\\bliv(?:e|ing) in fear\\b", "type": "regex", "weight": 1, "note": "describes living in fear (also common in neutral reporting)"}
+      ],
+      "threat_framing": [
+        {"pattern": "\\bexistential threat\\b", "type": "regex", "weight": 1, "note": "frames something as an existential threat (also used in official risk language)"},
+        {"pattern": "\\b(?:want|wants|plan|plans|plot|plotting|trying|try) to destroy (?:us|our)\\b", "type": "regex", "weight": 2, "note": "attributes an intent to destroy 'us' to an adversary"},
+        {"pattern": "\\bdestroy our (?:way of life|nation|country|culture|values|families|traditions)\\b", "type": "regex", "weight": 2, "note": "frames an adversary as threatening the in-group's existence"},
+        {"pattern": "\\b(?:wipe|erase) us (?:off|from) the map\\b", "type": "regex", "weight": 2, "note": "frames an adversary as seeking annihilation"},
+        {"pattern": "\\b(?:our|the) (?:nation|country|civili[sz]ation|people|culture|homeland) (?:is|are) under (?:attack|siege)\\b", "type": "regex", "weight": 2, "note": "describes the in-group as under siege"},
+        {"pattern": "\\bthreat to our (?:very )?(?:existence|survival|way of life)\\b", "type": "regex", "weight": 2, "note": "frames something as threatening the in-group's survival"},
+        {"pattern": "\\bthey(?:'|’)?re coming for (?:us|you|our)\\b|\\bthey are coming for (?:us|you|our)\\b", "type": "regex", "weight": 2, "note": "portrays an unnamed 'they' as imminently attacking"}
+      ],
+      "blame_assignment": [
+        {"pattern": "\\b(?:it(?:'|’)?s|it is) all (?:their|his|her|your) fault\\b", "type": "regex", "weight": 2, "note": "assigns total blame to one actor"},
+        {"pattern": "\\b(?:solely|entirely|completely|single-?handedly) (?:to blame|responsible)\\b", "type": "regex", "weight": 2, "note": "assigns exclusive responsibility for a complex outcome"},
+        {"pattern": "\\bthe only ones? (?:to blame|responsible)\\b", "type": "regex", "weight": 2, "note": "names a single actor as the only one responsible"},
+        {"pattern": "\\bblood is on (?:their|his|her|your) hands\\b|\\b(?:their|his|her|your) hands are (?:covered in|stained with) blood\\b", "type": "regex", "weight": 2, "note": "assigns moral guilt for deaths"},
+        {"pattern": "\\b(?:they|he|she) (?:caused|created|engineered) (?:this|the) (?:crisis|mess|chaos) (?:on purpose|deliberately|intentionally)\\b", "type": "regex", "weight": 2, "note": "asserts that a crisis was deliberately caused by one actor"},
+        {"pattern": "\\bwe all know who(?:'|’)?s (?:to blame|responsible)\\b|\\bwe all know who is (?:to blame|responsible)\\b", "type": "regex", "weight": 2, "note": "presents blame as self-evident without evidence"}
+      ],
+      "victimization_framing": [
+        {"pattern": "\\b(?:we|us) are the (?:real|true) victims\\b", "type": "regex", "weight": 2, "note": "casts the speaker's group as the true victim"},
+        {"pattern": "\\b(?:the )?(?:whole|entire) world is against us\\b|\\beveryone is against us\\b", "type": "regex", "weight": 2, "note": "presents the in-group as besieged by everyone"},
+        {"pattern": "\\b(?:persecuted|silenced|censored|punished|attacked) (?:just |simply )?for (?:telling|speaking) the truth\\b", "type": "regex", "weight": 2, "note": "frames criticism of the group as persecution for truth-telling"},
+        {"pattern": "\\bthey (?:always )?(?:want|try) to silence us\\b", "type": "regex", "weight": 2, "note": "presents opponents as trying to silence the in-group"},
+        {"pattern": "\\bwe are (?:being )?(?:attacked|targeted|persecuted) (?:simply|just|only) (?:because|for)\\b", "type": "regex", "weight": 2, "note": "claims the group is targeted merely for who it is"}
+      ],
+      "scapegoating": [
+        {"pattern": "\\ball (?:of )?our (?:problems|troubles|misfortunes|woes) (?:are|come|stem)\\b", "type": "regex", "weight": 2, "note": "attributes all of society's problems to a single cause"},
+        {"pattern": "\\b(?:they|these people|those people) are (?:behind|the cause of|responsible for) (?:all|every|everything)\\b", "type": "regex", "weight": 2, "note": "attributes every problem to an unnamed group"},
+        {"pattern": "\\bthe root of all (?:our |the )?(?:evil|problems)\\b", "type": "regex", "weight": 2, "note": "names something as the root of all evil"},
+        {"pattern": "\\bget rid of (?:them|these people|those people) and\\b", "type": "regex", "weight": 2, "note": "implies removing a group would solve problems"},
+        {"pattern": "\\bif it weren(?:'|’)?t for (?:them|these people|those people)\\b", "type": "regex", "weight": 2, "note": "implies a group alone prevents prosperity"},
+        {"pattern": "\\b(?:our|the) problems will (?:disappear|vanish|end) (?:once|when|if)\\b", "type": "regex", "weight": 2, "note": "promises problems vanish once a condition (often removal of a group) is met"}
+      ],
+      "conspiracy_narrative": [
+        {"pattern": "\\bthey don(?:'|’)?t want you to (?:know|see|hear|find out)\\b", "type": "regex", "weight": 2, "note": "implies hidden knowledge suppressed by an unnamed group"},
+        {"pattern": "\\b(?:it(?:'|’)?s|it is|this is) no coincidence\\b|\\bcoincidence\\? i think not\\b", "type": "regex", "weight": 2, "note": "asserts a hidden intentional link between events"},
+        {"pattern": "\\bwhat (?:they|the media|the government) (?:are|is) (?:not telling|hiding from) you\\b", "type": "regex", "weight": 2, "note": "claims information is being deliberately hidden from the reader"},
+        {"pattern": "\\b(?:hidden|secret) (?:agenda|plan|plot)\\b", "type": "regex", "weight": 2, "note": "posits a concealed plan"},
+        {"pattern": "\\bpuppet ?masters?\\b|\\bpull(?:s|ing)? the strings\\b", "type": "regex", "weight": 2, "note": "posits hidden controllers behind visible actors"},
+        {"pattern": "\\b(?:mainstream|corporate) media (?:won(?:'|’)?t|will never|refuses? to) (?:tell|show|report)\\b", "type": "regex", "weight": 2, "note": "claims the media systematically suppresses the truth"},
+        {"pattern": "do your own research", "type": "phrase", "weight": 1, "note": "invites distrust of established sources (also benign advice)"},
+        {"pattern": "open your eyes", "type": "phrase", "weight": 1, "note": "implies the audience is deceived (weak, often figurative)"},
+        {"pattern": "\\bsheeple\\b", "type": "regex", "weight": 1, "note": "derides the public as deceived followers"}
+      ],
+      "false_dilemma": [
+        {"pattern": "\\beither (?:you(?:'|’)?re|you are) with us,? or\\b", "type": "regex", "weight": 2, "note": "reduces positions to 'with us or against us'"},
+        {"pattern": "\\b(?:you(?:'|’)?re|you are) either with (?:us|them)\\b", "type": "regex", "weight": 2, "note": "reduces positions to two camps"},
+        {"pattern": "\\bthere (?:is|are) only two (?:options|choices|sides|ways|paths)\\b", "type": "regex", "weight": 2, "note": "asserts only two options exist"},
+        {"pattern": "\\bthere is no (?:middle ground|third option|third way)\\b", "type": "regex", "weight": 2, "note": "denies that intermediate positions exist"},
+        {"pattern": "\\bthere is no (?:alternative|other choice)\\b", "type": "regex", "weight": 1, "note": "denies alternatives (common in policy speech)"},
+        {"pattern": "\\beither we [^.!?\\n]{1,60}? or (?:we|they|our|the)\\b", "type": "regex", "weight": 2, "note": "frames the situation as a binary 'either we ... or ...'"},
+        {"pattern": "\\bif you(?:'|’)?re not with us,? you(?:'|’)?re (?:against us|with them)\\b|\\bif you are not with us,? you are (?:against us|with them)\\b", "type": "regex", "weight": 2, "note": "treats non-support as opposition"}
+      ],
+      "unsupported_causal_claim": [
+        {"pattern": "\\b(?:this|which|that) (?:just |only |clearly )?proves\\b", "type": "regex", "weight": 1, "note": "asserts that something is proven, without showing the evidence"},
+        {"pattern": "\\bthe only (?:possible )?explanation\\b", "type": "regex", "weight": 2, "note": "excludes alternative explanations"},
+        {"pattern": "\\b(?:clearly|obviously) (?:caused|triggered) by\\b", "type": "regex", "weight": 2, "note": "asserts causation as obvious"},
+        {"pattern": "\\bever since [^.!?\\n]{1,60}? (?:everything|things) (?:has|have) (?:gone|got|gotten) (?:wrong|worse)\\b", "type": "regex", "weight": 2, "note": "infers causation from temporal sequence"},
+        {"pattern": "\\bthe real reason (?:for|behind|why)\\b", "type": "regex", "weight": 1, "note": "asserts a single hidden real cause"},
+        {"pattern": "\\b(?:is|are) (?:the )?proof that\\b", "type": "regex", "weight": 1, "note": "treats an observation as proof"}
+      ],
+      "misleading_statistics": [
+        {"pattern": "\\b\\d{1,3}(?:[.,]\\d+)?\\s?(?:%|percent|per cent) of (?:all )?(?:people|citizens|voters|doctors|scientists|experts|users|households|parents)\\b", "type": "regex", "weight": 1, "note": "gives a population percentage with no source in the sentence", "unless": "(?:according to|survey|poll|study by|data from|source:|report by|census|statistics (?:office|agency|bureau)|\\(\\d{4}\\))"},
+        {"pattern": "\\b100\\s?(?:%|percent) (?:proven|certain|sure|guaranteed|effective|safe)\\b", "type": "regex", "weight": 2, "note": "claims absolute (100%) certainty"},
+        {"pattern": "\\bstatistics (?:prove|show) (?:clearly )?that\\b", "type": "regex", "weight": 1, "note": "invokes statistics without naming them", "unless": "(?:according to|survey|study by|data from|source:|report by|census|\\(\\d{4}\\))"},
+        {"pattern": "\\bthe (?:numbers|figures|data) don(?:'|’)?t lie\\b", "type": "regex", "weight": 2, "note": "presents numbers as beyond question"},
+        {"pattern": "\\b\\d+\\s?(?:times|x) (?:more|less) likely\\b", "type": "regex", "weight": 1, "note": "gives a relative risk with no source in the sentence", "unless": "(?:according to|study|survey|data from|source:|report by|\\(\\d{4}\\))"},
+        {"pattern": "\\b(?:nine out of ten|9 out of 10)\\b", "type": "regex", "weight": 1, "note": "gives a proportion with no source in the sentence", "unless": "(?:according to|survey|poll|study|data from|source:)"},
+        {"pattern": "\\b(?:millions|thousands) (?:of people )?(?:have )?(?:already )?(?:died|been killed|are dying)\\b", "type": "regex", "weight": 1, "note": "asserts mass casualties with no source in the sentence", "unless": "(?:according to|ministry|data from|source:|report by|estimates?|the un\\b|united nations|world health)"}
+      ],
+      "identity_appeal": [
+        {"pattern": "\\b(?:real|true) (?:patriots|citizens|believers)\\b", "type": "regex", "weight": 2, "note": "defines an 'authentic' in-group"},
+        {"pattern": "people like us", "type": "phrase", "weight": 1, "note": "draws an in-group boundary (weak)"},
+        {"pattern": "\\b(?:us|we) (?:vs\\.?|versus|against) (?:them|they)\\b", "type": "regex", "weight": 2, "note": "frames politics as us-versus-them"},
+        {"pattern": "\\benem(?:y|ies) of the people\\b", "type": "regex", "weight": 2, "note": "labels opponents enemies of the people"},
+        {"pattern": "\\benem(?:y|ies) within\\b", "type": "regex", "weight": 2, "note": "labels members of the society as internal enemies"},
+        {"pattern": "\\b(?:they|them) (?:hate|despise) (?:us|our|everything we)\\b", "type": "regex", "weight": 2, "note": "attributes hatred of the in-group to an out-group"},
+        {"pattern": "\\b(?:any|every|no) true [a-z]+ (?:knows|must|would)\\b", "type": "regex", "weight": 2, "note": "makes a position a test of true membership"},
+        {"pattern": "\\bnot one of us\\b", "type": "regex", "weight": 2, "note": "excludes someone from the in-group"}
+      ],
+      "loaded_language": [
+        {"pattern": "\\b(?:traitors?|treacherous)\\b", "type": "regex", "weight": 1, "note": "uses a treason label"},
+        {"pattern": "\\b(?:puppets?|lackeys?|stooges?|lapdogs?)\\b", "type": "regex", "weight": 1, "note": "uses a subordination label"},
+        {"pattern": "\\b(?:vermin|parasites|cockroaches|subhumans?)\\b", "type": "regex", "weight": 1, "note": "uses a dehumanising label"},
+        {"pattern": "\\b(?:criminal|murderous|bloodthirsty|terrorist) (?:regime|gang|junta|clique)\\b", "type": "regex", "weight": 2, "note": "applies a charged criminalising label to a government or group"},
+        {"pattern": "\\bpuppet (?:government|regime|president|leader|parliament)\\b", "type": "regex", "weight": 2, "note": "labels a government a puppet of others"},
+        {"pattern": "\\b(?:sell-?outs?|turncoats?)\\b", "type": "regex", "weight": 1, "note": "uses a betrayal label"},
+        {"pattern": "\\b(?:brainwashed|zombified) (?:masses|followers|people|sheep|crowds)\\b", "type": "regex", "weight": 2, "note": "dismisses people as brainwashed"}
+      ],
+      "appeal_to_authority_unsourced": [
+        {"pattern": "\\b(?:experts|scientists|doctors|economists|analysts|researchers) (?:say|agree|warn|confirm|believe|are warning)\\b", "type": "regex", "weight": 1, "note": "invokes unnamed experts", "unless": "(?:(?:experts|scientists|doctors|economists|analysts|researchers) (?:at|from|with|of) |\\buniversity\\b|\\binstitute\\b|\\bministry\\b|\\bagency\\b|\\bjournal\\b|according to)"},
+        {"pattern": "\\b(?:all|most) (?:experts|scientists|doctors) (?:agree|say|know)\\b", "type": "regex", "weight": 2, "note": "claims universal expert agreement without citation"},
+        {"pattern": "\\b(?:studies|research|science) (?:shows?|proves?|has proven|confirms?)\\b", "type": "regex", "weight": 1, "note": "cites unnamed studies", "unless": "(?:published|journal|university|et al|study by|\\(\\d{4}\\))"},
+        {"pattern": "\\beveryone knows\\b", "type": "regex", "weight": 1, "note": "appeals to what 'everyone knows'"},
+        {"pattern": "\\bit is (?:a )?well(?:-| )known (?:fact )?that\\b", "type": "regex", "weight": 1, "note": "asserts common knowledge without source"},
+        {"pattern": "\\bscientists have (?:long )?(?:known|admitted)\\b", "type": "regex", "weight": 1, "note": "invokes unnamed scientists' private knowledge"}
+      ],
+      "whataboutism": [
+        {"pattern": "\\b(?:but )?what about (?:the|their|his|her|when)\\b", "type": "regex", "weight": 1, "note": "redirects to another issue (also an ordinary question)"},
+        {"pattern": "\\bwho are (?:they|you) to (?:lecture|judge|criticize|criticise|tell)\\b", "type": "regex", "weight": 2, "note": "challenges the critic's standing instead of the criticism"},
+        {"pattern": "\\blook who(?:'|’)?s talking\\b", "type": "regex", "weight": 2, "note": "deflects by accusing the critic"},
+        {"pattern": "\\b(?:they|you) (?:should|need to) (?:look at|clean up|fix|sweep) (?:their|your) own (?:house|backyard|doorstep|problems)\\b", "type": "regex", "weight": 2, "note": "tells critics to address their own failings first"},
+        {"pattern": "\\bbefore (?:criticizing|criticising|lecturing|judging) (?:us|others)\\b", "type": "regex", "weight": 2, "note": "conditions criticism on the critic's own record"},
+        {"pattern": "\\b(?:they|you) do (?:exactly )?the same\\b", "type": "regex", "weight": 1, "note": "counters criticism with a tu quoque"}
+      ],
+      "ad_hominem": [
+        {"pattern": "\\bwho cares what (?:he|she|they|this guy|this woman) (?:says?|thinks?)\\b", "type": "regex", "weight": 2, "note": "dismisses an argument by dismissing the speaker"},
+        {"pattern": "\\bpaid (?:shills?|stooges?)\\b", "type": "regex", "weight": 2, "note": "attributes a mercenary motive to an opponent"},
+        {"pattern": "\\bwhat (?:else )?(?:do|would|can) you expect from (?:a|an|someone|people like)\\b", "type": "regex", "weight": 2, "note": "dismisses a claim because of who makes it"},
+        {"pattern": "\\bdon(?:'|’)?t listen to (?:him|her|them|this)\\b", "type": "regex", "weight": 1, "note": "tells the audience to ignore a speaker"},
+        {"pattern": "\\b(?:he|she) is (?:just|nothing but|only) an? (?:idiot|clown|liar|puppet|failure|joke|lunatic)\\b", "type": "regex", "weight": 2, "note": "attacks the speaker's character instead of the argument"},
+        {"pattern": "\\b(?:idiots?|clowns?|morons?|lunatics?)\\b", "type": "regex", "weight": 1, "note": "uses a personal insult"},
+        {"pattern": "\\bof course (?:he|she|they) would say that\\b", "type": "regex", "weight": 2, "note": "dismisses a statement by imputing motive"}
+      ],
+      "urgency_call_to_action": [
+        {"pattern": "act now", "type": "phrase", "weight": 1, "note": "demands immediate action (also common in advertising)"},
+        {"pattern": "\\bbefore it(?:'|’)?s too late\\b|\\bbefore it is too late\\b", "type": "regex", "weight": 2, "note": "creates artificial time pressure"},
+        {"pattern": "\\bshare (?:this|it) (?:before|now|widely|everywhere)\\b", "type": "regex", "weight": 2, "note": "urges immediate sharing"},
+        {"pattern": "\\bbefore (?:it gets|they) delet(?:e|ed)\\b|\\b(?:this|it) (?:will|may) be deleted soon\\b", "type": "regex", "weight": 2, "note": "claims imminent censorship to drive sharing"},
+        {"pattern": "time is running out", "type": "phrase", "weight": 1, "note": "creates time pressure (also used in genuine deadlines)"},
+        {"pattern": "spread the word", "type": "phrase", "weight": 1, "note": "urges dissemination"},
+        {"pattern": "\\bwake up,? (?:people|sheeple|everyone|world)\\b", "type": "regex", "weight": 2, "note": "exhorts the audience to 'wake up' to a hidden truth"},
+        {"pattern": "\\bthere is no time (?:left|to lose|to waste)\\b", "type": "regex", "weight": 1, "note": "creates time pressure"}
+      ]
+    },
+    "fr": {
+      "fear_appeal": [
+        {"pattern": "\\bvos enfants (?:seront|vont|pourraient)\\b", "type": "regex", "weight": 2, "note": "warns that the reader's children will be affected"},
+        {"pattern": "\\bpersonne n['’]est (?:à|a) l['’]abri\\b", "type": "regex", "weight": 2, "note": "asserts that nobody is safe"},
+        {"pattern": "vous serez les prochains", "type": "phrase", "weight": 2, "note": "warns the reader they will be next"},
+        {"pattern": "vivre dans la peur", "type": "phrase", "weight": 1, "note": "describes living in fear (weak)"}
+      ],
+      "threat_framing": [
+        {"pattern": "menace existentielle", "type": "phrase", "weight": 1, "note": "frames something as an existential threat"},
+        {"pattern": "\\bveulent (?:nous )?détruire (?:notre|nos)\\b", "type": "regex", "weight": 2, "note": "attributes an intent to destroy 'our' things"},
+        {"pattern": "\\bnotre (?:pays|nation|civilisation|peuple|culture) est (?:attaquée?|assiégée?|menacée? de disparition)\\b", "type": "regex", "weight": 2, "note": "describes the in-group as under attack"},
+        {"pattern": "nous rayer de la carte", "type": "phrase", "weight": 2, "note": "frames an adversary as seeking annihilation"}
+      ],
+      "blame_assignment": [
+        {"pattern": "\\bc['’]est (?:entièrement |uniquement |totalement )?(?:de )?leur faute\\b", "type": "regex", "weight": 2, "note": "assigns total blame to one actor"},
+        {"pattern": "\\bles seuls (?:responsables|coupables)\\b", "type": "regex", "weight": 2, "note": "names a single actor as the only one responsible"},
+        {"pattern": "du sang sur les mains", "type": "phrase", "weight": 2, "note": "assigns moral guilt for deaths"}
+      ],
+      "victimization_framing": [
+        {"pattern": "\\bnous sommes les (?:vraies|véritables) victimes\\b", "type": "regex", "weight": 2, "note": "casts the speaker's group as the true victim"},
+        {"pattern": "le monde entier est contre nous", "type": "phrase", "weight": 2, "note": "presents the in-group as besieged by everyone"},
+        {"pattern": "\\b(?:persécutés?|réduits? au silence|censurés?) pour avoir dit la vérité\\b", "type": "regex", "weight": 2, "note": "frames criticism as persecution for truth-telling"}
+      ],
+      "scapegoating": [
+        {"pattern": "\\btous nos (?:problèmes|malheurs) (?:viennent|sont)\\b", "type": "regex", "weight": 2, "note": "attributes all problems to a single cause"},
+        {"pattern": "\\b(?:ces gens(?:-là)?|ils) sont (?:la cause|responsables) de tous\\b", "type": "regex", "weight": 2, "note": "attributes every problem to an unnamed group"},
+        {"pattern": "\\bla racine de tous (?:nos|les) (?:maux|problèmes)\\b", "type": "regex", "weight": 2, "note": "names something as the root of all evils"},
+        {"pattern": "débarrassons-nous d'eux", "type": "phrase", "weight": 2, "note": "calls for removing a group"}
+      ],
+      "conspiracy_narrative": [
+        {"pattern": "\\bils ne veulent pas que vous (?:le )?(?:sachiez|voyiez|découvriez)\\b", "type": "regex", "weight": 2, "note": "implies hidden knowledge suppressed by an unnamed group"},
+        {"pattern": "\\bce n['’]est pas (?:une coïncidence|un hasard)\\b", "type": "regex", "weight": 2, "note": "asserts a hidden intentional link between events"},
+        {"pattern": "\\b(?:agenda|plan) (?:caché|secret)\\b", "type": "regex", "weight": 2, "note": "posits a concealed plan"},
+        {"pattern": "\\bce qu['’]on (?:ne )?vous cache\\b", "type": "regex", "weight": 2, "note": "claims information is hidden from the reader"}
+      ],
+      "false_dilemma": [
+        {"pattern": "\\bsoit vous êtes avec nous,? soit\\b", "type": "regex", "weight": 2, "note": "reduces positions to two camps"},
+        {"pattern": "avec nous ou contre nous", "type": "phrase", "weight": 2, "note": "reduces positions to 'with us or against us'"},
+        {"pattern": "\\bil n['’]y a que deux (?:options|choix|camps|voies)\\b", "type": "regex", "weight": 2, "note": "asserts only two options exist"},
+        {"pattern": "\\bil n['’]y a pas de (?:juste milieu|troisième voie)\\b", "type": "regex", "weight": 2, "note": "denies intermediate positions"}
+      ],
+      "unsupported_causal_claim": [
+        {"pattern": "\\bcela prouve (?:bien )?que\\b", "type": "regex", "weight": 1, "note": "asserts proof without evidence"},
+        {"pattern": "la seule explication", "type": "phrase", "weight": 2, "note": "excludes alternative explanations"},
+        {"pattern": "\\b(?:clairement|évidemment) (?:causée?s?|provoquée?s?) par\\b", "type": "regex", "weight": 2, "note": "asserts causation as obvious"},
+        {"pattern": "\\bdepuis que [^.!?\\n]{1,60}? tout (?:va|est allé) (?:mal|de travers)\\b", "type": "regex", "weight": 2, "note": "infers causation from temporal sequence"}
+      ],
+      "misleading_statistics": [
+        {"pattern": "\\b\\d{1,3}(?:[.,]\\d+)?\\s?(?:%|pour ?cent) des (?:gens|citoyens|électeurs|médecins|scientifiques|parents)\\b", "type": "regex", "weight": 1, "note": "gives a population percentage with no source in the sentence", "unless": "(?:selon|d['’]après|sondage|étude|enquête|source|institut)"},
+        {"pattern": "\\b(?:prouvé|sûr|garanti|efficace) à 100\\s?%|\\b100\\s?% (?:prouvé|sûr|garanti)\\b", "type": "regex", "weight": 2, "note": "claims absolute (100%) certainty"},
+        {"pattern": "les chiffres ne mentent pas", "type": "phrase", "weight": 2, "note": "presents numbers as beyond question"},
+        {"pattern": "\\bles statistiques (?:prouvent|montrent) que\\b", "type": "regex", "weight": 1, "note": "invokes unnamed statistics", "unless": "(?:selon|d['’]après|sondage|étude|enquête|source|institut)"}
+      ],
+      "identity_appeal": [
+        {"pattern": "\\bles vrais (?:patriotes|citoyens|croyants)\\b", "type": "regex", "weight": 2, "note": "defines an 'authentic' in-group"},
+        {"pattern": "\\bennemis? du peuple\\b", "type": "regex", "weight": 2, "note": "labels opponents enemies of the people"},
+        {"pattern": "\\bnous contre eux\\b|\\beux contre nous\\b", "type": "regex", "weight": 2, "note": "frames politics as us-versus-them"},
+        {"pattern": "l'ennemi intérieur", "type": "phrase", "weight": 2, "note": "labels members of society as internal enemies"},
+        {"pattern": "des gens comme nous", "type": "phrase", "weight": 1, "note": "draws an in-group boundary (weak)"}
+      ],
+      "loaded_language": [
+        {"pattern": "\\btraîtres?\\b", "type": "regex", "weight": 1, "note": "uses a treason label"},
+        {"pattern": "\\b(?:marionnettes?|laquais|valets?)\\b", "type": "regex", "weight": 1, "note": "uses a subordination label"},
+        {"pattern": "\\b(?:vermine|parasites|cafards)\\b", "type": "regex", "weight": 1, "note": "uses a dehumanising label"},
+        {"pattern": "\\brégime (?:criminel|sanguinaire|terroriste)\\b", "type": "regex", "weight": 2, "note": "applies a criminalising label to a government"},
+        {"pattern": "gouvernement fantoche", "type": "phrase", "weight": 2, "note": "labels a government a puppet"}
+      ],
+      "appeal_to_authority_unsourced": [
+        {"pattern": "\\b(?:les )?(?:experts|scientifiques|médecins|spécialistes) (?:disent|affirment|s['’]accordent|confirment|préviennent)\\b", "type": "regex", "weight": 1, "note": "invokes unnamed experts", "unless": "(?:selon|de l['’]université|de l['’]institut|du ministère|d['’]après)"},
+        {"pattern": "\\b(?:tous|la plupart des) (?:les )?(?:experts|scientifiques|médecins) (?:sont d['’]accord|s['’]accordent|disent)\\b", "type": "regex", "weight": 2, "note": "claims universal expert agreement without citation"},
+        {"pattern": "\\bdes études (?:montrent|prouvent)\\b", "type": "regex", "weight": 1, "note": "cites unnamed studies", "unless": "(?:publiée|revue|université|\\(\\d{4}\\))"},
+        {"pattern": "\\btout le monde sait\\b", "type": "regex", "weight": 1, "note": "appeals to what 'everyone knows'"}
+      ],
+      "whataboutism": [
+        {"pattern": "\\bqui sont-ils pour nous (?:donner des leçons|juger|faire la morale)\\b", "type": "regex", "weight": 2, "note": "challenges the critic's standing instead of the criticism"},
+        {"pattern": "\\b(?:balayer|balayez|balaient|balaie) devant (?:leur|votre|sa) porte\\b", "type": "regex", "weight": 2, "note": "tells critics to address their own failings first"},
+        {"pattern": "\\bet (?:que dire de|qu['’]en est-il de)\\b", "type": "regex", "weight": 1, "note": "redirects to another issue (weak)"},
+        {"pattern": "\\bils font (?:exactement )?la même chose\\b", "type": "regex", "weight": 1, "note": "counters criticism with a tu quoque"}
+      ],
+      "ad_hominem": [
+        {"pattern": "\\bqui se soucie de ce qu['’](?:il|elle|ils) (?:dit|pense|disent)\\b", "type": "regex", "weight": 2, "note": "dismisses an argument by dismissing the speaker"},
+        {"pattern": "\\b(?:il|elle) n['’]est qu['’]une? (?:idiot|idiote|clown|menteur|menteuse|guignol)\\b", "type": "regex", "weight": 2, "note": "attacks the speaker's character"},
+        {"pattern": "\\b(?:à quoi|que) (?:peut-on|pouvait-on) s['’]attendre (?:d['’]une?|de la part d['’]une?)\\b", "type": "regex", "weight": 2, "note": "dismisses a claim because of who makes it"},
+        {"pattern": "\\b(?:guignols?|imbéciles?|clowns?)\\b", "type": "regex", "weight": 1, "note": "uses a personal insult"}
+      ],
+      "urgency_call_to_action": [
+        {"pattern": "\\bavant qu['’]il ne soit trop tard\\b", "type": "regex", "weight": 2, "note": "creates artificial time pressure"},
+        {"pattern": "\\bpartagez (?:avant|massivement|un maximum)\\b", "type": "regex", "weight": 2, "note": "urges immediate mass sharing"},
+        {"pattern": "réveillez-vous", "type": "phrase", "weight": 1, "note": "exhorts the audience to 'wake up'"},
+        {"pattern": "\\bagissez (?:maintenant|dès maintenant)\\b", "type": "regex", "weight": 1, "note": "demands immediate action"},
+        {"pattern": "le temps presse", "type": "phrase", "weight": 1, "note": "creates time pressure"}
+      ]
+    },
+    "es": {
+      "fear_appeal": [
+        {"pattern": "\\b(?:tus|sus) hijos (?:serán|van a|podrían)\\b", "type": "regex", "weight": 2, "note": "warns that the reader's children will be affected"},
+        {"pattern": "nadie está a salvo", "type": "phrase", "weight": 2, "note": "asserts that nobody is safe"},
+        {"pattern": "\\b(?:serás el próximo|serás la próxima|serán los próximos)\\b", "type": "regex", "weight": 2, "note": "warns the reader they will be next"},
+        {"pattern": "vivir con miedo", "type": "phrase", "weight": 1, "note": "describes living in fear (weak)"}
+      ],
+      "threat_framing": [
+        {"pattern": "amenaza existencial", "type": "phrase", "weight": 1, "note": "frames something as an existential threat"},
+        {"pattern": "\\bquieren destruir (?:nuestr[oa]s?)\\b", "type": "regex", "weight": 2, "note": "attributes an intent to destroy 'our' things"},
+        {"pattern": "\\bnuestra (?:patria|nación|civilización|cultura) está (?:bajo ataque|en peligro de muerte|siendo atacada)\\b", "type": "regex", "weight": 2, "note": "describes the in-group as under attack"},
+        {"pattern": "borrarnos del mapa", "type": "phrase", "weight": 2, "note": "frames an adversary as seeking annihilation"}
+      ],
+      "blame_assignment": [
+        {"pattern": "\\b(?:es|todo es) (?:toda )?culpa (?:suya|de ellos)\\b", "type": "regex", "weight": 2, "note": "assigns total blame to one actor"},
+        {"pattern": "\\blos únicos (?:culpables|responsables)\\b", "type": "regex", "weight": 2, "note": "names a single actor as the only one responsible"},
+        {"pattern": "\\b(?:manos manchadas de sangre|sangre en (?:sus|las) manos)\\b", "type": "regex", "weight": 2, "note": "assigns moral guilt for deaths"}
+      ],
+      "victimization_framing": [
+        {"pattern": "\\bsomos las (?:verdaderas|auténticas|únicas) víctimas\\b", "type": "regex", "weight": 2, "note": "casts the speaker's group as the true victim"},
+        {"pattern": "\\b(?:el mundo entero|todo el mundo) está contra nosotros\\b", "type": "regex", "weight": 2, "note": "presents the in-group as besieged by everyone"},
+        {"pattern": "\\b(?:perseguidos|silenciados|censurados) por decir la verdad\\b", "type": "regex", "weight": 2, "note": "frames criticism as persecution for truth-telling"}
+      ],
+      "scapegoating": [
+        {"pattern": "\\btodos nuestros (?:problemas|males) (?:vienen|son culpa|se deben)\\b", "type": "regex", "weight": 2, "note": "attributes all problems to a single cause"},
+        {"pattern": "\\b(?:esa gente|ellos) (?:son|es) (?:la causa|culpables?) de todos\\b", "type": "regex", "weight": 2, "note": "attributes every problem to an unnamed group"},
+        {"pattern": "\\bla raíz de todos (?:nuestros|los) (?:males|problemas)\\b", "type": "regex", "weight": 2, "note": "names something as the root of all evils"},
+        {"pattern": "deshagámonos de ellos", "type": "phrase", "weight": 2, "note": "calls for removing a group"}
+      ],
+      "conspiracy_narrative": [
+        {"pattern": "\\bno quieren que (?:lo )?(?:sepas|sepan|veas|vean)\\b", "type": "regex", "weight": 2, "note": "implies hidden knowledge suppressed by an unnamed group"},
+        {"pattern": "\\bno es (?:una )?(?:casualidad|coincidencia)\\b", "type": "regex", "weight": 2, "note": "asserts a hidden intentional link between events"},
+        {"pattern": "\\b(?:agenda|plan) (?:ocult[oa]|secret[oa])\\b", "type": "regex", "weight": 2, "note": "posits a concealed plan"},
+        {"pattern": "\\blo que (?:no )?te (?:están )?ocultando\\b|\\blo que no te cuentan\\b", "type": "regex", "weight": 2, "note": "claims information is hidden from the reader"}
+      ],
+      "false_dilemma": [
+        {"pattern": "\\bo estás con nosotros o\\b", "type": "regex", "weight": 2, "note": "reduces positions to two camps"},
+        {"pattern": "con nosotros o contra nosotros", "type": "phrase", "weight": 2, "note": "reduces positions to 'with us or against us'"},
+        {"pattern": "\\bsolo hay dos (?:opciones|caminos|bandos)\\b", "type": "regex", "weight": 2, "note": "asserts only two options exist"},
+        {"pattern": "\\bno hay (?:término medio|punto medio|tercera vía)\\b", "type": "regex", "weight": 2, "note": "denies intermediate positions"}
+      ],
+      "unsupported_causal_claim": [
+        {"pattern": "\\besto (?:solo )?(?:demuestra|prueba) que\\b", "type": "regex", "weight": 1, "note": "asserts proof without evidence"},
+        {"pattern": "la única explicación", "type": "phrase", "weight": 2, "note": "excludes alternative explanations"},
+        {"pattern": "\\b(?:claramente|obviamente) (?:causad[oa]s?|provocad[oa]s?) por\\b", "type": "regex", "weight": 2, "note": "asserts causation as obvious"},
+        {"pattern": "\\bdesde que [^.!?\\n]{1,60}? todo (?:va|ha ido) (?:mal|peor)\\b", "type": "regex", "weight": 2, "note": "infers causation from temporal sequence"}
+      ],
+      "misleading_statistics": [
+        {"pattern": "\\b\\d{1,3}(?:[.,]\\d+)?\\s?(?:%|por ciento) de (?:la gente|los ciudadanos|las personas|los votantes|los médicos|los científicos)\\b", "type": "regex", "weight": 1, "note": "gives a population percentage with no source in the sentence", "unless": "(?:según|de acuerdo con|encuesta|estudio|fuente|datos de|instituto)"},
+        {"pattern": "\\b100\\s?% (?:comprobado|seguro|garantizado|probado)\\b", "type": "regex", "weight": 2, "note": "claims absolute (100%) certainty"},
+        {"pattern": "\\blos números no mienten\\b|\\blas cifras no mienten\\b", "type": "regex", "weight": 2, "note": "presents numbers as beyond question"},
+        {"pattern": "\\blas estadísticas (?:demuestran|prueban) que\\b", "type": "regex", "weight": 1, "note": "invokes unnamed statistics", "unless": "(?:según|de acuerdo con|encuesta|estudio|fuente|datos de|instituto)"}
+      ],
+      "identity_appeal": [
+        {"pattern": "\\b(?:los )?verdaderos (?:patriotas|ciudadanos|creyentes)\\b", "type": "regex", "weight": 2, "note": "defines an 'authentic' in-group"},
+        {"pattern": "\\benemigos? del pueblo\\b", "type": "regex", "weight": 2, "note": "labels opponents enemies of the people"},
+        {"pattern": "nosotros contra ellos", "type": "phrase", "weight": 2, "note": "frames politics as us-versus-them"},
+        {"pattern": "\\bel enemigo (?:interno|interior)\\b", "type": "regex", "weight": 2, "note": "labels members of society as internal enemies"},
+        {"pattern": "gente como nosotros", "type": "phrase", "weight": 1, "note": "draws an in-group boundary (weak)"}
+      ],
+      "loaded_language": [
+        {"pattern": "\\btraidor(?:es|as?)?\\b", "type": "regex", "weight": 1, "note": "uses a treason label"},
+        {"pattern": "\\b(?:títeres?|lacayos?|marionetas?)\\b", "type": "regex", "weight": 1, "note": "uses a subordination label"},
+        {"pattern": "\\b(?:alimañas|parásitos|cucarachas)\\b", "type": "regex", "weight": 1, "note": "uses a dehumanising label"},
+        {"pattern": "\\brégimen (?:criminal|sanguinario|terrorista|asesino)\\b", "type": "regex", "weight": 2, "note": "applies a criminalising label to a government"},
+        {"pattern": "gobierno títere", "type": "phrase", "weight": 2, "note": "labels a government a puppet"}
+      ],
+      "appeal_to_authority_unsourced": [
+        {"pattern": "\\b(?:los )?(?:expertos|científicos|médicos|especialistas) (?:dicen|afirman|coinciden|advierten|confirman)\\b", "type": "regex", "weight": 1, "note": "invokes unnamed experts", "unless": "(?:según|de la universidad|del instituto|del ministerio)"},
+        {"pattern": "\\b(?:todos|la mayoría de) los (?:expertos|científicos|médicos) (?:coinciden|están de acuerdo|dicen)\\b", "type": "regex", "weight": 2, "note": "claims universal expert agreement without citation"},
+        {"pattern": "\\b(?:los )?estudios (?:demuestran|muestran|prueban)\\b", "type": "regex", "weight": 1, "note": "cites unnamed studies", "unless": "(?:publicad|revista|universidad|\\(\\d{4}\\))"},
+        {"pattern": "\\btodo el mundo sabe\\b", "type": "regex", "weight": 1, "note": "appeals to what 'everyone knows'"}
+      ],
+      "whataboutism": [
+        {"pattern": "\\by qué (?:hay|pasa) con\\b", "type": "regex", "weight": 1, "note": "redirects to another issue (weak)"},
+        {"pattern": "\\bquiénes son (?:ellos|ustedes) para (?:darnos lecciones|juzgarnos|criticarnos)\\b", "type": "regex", "weight": 2, "note": "challenges the critic's standing instead of the criticism"},
+        {"pattern": "\\bque (?:miren|barran) (?:su propia casa|su propio patio|en su casa)\\b", "type": "regex", "weight": 2, "note": "tells critics to address their own failings first"},
+        {"pattern": "\\bellos hacen (?:exactamente )?lo mismo\\b", "type": "regex", "weight": 1, "note": "counters criticism with a tu quoque"}
+      ],
+      "ad_hominem": [
+        {"pattern": "\\ba quién le importa lo que (?:diga|piense|dice)\\b", "type": "regex", "weight": 2, "note": "dismisses an argument by dismissing the speaker"},
+        {"pattern": "\\b(?:él|ella) (?:no es más que|es solo) una? (?:idiota|payaso|mentiroso|mentirosa)\\b", "type": "regex", "weight": 2, "note": "attacks the speaker's character"},
+        {"pattern": "\\bqué (?:se puede|puedes|podemos) esperar de (?:un|una|alguien)\\b", "type": "regex", "weight": 2, "note": "dismisses a claim because of who makes it"},
+        {"pattern": "\\b(?:payasos?|idiotas?|vendidos?)\\b", "type": "regex", "weight": 1, "note": "uses a personal insult"}
+      ],
+      "urgency_call_to_action": [
+        {"pattern": "\\bantes de que sea (?:demasiado )?tarde\\b", "type": "regex", "weight": 2, "note": "creates artificial time pressure"},
+        {"pattern": "\\b(?:compártelo|compartan|comparte|difundan) (?:antes|ya|masivamente)\\b", "type": "regex", "weight": 2, "note": "urges immediate mass sharing"},
+        {"pattern": "\\bdespierten\\b", "type": "regex", "weight": 1, "note": "exhorts the audience to 'wake up'"},
+        {"pattern": "\\bactúa (?:ya|ahora)\\b", "type": "regex", "weight": 1, "note": "demands immediate action"},
+        {"pattern": "el tiempo se acaba", "type": "phrase", "weight": 1, "note": "creates time pressure"}
+      ]
+    },
+    "pt": {
+      "fear_appeal": [
+        {"pattern": "\\bninguém está (?:a salvo|seguro)\\b", "type": "regex", "weight": 2, "note": "asserts that nobody is safe"},
+        {"pattern": "\\b(?:seus|teus) filhos (?:serão|vão|poderão)\\b", "type": "regex", "weight": 2, "note": "warns that the reader's children will be affected"},
+        {"pattern": "\\b(?:vocês serão os próximos|você será o próximo)\\b", "type": "regex", "weight": 2, "note": "warns the reader they will be next"}
+      ],
+      "threat_framing": [
+        {"pattern": "ameaça existencial", "type": "phrase", "weight": 1, "note": "frames something as an existential threat"},
+        {"pattern": "\\bquerem destruir (?:nossa|nosso|nossas|nossos)\\b", "type": "regex", "weight": 2, "note": "attributes an intent to destroy 'our' things"},
+        {"pattern": "\\b(?:nossa )?(?:nação|pátria|civilização) está sob ataque\\b", "type": "regex", "weight": 2, "note": "describes the in-group as under attack"}
+      ],
+      "blame_assignment": [
+        {"pattern": "\\b(?:é tudo culpa deles|a culpa é toda deles)\\b", "type": "regex", "weight": 2, "note": "assigns total blame to one actor"},
+        {"pattern": "\\bos únicos (?:culpados|responsáveis)\\b", "type": "regex", "weight": 2, "note": "names a single actor as the only one responsible"},
+        {"pattern": "sangue nas mãos", "type": "phrase", "weight": 2, "note": "assigns moral guilt for deaths"}
+      ],
+      "victimization_framing": [
+        {"pattern": "somos as verdadeiras vítimas", "type": "phrase", "weight": 2, "note": "casts the speaker's group as the true victim"},
+        {"pattern": "\\bo mundo (?:inteiro )?está contra nós\\b", "type": "regex", "weight": 2, "note": "presents the in-group as besieged by everyone"},
+        {"pattern": "\\b(?:perseguidos|silenciados|censurados) por dizer a verdade\\b", "type": "regex", "weight": 2, "note": "frames criticism as persecution for truth-telling"}
+      ],
+      "scapegoating": [
+        {"pattern": "\\btodos os nossos problemas (?:vêm|são culpa)\\b", "type": "regex", "weight": 2, "note": "attributes all problems to a single cause"},
+        {"pattern": "\\ba raiz de todos os (?:nossos )?(?:males|problemas)\\b", "type": "regex", "weight": 2, "note": "names something as the root of all evils"},
+        {"pattern": "\\b(?:livrem-se deles|vamos nos livrar deles)\\b", "type": "regex", "weight": 2, "note": "calls for removing a group"}
+      ],
+      "conspiracy_narrative": [
+        {"pattern": "\\beles não querem que (?:você|vocês) (?:saiba|saibam|veja|vejam)\\b", "type": "regex", "weight": 2, "note": "implies hidden knowledge suppressed by an unnamed group"},
+        {"pattern": "\\bnão é (?:uma )?coincidência\\b|\\bnão é por acaso\\b", "type": "regex", "weight": 2, "note": "asserts a hidden intentional link between events"},
+        {"pattern": "\\b(?:agenda|plano) (?:ocult[oa]|secret[oa])\\b", "type": "regex", "weight": 2, "note": "posits a concealed plan"}
+      ],
+      "false_dilemma": [
+        {"pattern": "\\bou você está conosco ou\\b", "type": "regex", "weight": 2, "note": "reduces positions to two camps"},
+        {"pattern": "conosco ou contra nós", "type": "phrase", "weight": 2, "note": "reduces positions to 'with us or against us'"},
+        {"pattern": "\\bsó (?:há|existem) duas (?:opções|escolhas)\\b", "type": "regex", "weight": 2, "note": "asserts only two options exist"}
+      ],
+      "unsupported_causal_claim": [
+        {"pattern": "isso prova que", "type": "phrase", "weight": 1, "note": "asserts proof without evidence"},
+        {"pattern": "a única explicação", "type": "phrase", "weight": 2, "note": "excludes alternative explanations"},
+        {"pattern": "\\b(?:claramente|obviamente) causad[oa]s? por\\b", "type": "regex", "weight": 2, "note": "asserts causation as obvious"}
+      ],
+      "misleading_statistics": [
+        {"pattern": "\\b\\d{1,3}(?:[.,]\\d+)?\\s?(?:%|por cento) d(?:as pessoas|os cidadãos|os eleitores|os médicos)\\b", "type": "regex", "weight": 1, "note": "gives a population percentage with no source in the sentence", "unless": "(?:segundo|de acordo com|pesquisa|estudo|fonte|dados d)"},
+        {"pattern": "\\b100\\s?% (?:comprovado|garantido|seguro)\\b", "type": "regex", "weight": 2, "note": "claims absolute (100%) certainty"},
+        {"pattern": "os números não mentem", "type": "phrase", "weight": 2, "note": "presents numbers as beyond question"}
+      ],
+      "identity_appeal": [
+        {"pattern": "\\b(?:os )?verdadeiros (?:patriotas|cidadãos)\\b", "type": "regex", "weight": 2, "note": "defines an 'authentic' in-group"},
+        {"pattern": "\\binimigos? do povo\\b", "type": "regex", "weight": 2, "note": "labels opponents enemies of the people"},
+        {"pattern": "nós contra eles", "type": "phrase", "weight": 2, "note": "frames politics as us-versus-them"}
+      ],
+      "loaded_language": [
+        {"pattern": "\\btraidor(?:es|as?)?\\b", "type": "regex", "weight": 1, "note": "uses a treason label"},
+        {"pattern": "\\b(?:fantoches?|lacaios?|marionetes?)\\b", "type": "regex", "weight": 1, "note": "uses a subordination label"},
+        {"pattern": "\\b(?:vermes|parasitas|baratas)\\b", "type": "regex", "weight": 1, "note": "uses a dehumanising label"},
+        {"pattern": "governo fantoche", "type": "phrase", "weight": 2, "note": "labels a government a puppet"}
+      ],
+      "appeal_to_authority_unsourced": [
+        {"pattern": "\\b(?:os )?(?:especialistas|cientistas|médicos) (?:dizem|afirmam|concordam|alertam)\\b", "type": "regex", "weight": 1, "note": "invokes unnamed experts", "unless": "(?:segundo|da universidade|do instituto|do ministério)"},
+        {"pattern": "\\b(?:todos|a maioria d)os (?:especialistas|cientistas|médicos) (?:concordam|dizem)\\b", "type": "regex", "weight": 2, "note": "claims universal expert agreement without citation"},
+        {"pattern": "\\bestudos (?:mostram|provam|comprovam)\\b", "type": "regex", "weight": 1, "note": "cites unnamed studies", "unless": "(?:publicad|revista|universidade|\\(\\d{4}\\))"},
+        {"pattern": "todo mundo sabe", "type": "phrase", "weight": 1, "note": "appeals to what 'everyone knows'"}
+      ],
+      "whataboutism": [
+        {"pattern": "\\bquem são eles para (?:nos )?(?:dar lições|julgar|criticar)\\b", "type": "regex", "weight": 2, "note": "challenges the critic's standing instead of the criticism"},
+        {"pattern": "\\be (?:quanto a|o que dizer d[aeo])\\b", "type": "regex", "weight": 1, "note": "redirects to another issue (weak)"},
+        {"pattern": "\\beles fazem (?:exatamente )?o mesmo\\b", "type": "regex", "weight": 1, "note": "counters criticism with a tu quoque"}
+      ],
+      "ad_hominem": [
+        {"pattern": "\\bquem se importa com o que (?:ele|ela|eles) (?:diz|pensa|dizem)\\b", "type": "regex", "weight": 2, "note": "dismisses an argument by dismissing the speaker"},
+        {"pattern": "\\b(?:ele|ela) (?:não passa de|é só) uma? (?:idiota|palhaço|mentiroso|mentirosa)\\b", "type": "regex", "weight": 2, "note": "attacks the speaker's character"},
+        {"pattern": "\\bo que (?:se pode|você pode) esperar de\\b", "type": "regex", "weight": 2, "note": "dismisses a claim because of who makes it"},
+        {"pattern": "\\b(?:palhaços?|idiotas?)\\b", "type": "regex", "weight": 1, "note": "uses a personal insult"}
+      ],
+      "urgency_call_to_action": [
+        {"pattern": "\\bantes que seja tarde(?: demais)?\\b", "type": "regex", "weight": 2, "note": "creates artificial time pressure"},
+        {"pattern": "\\bcompartilhe (?:antes|já|agora|o máximo)\\b", "type": "regex", "weight": 2, "note": "urges immediate sharing"},
+        {"pattern": "\\bacordem\\b", "type": "regex", "weight": 1, "note": "exhorts the audience to 'wake up'"}
+      ]
+    },
+    "de": {
+      "fear_appeal": [
+        {"pattern": "\\bniemand ist (?:mehr )?sicher\\b", "type": "regex", "weight": 2, "note": "asserts that nobody is safe"},
+        {"pattern": "\\b(?:eure|ihre|deine) kinder (?:werden|könnten)\\b", "type": "regex", "weight": 2, "note": "warns that the reader's children will be affected"},
+        {"pattern": "\\b(?:ihr seid die nächsten|sie sind die nächsten|du bist der nächste)\\b", "type": "regex", "weight": 2, "note": "warns the reader they will be next"}
+      ],
+      "threat_framing": [
+        {"pattern": "existenzielle bedrohung", "type": "phrase", "weight": 1, "note": "frames something as an existential threat"},
+        {"pattern": "\\bwollen\\s+(?:uns|unser\\w*)(?:\\s+\\w+){0,3}\\s+(?:zerstören|vernichten|auslöschen)\\b", "type": "regex", "weight": 2, "note": "attributes an intent to destroy 'us'"},
+        {"pattern": "\\bunser\\w*\\s+(?:land|volk|nation|kultur)\\s+(?:ist|wird)\\s+(?:existenziell\\s+)?(?:bedroht|belagert)\\b", "type": "regex", "weight": 2, "note": "describes the in-group as under threat"}
+      ],
+      "blame_assignment": [
+        {"pattern": "\\b(?:es ist )?alles (?:ihre|seine) schuld\\b", "type": "regex", "weight": 2, "note": "assigns total blame to one actor"},
+        {"pattern": "\\bdie (?:alleinigen|einzigen) schuldigen\\b", "type": "regex", "weight": 2, "note": "names a single actor as the only one responsible"},
+        {"pattern": "\\bblut an (?:ihren|seinen) händen\\b", "type": "regex", "weight": 2, "note": "assigns moral guilt for deaths"}
+      ],
+      "victimization_framing": [
+        {"pattern": "\\bwir sind die (?:wahren|eigentlichen) opfer\\b", "type": "regex", "weight": 2, "note": "casts the speaker's group as the true victim"},
+        {"pattern": "die ganze welt ist gegen uns", "type": "phrase", "weight": 2, "note": "presents the in-group as besieged by everyone"},
+        {"pattern": "\\b(?:verfolgt|mundtot gemacht|zensiert),? weil (?:wir|sie|er) die wahrheit (?:sagen|sagt|sagten)\\b", "type": "regex", "weight": 2, "note": "frames criticism as persecution for truth-telling"}
+      ],
+      "scapegoating": [
+        {"pattern": "\\balle unsere probleme (?:kommen|stammen) von\\b|\\ban all unseren problemen sind (?:sie|die) schuld\\b", "type": "regex", "weight": 2, "note": "attributes all problems to a single cause"},
+        {"pattern": "\\bdie wurzel (?:allen|alles) (?:übels|bösen)\\b", "type": "regex", "weight": 2, "note": "names something as the root of all evil"},
+        {"pattern": "\\bohne (?:sie|diese leute) (?:hätten wir|gäbe es) (?:keine|kein)\\b", "type": "regex", "weight": 2, "note": "implies a group alone causes the problems"}
+      ],
+      "conspiracy_narrative": [
+        {"pattern": "\\bsie wollen nicht,? dass (?:du|ihr|sie|wir) (?:das )?(?:wisst|weißt|wissen|erfahrt|erfahren)\\b", "type": "regex", "weight": 2, "note": "implies hidden knowledge suppressed by an unnamed group"},
+        {"pattern": "\\b(?:das ist )?kein zufall\\b", "type": "regex", "weight": 2, "note": "asserts a hidden intentional link between events"},
+        {"pattern": "\\b(?:geheime[rns]?|versteckte[rns]?) (?:agenda|plan)\\b", "type": "regex", "weight": 2, "note": "posits a concealed plan"},
+        {"pattern": "\\bwas (?:die medien|man) (?:dir|euch|ihnen) verschweig(?:t|en)\\b", "type": "regex", "weight": 2, "note": "claims information is hidden from the reader"}
+      ],
+      "false_dilemma": [
+        {"pattern": "\\bentweder (?:ihr seid|du bist|sie sind) (?:für|mit) uns,? oder\\b", "type": "regex", "weight": 2, "note": "reduces positions to two camps"},
+        {"pattern": "für uns oder gegen uns", "type": "phrase", "weight": 2, "note": "reduces positions to 'with us or against us'"},
+        {"pattern": "\\bes gibt (?:nur|bloß) zwei (?:optionen|möglichkeiten|seiten|wege)\\b", "type": "regex", "weight": 2, "note": "asserts only two options exist"},
+        {"pattern": "es gibt keinen mittelweg", "type": "phrase", "weight": 2, "note": "denies intermediate positions"}
+      ],
+      "unsupported_causal_claim": [
+        {"pattern": "\\bdas beweist,? dass\\b", "type": "regex", "weight": 1, "note": "asserts proof without evidence"},
+        {"pattern": "die einzige erklärung", "type": "phrase", "weight": 2, "note": "excludes alternative explanations"},
+        {"pattern": "\\b(?:eindeutig|offensichtlich) (?:verursacht|ausgelöst) (?:durch|von)\\b", "type": "regex", "weight": 2, "note": "asserts causation as obvious"}
+      ],
+      "misleading_statistics": [
+        {"pattern": "\\b\\d{1,3}(?:[.,]\\d+)?\\s?(?:%|prozent) (?:der|aller) (?:menschen|bürger|wähler|ärzte|wissenschaftler)\\b", "type": "regex", "weight": 1, "note": "gives a population percentage with no source in the sentence", "unless": "(?:laut|zufolge|umfrage|studie|quelle|bundesamt|daten de)"},
+        {"pattern": "\\b100\\s?(?:%|prozent) (?:bewiesen|sicher|garantiert)\\b", "type": "regex", "weight": 2, "note": "claims absolute (100%) certainty"},
+        {"pattern": "die zahlen lügen nicht", "type": "phrase", "weight": 2, "note": "presents numbers as beyond question"}
+      ],
+      "identity_appeal": [
+        {"pattern": "\\b(?:die )?(?:wahren|echten) (?:patrioten|bürger)\\b", "type": "regex", "weight": 2, "note": "defines an 'authentic' in-group"},
+        {"pattern": "\\bfeinde? des volkes\\b", "type": "regex", "weight": 2, "note": "labels opponents enemies of the people"},
+        {"pattern": "\\bvolksfeind\\w*", "type": "regex", "weight": 1, "note": "labels someone an enemy of the people (single word)"},
+        {"pattern": "\\bwir gegen die\\b", "type": "regex", "weight": 2, "note": "frames politics as us-versus-them"},
+        {"pattern": "der feind im inneren", "type": "phrase", "weight": 2, "note": "labels members of society as internal enemies"}
+      ],
+      "loaded_language": [
+        {"pattern": "\\bverräter\\w*", "type": "regex", "weight": 1, "note": "uses a treason label"},
+        {"pattern": "\\b(?:marionetten?|handlanger|lakaien)\\b", "type": "regex", "weight": 1, "note": "uses a subordination label"},
+        {"pattern": "\\b(?:ungeziefer|parasiten|schmarotzer)\\b", "type": "regex", "weight": 1, "note": "uses a dehumanising label"},
+        {"pattern": "\\b(?:verbrecherische[sn]?|blutrünstige[sn]?|terroristische[sn]?) (?:regime|regierung|bande)\\b", "type": "regex", "weight": 2, "note": "applies a criminalising label to a government or group"}
+      ],
+      "appeal_to_authority_unsourced": [
+        {"pattern": "\\b(?:experten|wissenschaftler|ärzte|fachleute) (?:sagen|warnen|bestätigen|sind sich einig)\\b", "type": "regex", "weight": 1, "note": "invokes unnamed experts", "unless": "(?:laut|der universität|des instituts|vom |von der )"},
+        {"pattern": "\\b(?:alle|die meisten) (?:experten|wissenschaftler|ärzte) (?:sind sich einig|sagen)\\b", "type": "regex", "weight": 2, "note": "claims universal expert agreement without citation"},
+        {"pattern": "\\bstudien (?:zeigen|beweisen|belegen)\\b", "type": "regex", "weight": 1, "note": "cites unnamed studies", "unless": "(?:veröffentlicht|journal|universität|\\(\\d{4}\\))"},
+        {"pattern": "\\bjeder weiß(?: doch)?,? dass\\b", "type": "regex", "weight": 1, "note": "appeals to what 'everyone knows'"}
+      ],
+      "whataboutism": [
+        {"pattern": "\\bund was ist mit\\b", "type": "regex", "weight": 1, "note": "redirects to another issue (weak)"},
+        {"pattern": "\\bwer sind (?:die|sie),? (?:um )?uns (?:zu belehren|zu kritisieren|vorschriften zu machen)\\b", "type": "regex", "weight": 2, "note": "challenges the critic's standing instead of the criticism"},
+        {"pattern": "\\bvor (?:der )?eigenen (?:haustür|tür) kehren\\b", "type": "regex", "weight": 2, "note": "tells critics to address their own failings first"}
+      ],
+      "ad_hominem": [
+        {"pattern": "\\bwen interessiert,? was (?:er|sie|der|die) (?:sagt|denkt|sagen)\\b", "type": "regex", "weight": 2, "note": "dismisses an argument by dismissing the speaker"},
+        {"pattern": "\\b(?:er|sie) ist (?:doch )?(?:nur|bloß|nichts als) ein\\w* (?:idiot|clown|lügner\\w*|witzfigur)\\b", "type": "regex", "weight": 2, "note": "attacks the speaker's character"},
+        {"pattern": "\\bwas erwartet man (?:schon )?von (?:einem|einer|so)\\b", "type": "regex", "weight": 2, "note": "dismisses a claim because of who makes it"},
+        {"pattern": "\\b(?:idioten|clowns|vollidiot)\\b", "type": "regex", "weight": 1, "note": "uses a personal insult"}
+      ],
+      "urgency_call_to_action": [
+        {"pattern": "bevor es zu spät ist", "type": "phrase", "weight": 2, "note": "creates artificial time pressure"},
+        {"pattern": "\\b(?:teilen|teilt),? bevor\\b|\\bteilt (?:das )?(?:massenhaft|überall)\\b", "type": "regex", "weight": 2, "note": "urges immediate sharing"},
+        {"pattern": "\\bwacht (?:endlich )?auf\\b", "type": "regex", "weight": 1, "note": "exhorts the audience to 'wake up'"},
+        {"pattern": "\\bdie zeit (?:läuft (?:uns )?davon|drängt)\\b", "type": "regex", "weight": 1, "note": "creates time pressure"}
+      ]
+    },
+    "tr": {
+      "fear_appeal": [
+        {"pattern": "kimse güvende değil", "type": "phrase", "weight": 2, "note": "asserts that nobody is safe"},
+        {"pattern": "\\bçocuklarınız(?:ın)? (?:da )?(?:öl\\w*|zarar\\w*|tehlike\\w*)", "type": "regex", "weight": 2, "note": "warns that the reader's children will be harmed"},
+        {"pattern": "\\bsıra (?:size|sana|bize) gelecek\\b", "type": "regex", "weight": 2, "note": "warns the reader they will be next"}
+      ],
+      "threat_framing": [
+        {"pattern": "varoluşsal tehdit", "type": "phrase", "weight": 1, "note": "frames something as an existential threat"},
+        {"pattern": "\\b(?:bizi|ülkemizi|milletimizi|kültürümüzü) yok etmek ist\\w*", "type": "regex", "weight": 2, "note": "attributes an intent to destroy 'us'"},
+        {"pattern": "\\b(?:ülkemiz|milletimiz|vatanımız) (?:saldırı altında|kuşatma altında)\\b", "type": "regex", "weight": 2, "note": "describes the in-group as under siege"}
+      ],
+      "blame_assignment": [
+        {"pattern": "\\b(?:her şey|hepsi) (?:onların|onun) suçu\\b", "type": "regex", "weight": 2, "note": "assigns total blame to one actor"},
+        {"pattern": "\\btek (?:sorumlu|suçlu) (?:onlar|odur|onlardır)\\b", "type": "regex", "weight": 2, "note": "names a single actor as the only one responsible"},
+        {"pattern": "\\belleri kanlı\\b", "type": "regex", "weight": 2, "note": "assigns moral guilt for deaths"}
+      ],
+      "victimization_framing": [
+        {"pattern": "\\basıl (?:mağdur|kurban) biziz\\b", "type": "regex", "weight": 2, "note": "casts the speaker's group as the true victim"},
+        {"pattern": "\\b(?:bütün|tüm) dünya bize karşı\\b", "type": "regex", "weight": 2, "note": "presents the in-group as besieged by everyone"},
+        {"pattern": "\\bgerçeği söyledi(?:ğimiz|ği|kleri) için (?:susturul|cezalandırıl|hedef alın)\\w*", "type": "regex", "weight": 2, "note": "frames criticism as persecution for truth-telling"}
+      ],
+      "scapegoating": [
+        {"pattern": "\\b(?:bütün|tüm) sorunlarımızın (?:sebebi|nedeni|kaynağı)\\b", "type": "regex", "weight": 2, "note": "attributes all problems to a single cause"},
+        {"pattern": "\\bher şey (?:onlar|bu insanlar) yüzünden\\b", "type": "regex", "weight": 2, "note": "attributes everything to an unnamed group"},
+        {"pattern": "\\bonlardan kurtul(?:ursak|duğumuzda)\\b", "type": "regex", "weight": 2, "note": "implies removing a group would solve problems"}
+      ],
+      "conspiracy_narrative": [
+        {"pattern": "\\bbilme(?:nizi|ni) istemiyorlar\\b", "type": "regex", "weight": 2, "note": "implies hidden knowledge suppressed by an unnamed group"},
+        {"pattern": "\\b(?:bu )?tesadüf değil\\b", "type": "regex", "weight": 2, "note": "asserts a hidden intentional link between events"},
+        {"pattern": "\\bgizli (?:gündem|plan|el)\\w*", "type": "regex", "weight": 2, "note": "posits a concealed plan or hidden hand"},
+        {"pattern": "perde arkası", "type": "phrase", "weight": 1, "note": "refers to 'behind the curtain' forces (weak)"}
+      ],
+      "false_dilemma": [
+        {"pattern": "\\bya (?:bizdensiniz|bizdensin|bizimlesiniz|bizimlesin),? ya(?: da)?\\b", "type": "regex", "weight": 2, "note": "reduces positions to two camps"},
+        {"pattern": "\\b(?:sadece|yalnızca) iki (?:seçenek|yol|taraf) var\\b", "type": "regex", "weight": 2, "note": "asserts only two options exist"},
+        {"pattern": "orta yol yok", "type": "phrase", "weight": 2, "note": "denies intermediate positions"}
+      ],
+      "unsupported_causal_claim": [
+        {"pattern": "\\bbu (?:da )?kanıtlıyor ki\\b", "type": "regex", "weight": 1, "note": "asserts proof without evidence"},
+        {"pattern": "\\btek açıklama\\w*", "type": "regex", "weight": 1, "note": "excludes alternative explanations"},
+        {"pattern": "\\b(?:açıkça|apaçık) (?:bunun|onların) (?:sonucu|eseri)\\b", "type": "regex", "weight": 2, "note": "asserts causation as obvious"}
+      ],
+      "misleading_statistics": [
+        {"pattern": "\\b(?:insanların|vatandaşların|seçmenlerin|doktorların) (?:%|yüzde)\\s?\\d{1,3}", "type": "regex", "weight": 1, "note": "gives a population percentage with no source in the sentence", "unless": "(?:göre|anket|araştırma|kaynak|verilerine)"},
+        {"pattern": "\\b(?:%\\s?100|yüzde yüz) (?:kanıtlanmış|kesin|garantili)\\b", "type": "regex", "weight": 2, "note": "claims absolute (100%) certainty"},
+        {"pattern": "rakamlar yalan söylemez", "type": "phrase", "weight": 2, "note": "presents numbers as beyond question"}
+      ],
+      "identity_appeal": [
+        {"pattern": "\\bgerçek (?:vatanseverler|yurtseverler)\\b", "type": "regex", "weight": 2, "note": "defines an 'authentic' in-group"},
+        {"pattern": "\\bhalk düşman\\w*", "type": "regex", "weight": 2, "note": "labels opponents enemies of the people"},
+        {"pattern": "\\biçimizdeki düşman\\w*", "type": "regex", "weight": 2, "note": "labels members of society as internal enemies"}
+      ],
+      "loaded_language": [
+        {"pattern": "\\bhain(?:ler\\w*)?\\b", "type": "regex", "weight": 1, "note": "uses a treason label"},
+        {"pattern": "\\b(?:uşak|kukla)(?:lar\\w*)?\\b", "type": "regex", "weight": 1, "note": "uses a subordination label"},
+        {"pattern": "\\b(?:haşere|parazit)\\w*", "type": "regex", "weight": 1, "note": "uses a dehumanising label"},
+        {"pattern": "\\bkukla (?:hükümet|rejim)\\w*", "type": "regex", "weight": 2, "note": "labels a government a puppet"}
+      ],
+      "appeal_to_authority_unsourced": [
+        {"pattern": "\\b(?:uzmanlar|bilim insanları) (?:diyor|söylüyor|uyarıyor|hemfikir)\\b", "type": "regex", "weight": 1, "note": "invokes unnamed experts", "unless": "(?:üniversite|enstitü|bakanlı|göre)"},
+        {"pattern": "\\b(?:tüm|bütün) (?:uzmanlar|bilim insanları) hemfikir\\b", "type": "regex", "weight": 2, "note": "claims universal expert agreement without citation"},
+        {"pattern": "\\baraştırmalar gösteriyor\\b", "type": "regex", "weight": 1, "note": "cites unnamed studies", "unless": "(?:üniversite|dergi|yayımlan)"},
+        {"pattern": "herkes biliyor ki", "type": "phrase", "weight": 1, "note": "appeals to what 'everyone knows'"}
+      ],
+      "whataboutism": [
+        {"pattern": "\\bpeki ya (?:onlar|siz|kendileri)\\b", "type": "regex", "weight": 1, "note": "redirects to another issue (weak)"},
+        {"pattern": "\\bkim oluyor(?:lar|sunuz)? da bize\\b", "type": "regex", "weight": 2, "note": "challenges the critic's standing instead of the criticism"},
+        {"pattern": "\\bönce kendi(?:lerine|nize) baks\\w*", "type": "regex", "weight": 2, "note": "tells critics to address their own failings first"}
+      ],
+      "ad_hominem": [
+        {"pattern": "\\bne (?:dediği|söylediği) kimin umurunda\\b", "type": "regex", "weight": 2, "note": "dismisses an argument by dismissing the speaker"},
+        {"pattern": "\\b(?:o|bu) (?:sadece|bir) (?:aptal|palyaço|yalancı)\\w*", "type": "regex", "weight": 2, "note": "attacks the speaker's character"},
+        {"pattern": "\\b(?:aptal|palyaço|gerizekalı)\\w*", "type": "regex", "weight": 1, "note": "uses a personal insult"}
+      ],
+      "urgency_call_to_action": [
+        {"pattern": "\\b(?:çok )?geç olmadan\\b", "type": "regex", "weight": 2, "note": "creates artificial time pressure"},
+        {"pattern": "\\bsilinmeden (?:önce )?paylaş\\w*", "type": "regex", "weight": 2, "note": "claims imminent deletion to drive sharing"},
+        {"pattern": "\\buyanın\\b", "type": "regex", "weight": 1, "note": "exhorts the audience to 'wake up'"}
+      ]
+    },
+    "ru": {
+      "fear_appeal": [
+        {"pattern": "(?:ваши|твои) дети (?:будут|могут|станут)", "type": "regex", "weight": 2, "note": "warns that the reader's children will be affected"},
+        {"pattern": "никто не (?:в безопасности|застрахован)", "type": "regex", "weight": 2, "note": "asserts that nobody is safe"},
+        {"pattern": "(?:вы|ты) (?:будете|будешь) следующи\\w*", "type": "regex", "weight": 2, "note": "warns the reader they will be next"},
+        {"pattern": "жить в страхе", "type": "phrase", "weight": 1, "note": "describes living in fear (weak)"}
+      ],
+      "threat_framing": [
+        {"pattern": "экзистенциальн\\w* угроз\\w*", "type": "regex", "weight": 1, "note": "frames something as an existential threat"},
+        {"pattern": "хотят (?:нас )?(?:уничтожить|стереть)", "type": "regex", "weight": 2, "note": "attributes an intent to destroy 'us'"},
+        {"pattern": "(?:наша|нашу) (?:страна|страну|родина|родину|цивилизация|цивилизацию|культура|культуру) (?:под угрозой|в опасности|атакуют)", "type": "regex", "weight": 2, "note": "describes the in-group as under threat"},
+        {"pattern": "стереть (?:нас )?с лица земли", "type": "regex", "weight": 2, "note": "frames an adversary as seeking annihilation"}
+      ],
+      "blame_assignment": [
+        {"pattern": "во всём виноват\\w*|во всем виноват\\w*", "type": "regex", "weight": 2, "note": "assigns total blame to one actor"},
+        {"pattern": "единственн\\w* (?:виновник\\w*|виноват\\w*)", "type": "regex", "weight": 2, "note": "names a single actor as the only one responsible"},
+        {"pattern": "руки в крови|кровь на (?:их|его|её|ее) руках", "type": "regex", "weight": 2, "note": "assigns moral guilt for deaths"}
+      ],
+      "victimization_framing": [
+        {"pattern": "мы (?:и есть )?(?:настоящие|истинные) жертвы", "type": "regex", "weight": 2, "note": "casts the speaker's group as the true victim"},
+        {"pattern": "весь мир против нас", "type": "phrase", "weight": 2, "note": "presents the in-group as besieged by everyone"},
+        {"pattern": "(?:преследуют|затыкают рот|наказывают|травят) (?:нас )?за правду", "type": "regex", "weight": 2, "note": "frames criticism as persecution for truth-telling"}
+      ],
+      "scapegoating": [
+        {"pattern": "(?:все|всё) наши (?:беды|проблемы) (?:из-за|от)", "type": "regex", "weight": 2, "note": "attributes all problems to a single cause"},
+        {"pattern": "корень всех (?:наших )?(?:бед|зол|проблем)", "type": "regex", "weight": 2, "note": "names something as the root of all evils"},
+        {"pattern": "избавимся от них", "type": "phrase", "weight": 2, "note": "calls for removing a group"},
+        {"pattern": "если бы не они", "type": "phrase", "weight": 1, "note": "implies a group alone causes the problems (weak)"}
+      ],
+      "conspiracy_narrative": [
+        {"pattern": "не хотят,? чтобы (?:вы|ты|мы) (?:знали|знал|узнали|узнал)", "type": "regex", "weight": 2, "note": "implies hidden knowledge suppressed by an unnamed group"},
+        {"pattern": "(?:это )?не (?:случайность|совпадение)", "type": "regex", "weight": 2, "note": "asserts a hidden intentional link between events"},
+        {"pattern": "(?:тайн\\w*|скрыт\\w*) (?:план\\w*|повестк\\w*|замысел)", "type": "regex", "weight": 2, "note": "posits a concealed plan"},
+        {"pattern": "то,? что (?:от вас|вам) (?:скрывают|не говорят)", "type": "regex", "weight": 2, "note": "claims information is hidden from the reader"},
+        {"pattern": "кукловод\\w*", "type": "regex", "weight": 1, "note": "posits hidden puppet-masters (single word)"}
+      ],
+      "false_dilemma": [
+        {"pattern": "(?:или|либо) (?:вы|ты) с нами,? (?:или|либо)", "type": "regex", "weight": 2, "note": "reduces positions to two camps"},
+        {"pattern": "кто не с нами,? тот против нас", "type": "regex", "weight": 2, "note": "treats non-support as opposition"},
+        {"pattern": "(?:есть )?только два (?:варианта|пути|выбора)", "type": "regex", "weight": 2, "note": "asserts only two options exist"},
+        {"pattern": "третьего не дано", "type": "phrase", "weight": 2, "note": "denies that a third option exists"}
+      ],
+      "unsupported_causal_claim": [
+        {"pattern": "это (?:лишь |только )?доказывает,? что", "type": "regex", "weight": 1, "note": "asserts proof without evidence"},
+        {"pattern": "единственное объяснение", "type": "phrase", "weight": 2, "note": "excludes alternative explanations"},
+        {"pattern": "(?:явно|очевидно) (?:вызван\\w*|спровоцирован\\w*)", "type": "regex", "weight": 2, "note": "asserts causation as obvious"},
+        {"pattern": "с тех пор как [^.!?\\n]{1,60}? (?:всё|все) (?:пошло|стало) (?:не так|хуже)", "type": "regex", "weight": 2, "note": "infers causation from temporal sequence"}
+      ],
+      "misleading_statistics": [
+        {"pattern": "\\d{1,3}(?:[.,]\\d+)?\\s?(?:%|процент\\w*) (?:людей|граждан|избирателей|врачей|учёных|ученых)", "type": "regex", "weight": 1, "note": "gives a population percentage with no source in the sentence", "unless": "(?:по данным|согласно|опрос|исследовани|источник|по словам)"},
+        {"pattern": "на 100\\s?% (?:доказано|уверен\\w*|гарантирован\\w*)|стопроцентно доказано", "type": "regex", "weight": 2, "note": "claims absolute (100%) certainty"},
+        {"pattern": "цифры не (?:лгут|врут)", "type": "regex", "weight": 2, "note": "presents numbers as beyond question"}
+      ],
+      "identity_appeal": [
+        {"pattern": "(?:настоящие|истинные) (?:патриоты|граждане)", "type": "regex", "weight": 2, "note": "defines an 'authentic' in-group"},
+        {"pattern": "враг\\w* народа", "type": "regex", "weight": 2, "note": "labels opponents enemies of the people"},
+        {"pattern": "мы против них", "type": "phrase", "weight": 2, "note": "frames politics as us-versus-them"},
+        {"pattern": "внутренн\\w* враг\\w*|враги внутри", "type": "regex", "weight": 2, "note": "labels members of society as internal enemies"},
+        {"pattern": "ненавидят (?:нас|всё наше|все наше)", "type": "regex", "weight": 1, "note": "attributes hatred of the in-group to others"}
+      ],
+      "loaded_language": [
+        {"pattern": "предател\\w*", "type": "regex", "weight": 1, "note": "uses a treason label"},
+        {"pattern": "(?:марионет\\w*|прихвост\\w*|лакеи|лакеев)", "type": "regex", "weight": 1, "note": "uses a subordination label"},
+        {"pattern": "(?:паразит\\w*|нелюд\\w*|выродк\\w*)", "type": "regex", "weight": 1, "note": "uses a dehumanising label"},
+        {"pattern": "(?:преступн\\w*|кровав\\w*|террористическ\\w*) (?:режим\\w*|хунт\\w*|клик\\w*)", "type": "regex", "weight": 2, "note": "applies a criminalising label to a government or group"},
+        {"pattern": "марионеточн\\w* (?:правительств\\w*|режим\\w*)", "type": "regex", "weight": 2, "note": "labels a government a puppet"}
+      ],
+      "appeal_to_authority_unsourced": [
+        {"pattern": "(?:эксперты|учёные|ученые|врачи|специалисты) (?:говорят|утверждают|предупреждают|сходятся|подтверждают)", "type": "regex", "weight": 1, "note": "invokes unnamed experts", "unless": "(?:университет|институт|по данным|согласно|министерств)"},
+        {"pattern": "(?:все|большинство) (?:экспертов|учёных|ученых|врачей|эксперты|учёные|ученые|врачи) (?:согласны|сходятся|говорят)", "type": "regex", "weight": 2, "note": "claims universal expert agreement without citation"},
+        {"pattern": "исследования (?:показывают|доказывают|доказали)", "type": "regex", "weight": 1, "note": "cites unnamed studies", "unless": "(?:опубликован|журнал|университет|\\(\\d{4}\\))"},
+        {"pattern": "всем известно,? что|все знают,? что", "type": "regex", "weight": 1, "note": "appeals to what 'everyone knows'"}
+      ],
+      "whataboutism": [
+        {"pattern": "а (?:как же|что насчёт|что насчет)", "type": "regex", "weight": 1, "note": "redirects to another issue (weak)"},
+        {"pattern": "кто (?:они|вы) такие,? чтобы (?:нас )?(?:учить|поучать|судить|критиковать)", "type": "regex", "weight": 2, "note": "challenges the critic's standing instead of the criticism"},
+        {"pattern": "(?:пусть|лучше бы) (?:сначала )?на себя посмотр\\w*", "type": "regex", "weight": 2, "note": "tells critics to address their own failings first"},
+        {"pattern": "на себя посмотрите", "type": "phrase", "weight": 2, "note": "tells critics to look at themselves first"}
+      ],
+      "ad_hominem": [
+        {"pattern": "кого волнует,? что (?:он|она|они) (?:говорит|думает|говорят)", "type": "regex", "weight": 2, "note": "dismisses an argument by dismissing the speaker"},
+        {"pattern": "(?:он|она) (?:всего лишь|просто|обычный|обычная) (?:идиот\\w*|клоун\\w*|лжец|лгун\\w*)", "type": "regex", "weight": 2, "note": "attacks the speaker's character"},
+        {"pattern": "чего (?:ещё |еще )?(?:ждать|ожидать) от", "type": "regex", "weight": 2, "note": "dismisses a claim because of who makes it"},
+        {"pattern": "(?:клоун\\w*|идиот\\w*)", "type": "regex", "weight": 1, "note": "uses a personal insult"}
+      ],
+      "urgency_call_to_action": [
+        {"pattern": "пока не (?:стало )?(?:слишком )?поздно", "type": "regex", "weight": 2, "note": "creates artificial time pressure"},
+        {"pattern": "(?:распространите|поделитесь|репост\\w*),? пока не (?:удалили|удалят)", "type": "regex", "weight": 2, "note": "claims imminent deletion to drive sharing"},
+        {"pattern": "просыпайтесь|проснитесь", "type": "regex", "weight": 1, "note": "exhorts the audience to 'wake up'"},
+        {"pattern": "действуйте (?:сейчас|немедленно)", "type": "regex", "weight": 1, "note": "demands immediate action"},
+        {"pattern": "время уходит", "type": "phrase", "weight": 1, "note": "creates time pressure"}
+      ]
+    },
+    "uk": {
+      "fear_appeal": [
+        {"pattern": "ніхто не (?:в безпеці|застрахований)", "type": "regex", "weight": 2, "note": "asserts that nobody is safe"},
+        {"pattern": "(?:ваші|твої) діти (?:будуть|можуть)", "type": "regex", "weight": 2, "note": "warns that the reader's children will be affected"},
+        {"pattern": "(?:ви|ти) (?:будете|будеш) наступн\\w*", "type": "regex", "weight": 2, "note": "warns the reader they will be next"}
+      ],
+      "threat_framing": [
+        {"pattern": "екзистенційн\\w* загроз\\w*", "type": "regex", "weight": 1, "note": "frames something as an existential threat"},
+        {"pattern": "хочуть (?:нас )?знищити", "type": "regex", "weight": 2, "note": "attributes an intent to destroy 'us'"},
+        {"pattern": "стерти (?:нас )?з лиця землі", "type": "regex", "weight": 2, "note": "frames an adversary as seeking annihilation"}
+      ],
+      "blame_assignment": [
+        {"pattern": "у всьому винн\\w*", "type": "regex", "weight": 2, "note": "assigns total blame to one actor"},
+        {"pattern": "єдин\\w* винуват\\w*", "type": "regex", "weight": 2, "note": "names a single actor as the only one responsible"},
+        {"pattern": "кров на (?:їхніх|його|її) руках|руки в крові", "type": "regex", "weight": 2, "note": "assigns moral guilt for deaths"}
+      ],
+      "victimization_framing": [
+        {"pattern": "ми (?:і є )?(?:справжні|істинні) жертви", "type": "regex", "weight": 2, "note": "casts the speaker's group as the true victim"},
+        {"pattern": "весь світ проти нас", "type": "phrase", "weight": 2, "note": "presents the in-group as besieged by everyone"},
+        {"pattern": "(?:переслідують|цькують|карають) (?:нас )?за правду", "type": "regex", "weight": 2, "note": "frames criticism as persecution for truth-telling"}
+      ],
+      "scapegoating": [
+        {"pattern": "(?:всі|усі) наші (?:біди|проблеми) (?:через|від)", "type": "regex", "weight": 2, "note": "attributes all problems to a single cause"},
+        {"pattern": "корінь усіх (?:наших )?(?:бід|проблем)", "type": "regex", "weight": 2, "note": "names something as the root of all evils"},
+        {"pattern": "позбудемося їх", "type": "phrase", "weight": 2, "note": "calls for removing a group"}
+      ],
+      "conspiracy_narrative": [
+        {"pattern": "не хочуть,? щоб (?:ви|ти|ми) (?:знали|знав|дізналися|дізнався)", "type": "regex", "weight": 2, "note": "implies hidden knowledge suppressed by an unnamed group"},
+        {"pattern": "(?:це )?не (?:випадковість|збіг)", "type": "regex", "weight": 2, "note": "asserts a hidden intentional link between events"},
+        {"pattern": "(?:таємн\\w*|прихован\\w*) (?:план\\w*|порядок денний)", "type": "regex", "weight": 2, "note": "posits a concealed plan"}
+      ],
+      "false_dilemma": [
+        {"pattern": "(?:або|чи) (?:ви|ти) з нами,? (?:або|чи)", "type": "regex", "weight": 2, "note": "reduces positions to two camps"},
+        {"pattern": "хто не з нами,? той проти нас", "type": "regex", "weight": 2, "note": "treats non-support as opposition"},
+        {"pattern": "третього не дано", "type": "phrase", "weight": 2, "note": "denies that a third option exists"}
+      ],
+      "unsupported_causal_claim": [
+        {"pattern": "це (?:лише )?доводить,? що", "type": "regex", "weight": 1, "note": "asserts proof without evidence"},
+        {"pattern": "єдине пояснення", "type": "phrase", "weight": 2, "note": "excludes alternative explanations"},
+        {"pattern": "(?:явно|очевидно) спричинен\\w*", "type": "regex", "weight": 2, "note": "asserts causation as obvious"}
+      ],
+      "misleading_statistics": [
+        {"pattern": "\\d{1,3}(?:[.,]\\d+)?\\s?(?:%|відсот\\w*) (?:людей|громадян|виборців|лікарів|науковців)", "type": "regex", "weight": 1, "note": "gives a population percentage with no source in the sentence", "unless": "(?:за даними|згідно|опитування|дослідження|джерело)"},
+        {"pattern": "на 100\\s?% (?:доведено|гарантовано)", "type": "regex", "weight": 2, "note": "claims absolute (100%) certainty"},
+        {"pattern": "цифри не брешуть", "type": "phrase", "weight": 2, "note": "presents numbers as beyond question"}
+      ],
+      "identity_appeal": [
+        {"pattern": "справжні (?:патріоти|громадяни)", "type": "regex", "weight": 2, "note": "defines an 'authentic' in-group"},
+        {"pattern": "ворог\\w* народу", "type": "regex", "weight": 2, "note": "labels opponents enemies of the people"},
+        {"pattern": "ми проти них", "type": "phrase", "weight": 2, "note": "frames politics as us-versus-them"}
+      ],
+      "loaded_language": [
+        {"pattern": "зрадник\\w*", "type": "regex", "weight": 1, "note": "uses a treason label"},
+        {"pattern": "(?:маріонет\\w*|посіпак\\w*|лакеї)", "type": "regex", "weight": 1, "note": "uses a subordination label"},
+        {"pattern": "(?:паразит\\w*|недолюд\\w*)", "type": "regex", "weight": 1, "note": "uses a dehumanising label"},
+        {"pattern": "маріонетков\\w* (?:уряд\\w*|режим\\w*)", "type": "regex", "weight": 2, "note": "labels a government a puppet"}
+      ],
+      "appeal_to_authority_unsourced": [
+        {"pattern": "(?:експерти|науковці|вчені|лікарі|фахівці) (?:кажуть|стверджують|попереджають|погоджуються)", "type": "regex", "weight": 1, "note": "invokes unnamed experts", "unless": "(?:університет|інститут|за даними|згідно|міністерств)"},
+        {"pattern": "(?:всі|усі|більшість) (?:експертів|науковців|експерти|науковці|вчені|лікарі) (?:погоджуються|кажуть)", "type": "regex", "weight": 2, "note": "claims universal expert agreement without citation"},
+        {"pattern": "дослідження (?:показують|доводять)", "type": "regex", "weight": 1, "note": "cites unnamed studies", "unless": "(?:опублікован|журнал|університет|\\(\\d{4}\\))"},
+        {"pattern": "всім відомо,? що|усі знають,? що", "type": "regex", "weight": 1, "note": "appeals to what 'everyone knows'"}
+      ],
+      "whataboutism": [
+        {"pattern": "а як же", "type": "phrase", "weight": 1, "note": "redirects to another issue (weak)"},
+        {"pattern": "хто (?:вони|ви) такі,? щоб (?:нас )?(?:повчати|судити|критикувати)", "type": "regex", "weight": 2, "note": "challenges the critic's standing instead of the criticism"},
+        {"pattern": "(?:хай|нехай) (?:спочатку )?на себе подивляться", "type": "regex", "weight": 2, "note": "tells critics to address their own failings first"}
+      ],
+      "ad_hominem": [
+        {"pattern": "кого хвилює,? що (?:він|вона|вони) (?:каже|думає|кажуть)", "type": "regex", "weight": 2, "note": "dismisses an argument by dismissing the speaker"},
+        {"pattern": "(?:він|вона) (?:просто|лише) (?:ідіот\\w*|клоун\\w*|брехун\\w*)", "type": "regex", "weight": 2, "note": "attacks the speaker's character"},
+        {"pattern": "чого (?:ще )?чекати від", "type": "regex", "weight": 2, "note": "dismisses a claim because of who makes it"},
+        {"pattern": "(?:клоун\\w*|ідіот\\w*)", "type": "regex", "weight": 1, "note": "uses a personal insult"}
+      ],
+      "urgency_call_to_action": [
+        {"pattern": "поки не (?:стало )?(?:занадто |надто )?пізно", "type": "regex", "weight": 2, "note": "creates artificial time pressure"},
+        {"pattern": "(?:поширте|поширюйте|поділіться),? поки не видалили", "type": "regex", "weight": 2, "note": "claims imminent deletion to drive sharing"},
+        {"pattern": "прокиньтеся", "type": "phrase", "weight": 1, "note": "exhorts the audience to 'wake up'"}
+      ]
+    },
+    "ar": {
+      "fear_appeal": [
+        {"pattern": "(?:أطفالكم|أبناءكم|أبناؤكم|أولادكم) (?:سيموتون|سيدفعون الثمن|في خطر)", "type": "regex", "weight": 2, "note": "warns that the reader's children will be harmed"},
+        {"pattern": "لا أحد في مأمن", "type": "phrase", "weight": 2, "note": "asserts that nobody is safe"},
+        {"pattern": "(?:ستكونون|ستكون) (?:التالين|التالي|الضحية التالية)", "type": "regex", "weight": 2, "note": "warns the reader they will be next"},
+        {"pattern": "نعيش في رعب", "type": "phrase", "weight": 1, "note": "describes living in terror (weak)"}
+      ],
+      "threat_framing": [
+        {"pattern": "تهديد وجودي", "type": "phrase", "weight": 1, "note": "frames something as an existential threat"},
+        {"pattern": "يريدون (?:تدميرنا|تدمير (?:بلادنا|وطننا|أمتنا|ديننا|هويتنا))", "type": "regex", "weight": 2, "note": "attributes an intent to destroy 'us'"},
+        {"pattern": "(?:أمتنا|وطننا|بلادنا|حضارتنا) (?:تحت الهجوم|مستهدفة|في خطر وجودي)", "type": "regex", "weight": 2, "note": "describes the in-group as under attack"},
+        {"pattern": "محونا من الخريطة", "type": "phrase", "weight": 2, "note": "frames an adversary as seeking annihilation"}
+      ],
+      "blame_assignment": [
+        {"pattern": "(?:كله|هذا كله|كل هذا) (?:خطؤهم|ذنبهم)", "type": "regex", "weight": 2, "note": "assigns total blame to one actor"},
+        {"pattern": "(?:هم|هو) (?:المسؤول|المسؤولون) (?:الوحيد|الوحيدون) عن", "type": "regex", "weight": 2, "note": "names a single actor as the only one responsible"},
+        {"pattern": "(?:الدماء|دماء) على أيديهم|أيديهم ملطخة بالدماء", "type": "regex", "weight": 2, "note": "assigns moral guilt for deaths"}
+      ],
+      "victimization_framing": [
+        {"pattern": "نحن (?:الضحايا|الضحية) (?:الحقيقيون|الحقيقية)", "type": "regex", "weight": 2, "note": "casts the speaker's group as the true victim"},
+        {"pattern": "العالم (?:كله|بأسره) ضدنا", "type": "regex", "weight": 2, "note": "presents the in-group as besieged by everyone"},
+        {"pattern": "(?:نضطهد|يضطهدوننا|يسكتوننا|يعاقبوننا|يلاحقوننا) لأننا نقول الحقيقة", "type": "regex", "weight": 2, "note": "frames criticism as persecution for truth-telling"}
+      ],
+      "scapegoating": [
+        {"pattern": "(?:كل|جميع) (?:مشاكلنا|مصائبنا|مشكلاتنا) (?:بسبب|سببها)", "type": "regex", "weight": 2, "note": "attributes all problems to a single cause"},
+        {"pattern": "أصل (?:كل|جميع) (?:الشرور|المشاكل|مصائبنا)", "type": "regex", "weight": 2, "note": "names something as the root of all evils"},
+        {"pattern": "تخلصوا منهم", "type": "phrase", "weight": 2, "note": "calls for removing a group"},
+        {"pattern": "لولاهم لما", "type": "phrase", "weight": 1, "note": "implies a group alone causes the problems (weak)"}
+      ],
+      "conspiracy_narrative": [
+        {"pattern": "لا يريدون(?:ك|كم)? أن (?:تعرف|تعرفوا|تعلم|تعلموا|ترى|تروا)", "type": "regex", "weight": 2, "note": "implies hidden knowledge suppressed by an unnamed group"},
+        {"pattern": "(?:ليست|ليس) (?:صدفة|مصادفة|من قبيل الصدفة)", "type": "regex", "weight": 2, "note": "asserts a hidden intentional link between events"},
+        {"pattern": "(?:أجندة|مخطط|خطة) (?:خفية|سرية)", "type": "regex", "weight": 2, "note": "posits a concealed plan"},
+        {"pattern": "ما (?:يخفونه|لا يقولونه) (?:عنكم|عنك|لكم)", "type": "regex", "weight": 2, "note": "claims information is hidden from the reader"},
+        {"pattern": "(?:أيادي|أياد|أيد) خفية", "type": "regex", "weight": 2, "note": "posits hidden hands behind events"}
+      ],
+      "false_dilemma": [
+        {"pattern": "إما (?:أن تكون|أنت|أنتم) معنا (?:أو|وإما)", "type": "regex", "weight": 2, "note": "reduces positions to two camps"},
+        {"pattern": "معنا أو ضدنا", "type": "phrase", "weight": 2, "note": "reduces positions to 'with us or against us'"},
+        {"pattern": "لا (?:يوجد|توجد) (?:سوى|إلا) (?:خياران|خيارين|طريقان|طريقين)", "type": "regex", "weight": 2, "note": "asserts only two options exist"},
+        {"pattern": "لا يوجد حل وسط", "type": "phrase", "weight": 2, "note": "denies intermediate positions"}
+      ],
+      "unsupported_causal_claim": [
+        {"pattern": "هذا (?:يثبت|دليل على) أن", "type": "regex", "weight": 1, "note": "asserts proof without evidence"},
+        {"pattern": "التفسير الوحيد", "type": "phrase", "weight": 2, "note": "excludes alternative explanations"},
+        {"pattern": "منذ أن [^.!?؟\\n]{1,60}? (?:ساءت|تدهورت) (?:الأمور|الأوضاع)", "type": "regex", "weight": 2, "note": "infers causation from temporal sequence"}
+      ],
+      "misleading_statistics": [
+        {"pattern": "\\d{1,3}(?:[.,٫]\\d+)?\\s?(?:%|٪|في المائة|بالمئة) من (?:الناس|المواطنين|الناخبين|الأطباء|العلماء)", "type": "regex", "weight": 1, "note": "gives a population percentage with no source in the sentence", "unless": "(?:وفق|حسب|بحسب|استطلاع|دراسة|مصدر|بيانات|إحصاءات)"},
+        {"pattern": "(?:بنسبة )?100\\s?(?:%|٪) (?:مؤكد|مضمون|مثبت)|مثبت (?:بنسبة )?100\\s?(?:%|٪)", "type": "regex", "weight": 2, "note": "claims absolute (100%) certainty"},
+        {"pattern": "الأرقام لا تكذب", "type": "phrase", "weight": 2, "note": "presents numbers as beyond question"}
+      ],
+      "identity_appeal": [
+        {"pattern": "(?:الوطنيون|المواطنون) الحقيقيون", "type": "regex", "weight": 2, "note": "defines an 'authentic' in-group"},
+        {"pattern": "(?:أعداء|عدو) الشعب", "type": "regex", "weight": 2, "note": "labels opponents enemies of the people"},
+        {"pattern": "العدو (?:الداخلي|من الداخل)", "type": "regex", "weight": 2, "note": "labels members of society as internal enemies"},
+        {"pattern": "(?:يكرهوننا|يكرهون كل ما نحن عليه)", "type": "regex", "weight": 1, "note": "attributes hatred of the in-group to others"}
+      ],
+      "loaded_language": [
+        {"pattern": "(?:خونة|خائن)", "type": "regex", "weight": 1, "note": "uses a treason label"},
+        {"pattern": "(?:دمى|أذناب|أذيال)", "type": "regex", "weight": 1, "note": "uses a subordination label"},
+        {"pattern": "(?:حشرات|جرذان|طفيليات)", "type": "regex", "weight": 1, "note": "uses a dehumanising label"},
+        {"pattern": "(?:نظام|عصابة) (?:ال)?(?:إجرامي|إجرامية|دموي|دموية|إرهابي|إرهابية)", "type": "regex", "weight": 2, "note": "applies a criminalising label to a government or group"},
+        {"pattern": "حكومة (?:ال)?(?:دمية|عميلة)", "type": "regex", "weight": 2, "note": "labels a government a puppet"}
+      ],
+      "appeal_to_authority_unsourced": [
+        {"pattern": "(?:خبراء|علماء|أطباء|مختصون) (?:يقولون|يؤكدون|يحذرون|متفقون|يجمعون)", "type": "regex", "weight": 1, "note": "invokes unnamed experts", "unless": "(?:جامعة|معهد|وزارة|بحسب|وفق)"},
+        {"pattern": "(?:كل|جميع|معظم) (?:الخبراء|العلماء|الأطباء) (?:يتفقون|متفقون|يقولون|يجمعون)", "type": "regex", "weight": 2, "note": "claims universal expert agreement without citation"},
+        {"pattern": "(?:دراسات|أبحاث) (?:تثبت|تؤكد)", "type": "regex", "weight": 1, "note": "cites unnamed studies", "unless": "(?:منشورة|مجلة|جامعة)"},
+        {"pattern": "الجميع يعرف(?:ون)? أن|من المعروف للجميع", "type": "regex", "weight": 1, "note": "appeals to what 'everyone knows'"}
+      ],
+      "whataboutism": [
+        {"pattern": "ماذا عن", "type": "phrase", "weight": 1, "note": "redirects to another issue (weak)"},
+        {"pattern": "(?:من هم|من أنتم) (?:حتى|لكي|كي) (?:ي|ت)\\w+", "type": "regex", "weight": 2, "note": "challenges the critic's standing instead of the criticism"},
+        {"pattern": "(?:فلينظروا|لينظروا|انظروا) (?:إلى )?(?:أنفسهم|أنفسكم) (?:أولا|أولاً)", "type": "regex", "weight": 2, "note": "tells critics to address their own failings first"},
+        {"pattern": "(?:هم|أنتم) (?:يفعلون|تفعلون) (?:الشيء )?نفسه", "type": "regex", "weight": 1, "note": "counters criticism with a tu quoque"}
+      ],
+      "ad_hominem": [
+        {"pattern": "من يهتم بما (?:يقول|يقوله|تقوله|يقولونه)", "type": "regex", "weight": 2, "note": "dismisses an argument by dismissing the speaker"},
+        {"pattern": "(?:هو|هي) (?:مجرد|ليس إلا|ليست إلا) (?:أحمق|حمقاء|مهرج|مهرجة|كاذب|كاذبة)", "type": "regex", "weight": 2, "note": "attacks the speaker's character"},
+        {"pattern": "ماذا (?:تتوقع|تتوقعون) من", "type": "regex", "weight": 2, "note": "dismisses a claim because of who makes it"},
+        {"pattern": "(?:مهرج|أحمق|معتوه)", "type": "regex", "weight": 1, "note": "uses a personal insult"}
+      ],
+      "urgency_call_to_action": [
+        {"pattern": "قبل فوات الأوان", "type": "phrase", "weight": 2, "note": "creates artificial time pressure"},
+        {"pattern": "(?:انشر|انشروا|شاركوا|شارك)(?:ها|وها)? قبل (?:أن )?(?:يحذف|تحذف|الحذف)", "type": "regex", "weight": 2, "note": "claims imminent deletion to drive sharing"},
+        {"pattern": "استيقظوا", "type": "phrase", "weight": 1, "note": "exhorts the audience to 'wake up'"},
+        {"pattern": "(?:تحركوا|تحرك) (?:الآن|فورا|فوراً)", "type": "regex", "weight": 1, "note": "demands immediate action"},
+        {"pattern": "الوقت ينفد", "type": "phrase", "weight": 1, "note": "creates time pressure"}
+      ]
+    },
+    "fa": {
+      "fear_appeal": [
+        {"pattern": "(?:فرزندانتان|فرزندان شما|بچه[\\u200c ]?های شما|بچه[\\u200c ]?هایتان) (?:در خطرند|در خطر هستند|خواهند مرد|قربانی)", "type": "regex", "weight": 2, "note": "warns that the reader's children will be harmed"},
+        {"pattern": "هیچ[\\u200c ]?کس در امان نیست", "type": "regex", "weight": 2, "note": "asserts that nobody is safe"},
+        {"pattern": "نفر بعدی (?:شما|تو) (?:هستید|هستی|خواهید بود)", "type": "regex", "weight": 2, "note": "warns the reader they will be next"}
+      ],
+      "threat_framing": [
+        {"pattern": "تهدید وجودی", "type": "phrase", "weight": 1, "note": "frames something as an existential threat"},
+        {"pattern": "می[\\u200c ]?خواهند (?:ما را|کشور ما را|ملت ما را|فرهنگ ما را) (?:نابود|محو)", "type": "regex", "weight": 2, "note": "attributes an intent to destroy 'us'"},
+        {"pattern": "(?:کشور|ملت|تمدن|فرهنگ) ما (?:زیر حمله|مورد هجوم|در معرض نابودی)", "type": "regex", "weight": 2, "note": "describes the in-group as under attack"},
+        {"pattern": "از روی نقشه محو", "type": "phrase", "weight": 2, "note": "frames an adversary as seeking annihilation"}
+      ],
+      "blame_assignment": [
+        {"pattern": "(?:همه[\\u200c ]?اش|همه چیز|همه) تقصیر (?:آنهاست|آن[\\u200c ]?هاست|اوست)", "type": "regex", "weight": 2, "note": "assigns total blame to one actor"},
+        {"pattern": "(?:تنها|یگانه) (?:مقصر|مسئول) (?:آنها|آن[\\u200c ]?ها|او) (?:هستند|است)", "type": "regex", "weight": 2, "note": "names a single actor as the only one responsible"},
+        {"pattern": "دست[\\u200c ]?(?:هایشان|شان) به خون آلوده", "type": "regex", "weight": 2, "note": "assigns moral guilt for deaths"}
+      ],
+      "victimization_framing": [
+        {"pattern": "ما (?:قربانیان|قربانی) (?:واقعی|اصلی) (?:هستیم|ایم)", "type": "regex", "weight": 2, "note": "casts the speaker's group as the true victim"},
+        {"pattern": "(?:تمام|همه) (?:دنیا|جهان) علیه ماست", "type": "regex", "weight": 2, "note": "presents the in-group as besieged by everyone"},
+        {"pattern": "به خاطر گفتن حقیقت (?:سرکوب|سانسور|مجازات|ساکت)", "type": "regex", "weight": 2, "note": "frames criticism as persecution for truth-telling"}
+      ],
+      "scapegoating": [
+        {"pattern": "(?:همه|تمام) مشکلات ما (?:از|به خاطر|تقصیر)", "type": "regex", "weight": 2, "note": "attributes all problems to a single cause"},
+        {"pattern": "ریشه (?:همه|تمام) (?:مشکلات|بدبختی[\\u200c ]?ها|شرور)", "type": "regex", "weight": 2, "note": "names something as the root of all evils"},
+        {"pattern": "از شر (?:آن[\\u200c ]?ها|آنها) خلاص|از شرشان خلاص", "type": "regex", "weight": 2, "note": "calls for removing a group"}
+      ],
+      "conspiracy_narrative": [
+        {"pattern": "نمی[\\u200c ]?خواهند (?:شما|تو) (?:بدانید|بدانی|ببینید)", "type": "regex", "weight": 2, "note": "implies hidden knowledge suppressed by an unnamed group"},
+        {"pattern": "(?:این )?(?:تصادفی|اتفاقی) نیست", "type": "regex", "weight": 2, "note": "asserts a hidden intentional link between events"},
+        {"pattern": "(?:نقشه|برنامه|دستور کار) (?:پنهان|مخفی|پنهانی)", "type": "regex", "weight": 2, "note": "posits a concealed plan"},
+        {"pattern": "دست[\\u200c ]?(?:های)? پنهان", "type": "regex", "weight": 2, "note": "posits hidden hands behind events"},
+        {"pattern": "آنچه از شما پنهان می[\\u200c ]?کنند", "type": "regex", "weight": 2, "note": "claims information is hidden from the reader"}
+      ],
+      "false_dilemma": [
+        {"pattern": "یا با ما(?:یید| هستید| هستی)? یا (?:بر|علیه)", "type": "regex", "weight": 2, "note": "reduces positions to two camps"},
+        {"pattern": "(?:فقط|تنها) دو (?:راه|گزینه|انتخاب) (?:وجود )?دار(?:د|یم)", "type": "regex", "weight": 2, "note": "asserts only two options exist"},
+        {"pattern": "راه (?:میانه|سومی)[\\u200c ]?(?:ای)? وجود ندارد", "type": "regex", "weight": 2, "note": "denies intermediate positions"}
+      ],
+      "unsupported_causal_claim": [
+        {"pattern": "این ثابت می[\\u200c ]?کند که", "type": "regex", "weight": 1, "note": "asserts proof without evidence"},
+        {"pattern": "تنها توضیح", "type": "phrase", "weight": 2, "note": "excludes alternative explanations"},
+        {"pattern": "از وقتی که [^.!?؟\\n]{1,60}? (?:همه چیز|اوضاع) (?:بدتر|خراب)", "type": "regex", "weight": 2, "note": "infers causation from temporal sequence"}
+      ],
+      "misleading_statistics": [
+        {"pattern": "\\d{1,3}(?:[.,٫]\\d+)?\\s?(?:%|٪|درصد) (?:مردم|شهروندان|رای[\\u200c ]?دهندگان|پزشکان|دانشمندان)", "type": "regex", "weight": 1, "note": "gives a population percentage with no source in the sentence", "unless": "(?:طبق|بر اساس|به گفته|نظرسنجی|پژوهش|منبع|آمار رسمی)"},
+        {"pattern": "(?:صد در صد|۱۰۰\\s?٪|100\\s?%) (?:ثابت شده|قطعی|تضمینی)", "type": "regex", "weight": 2, "note": "claims absolute (100%) certainty"},
+        {"pattern": "(?:اعداد|آمار|ارقام) دروغ نمی[\\u200c ]?گوی(?:ند|د)", "type": "regex", "weight": 2, "note": "presents numbers as beyond question"}
+      ],
+      "identity_appeal": [
+        {"pattern": "(?:میهن[\\u200c ]?پرستان|وطن[\\u200c ]?پرستان|شهروندان) (?:واقعی|راستین)", "type": "regex", "weight": 2, "note": "defines an 'authentic' in-group"},
+        {"pattern": "دشمن(?:ان)? (?:مردم|ملت)", "type": "regex", "weight": 2, "note": "labels opponents enemies of the people"},
+        {"pattern": "دشمن (?:داخلی|درون)", "type": "regex", "weight": 2, "note": "labels members of society as internal enemies"}
+      ],
+      "loaded_language": [
+        {"pattern": "(?:خائن|خائنان|خائنین)", "type": "regex", "weight": 1, "note": "uses a treason label"},
+        {"pattern": "(?:مزدور|مزدوران|نوکران)", "type": "regex", "weight": 1, "note": "uses a subordination label"},
+        {"pattern": "(?:انگل[\\u200c ]?ها|حشرات)", "type": "regex", "weight": 1, "note": "uses a dehumanising label"},
+        {"pattern": "(?:رژیم|دولت) (?:جنایتکار|خونخوار|تروریست|دست[\\u200c ]?نشانده)", "type": "regex", "weight": 2, "note": "applies a criminalising or puppet label to a government"}
+      ],
+      "appeal_to_authority_unsourced": [
+        {"pattern": "(?:کارشناسان|دانشمندان|پزشکان|متخصصان) (?:می[\\u200c ]?گویند|هشدار می[\\u200c ]?دهند|معتقدند|توافق دارند)", "type": "regex", "weight": 1, "note": "invokes unnamed experts", "unless": "(?:دانشگاه|موسسه|وزارت|به گفته|طبق)"},
+        {"pattern": "(?:همه|تمام|اکثر) (?:کارشناسان|دانشمندان|پزشکان) (?:توافق دارند|می[\\u200c ]?گویند|متفق)", "type": "regex", "weight": 2, "note": "claims universal expert agreement without citation"},
+        {"pattern": "(?:تحقیقات|مطالعات) (?:ثابت کرده|نشان داده)", "type": "regex", "weight": 1, "note": "cites unnamed studies", "unless": "(?:دانشگاه|مجله|منتشر)"},
+        {"pattern": "همه می[\\u200c ]?دانند که", "type": "regex", "weight": 1, "note": "appeals to what 'everyone knows'"}
+      ],
+      "whataboutism": [
+        {"pattern": "(?:آنها|شما) (?:کی|چه کسی) هستند که (?:به ما )?(?:درس|موعظه|قضاوت)", "type": "regex", "weight": 2, "note": "challenges the critic's standing instead of the criticism"},
+        {"pattern": "(?:اول|ابتدا) به (?:خودشان|خودتان) نگاه (?:کنند|کنید)", "type": "regex", "weight": 2, "note": "tells critics to address their own failings first"},
+        {"pattern": "(?:پس|اما) (?:درباره|در مورد) (?:خودشان|خودتان)", "type": "regex", "weight": 1, "note": "redirects to the critic's own conduct (weak)"}
+      ],
+      "ad_hominem": [
+        {"pattern": "چه اهمیتی دارد (?:او|آنها) چه (?:می[\\u200c ]?گوید|می[\\u200c ]?گویند)", "type": "regex", "weight": 2, "note": "dismisses an argument by dismissing the speaker"},
+        {"pattern": "(?:او|این آدم) (?:فقط|صرفا) یک (?:احمق|دلقک|دروغگو)", "type": "regex", "weight": 2, "note": "attacks the speaker's character"},
+        {"pattern": "از (?:چنین|این) (?:آدمی|کسی) چه انتظاری", "type": "regex", "weight": 2, "note": "dismisses a claim because of who makes it"},
+        {"pattern": "(?:احمق|دلقک)", "type": "regex", "weight": 1, "note": "uses a personal insult"}
+      ],
+      "urgency_call_to_action": [
+        {"pattern": "(?:قبل|پیش) از (?:اینکه|آنکه) دیر شود", "type": "regex", "weight": 2, "note": "creates artificial time pressure"},
+        {"pattern": "(?:منتشر کنید|پخش کنید|به اشتراک بگذارید) (?:قبل|پیش) از (?:اینکه|آنکه) (?:حذف|پاک)", "type": "regex", "weight": 2, "note": "claims imminent deletion to drive sharing"},
+        {"pattern": "بیدار شوید", "type": "phrase", "weight": 1, "note": "exhorts the audience to 'wake up'"},
+        {"pattern": "(?:همین الان|فورا|فوراً) اقدام کنید", "type": "regex", "weight": 1, "note": "demands immediate action"}
+      ]
+    },
+    "ur": {
+      "fear_appeal": [
+        {"pattern": "کوئی بھی محفوظ نہیں", "type": "phrase", "weight": 2, "note": "asserts that nobody is safe"},
+        {"pattern": "آپ کے بچے (?:خطرے میں|مر جائیں گے)", "type": "regex", "weight": 2, "note": "warns that the reader's children will be harmed"},
+        {"pattern": "اگلی باری (?:آپ|تمہاری) (?:کی|ہے)", "type": "regex", "weight": 2, "note": "warns the reader they will be next"}
+      ],
+      "threat_framing": [
+        {"pattern": "وجودی خطرہ", "type": "phrase", "weight": 1, "note": "frames something as an existential threat"},
+        {"pattern": "(?:ہمیں|ہمارے ملک کو|ہماری قوم کو) (?:تباہ|ختم) کرنا چاہتے ہیں", "type": "regex", "weight": 2, "note": "attributes an intent to destroy 'us'"},
+        {"pattern": "(?:ہماری قوم|ہمارا ملک|ہماری تہذیب) (?:حملے کی زد میں|خطرے میں) ہے", "type": "regex", "weight": 2, "note": "describes the in-group as under attack"}
+      ],
+      "blame_assignment": [
+        {"pattern": "(?:سب|یہ سب) (?:انہی|ان) کا قصور ہے", "type": "regex", "weight": 2, "note": "assigns total blame to one actor"},
+        {"pattern": "(?:واحد|اکیلے) ذمہ دار (?:وہی|یہی) ہیں", "type": "regex", "weight": 2, "note": "names a single actor as the only one responsible"},
+        {"pattern": "ان کے ہاتھ خون سے رنگے", "type": "phrase", "weight": 2, "note": "assigns moral guilt for deaths"}
+      ],
+      "victimization_framing": [
+        {"pattern": "اصل (?:متاثرین|مظلوم) ہم ہیں", "type": "regex", "weight": 2, "note": "casts the speaker's group as the true victim"},
+        {"pattern": "ساری دنیا ہمارے خلاف ہے", "type": "phrase", "weight": 2, "note": "presents the in-group as besieged by everyone"},
+        {"pattern": "سچ بولنے (?:کی|پر) (?:سزا|ہمیں خاموش)", "type": "regex", "weight": 2, "note": "frames criticism as persecution for truth-telling"}
+      ],
+      "scapegoating": [
+        {"pattern": "ہمارے (?:تمام|سارے) مسائل (?:کی وجہ|ان کی وجہ سے)", "type": "regex", "weight": 2, "note": "attributes all problems to a single cause"},
+        {"pattern": "(?:تمام|ساری) برائیوں کی جڑ", "type": "regex", "weight": 2, "note": "names something as the root of all evils"},
+        {"pattern": "ان سے چھٹکارا", "type": "phrase", "weight": 1, "note": "calls for getting rid of a group (weak)"}
+      ],
+      "conspiracy_narrative": [
+        {"pattern": "نہیں چاہتے کہ آپ (?:جانیں|جان سکیں|دیکھیں)", "type": "regex", "weight": 2, "note": "implies hidden knowledge suppressed by an unnamed group"},
+        {"pattern": "یہ (?:محض )?اتفاق نہیں", "type": "regex", "weight": 2, "note": "asserts a hidden intentional link between events"},
+        {"pattern": "(?:خفیہ|پوشیدہ) (?:ایجنڈا|منصوبہ|سازش)", "type": "regex", "weight": 2, "note": "posits a concealed plan"}
+      ],
+      "false_dilemma": [
+        {"pattern": "یا تو (?:آپ )?ہمارے ساتھ ہیں یا", "type": "regex", "weight": 2, "note": "reduces positions to two camps"},
+        {"pattern": "صرف دو (?:ہی )?(?:راستے|آپشن|انتخاب)", "type": "regex", "weight": 2, "note": "asserts only two options exist"},
+        {"pattern": "درمیانی راستہ نہیں", "type": "phrase", "weight": 2, "note": "denies intermediate positions"}
+      ],
+      "unsupported_causal_claim": [
+        {"pattern": "یہ ثابت (?:کرتا|ہوتا) ہے کہ", "type": "regex", "weight": 1, "note": "asserts proof without evidence"},
+        {"pattern": "واحد وضاحت", "type": "phrase", "weight": 2, "note": "excludes alternative explanations"},
+        {"pattern": "(?:صاف|واضح) طور پر (?:اسی|ان) کی وجہ سے", "type": "regex", "weight": 2, "note": "asserts causation as obvious"}
+      ],
+      "misleading_statistics": [
+        {"pattern": "\\d{1,3}(?:[.,]\\d+)?\\s?(?:%|فیصد) (?:لوگ|شہری|ووٹرز|ڈاکٹر)", "type": "regex", "weight": 1, "note": "gives a population percentage with no source in the sentence", "unless": "(?:کے مطابق|سروے|تحقیق|ذرائع|اعداد و شمار)"},
+        {"pattern": "(?:سو فیصد|100\\s?%) (?:ثابت|یقینی|گارنٹی)", "type": "regex", "weight": 2, "note": "claims absolute (100%) certainty"},
+        {"pattern": "اعداد جھوٹ نہیں بولتے", "type": "phrase", "weight": 2, "note": "presents numbers as beyond question"}
+      ],
+      "identity_appeal": [
+        {"pattern": "(?:سچے|اصل) (?:محب وطن|محبِ وطن|شہری)", "type": "regex", "weight": 2, "note": "defines an 'authentic' in-group"},
+        {"pattern": "(?:عوام|قوم) (?:کے|کا) دشمن", "type": "regex", "weight": 2, "note": "labels opponents enemies of the people"},
+        {"pattern": "ہم بمقابلہ وہ", "type": "phrase", "weight": 1, "note": "frames politics as us-versus-them (weak)"}
+      ],
+      "loaded_language": [
+        {"pattern": "(?:غدار|غداروں)", "type": "regex", "weight": 1, "note": "uses a treason label"},
+        {"pattern": "کٹھ ?پتلی", "type": "regex", "weight": 1, "note": "uses a puppet label"},
+        {"pattern": "(?:کیڑے مکوڑے|طفیلی)", "type": "regex", "weight": 1, "note": "uses a dehumanising label"},
+        {"pattern": "کٹھ ?پتلی (?:حکومت|حکمران)", "type": "regex", "weight": 2, "note": "labels a government a puppet"}
+      ],
+      "appeal_to_authority_unsourced": [
+        {"pattern": "(?:ماہرین|سائنسدان|ڈاکٹر) (?:کہتے ہیں|کا کہنا ہے|متفق ہیں|خبردار کرتے ہیں)", "type": "regex", "weight": 1, "note": "invokes unnamed experts", "unless": "(?:یونیورسٹی|ادارے|وزارت|کے مطابق)"},
+        {"pattern": "(?:تمام|سب|زیادہ تر) (?:ماہرین|سائنسدان|ڈاکٹر) (?:متفق ہیں|کہتے ہیں)", "type": "regex", "weight": 2, "note": "claims universal expert agreement without citation"},
+        {"pattern": "سب جانتے ہیں کہ", "type": "phrase", "weight": 1, "note": "appeals to what 'everyone knows'"}
+      ],
+      "whataboutism": [
+        {"pattern": "وہ کون ہوتے ہیں (?:ہمیں )?(?:سبق|لیکچر|نصیحت)", "type": "regex", "weight": 2, "note": "challenges the critic's standing instead of the criticism"},
+        {"pattern": "پہلے (?:اپنے|اپنی) گریبان میں (?:جھانکیں|جھانکو)", "type": "regex", "weight": 2, "note": "tells critics to address their own failings first"},
+        {"pattern": "(?:وہ|آپ) بھی (?:تو )?یہی کرتے ہیں", "type": "regex", "weight": 1, "note": "counters criticism with a tu quoque"}
+      ],
+      "ad_hominem": [
+        {"pattern": "کسے پرواہ (?:کہ )?(?:وہ|یہ) کیا (?:کہتا|کہتی|کہتے)", "type": "regex", "weight": 2, "note": "dismisses an argument by dismissing the speaker"},
+        {"pattern": "(?:وہ|یہ) (?:صرف|محض) ایک (?:احمق|مسخرہ|جھوٹا)", "type": "regex", "weight": 2, "note": "attacks the speaker's character"},
+        {"pattern": "(?:احمق|مسخرہ)", "type": "regex", "weight": 1, "note": "uses a personal insult"}
+      ],
+      "urgency_call_to_action": [
+        {"pattern": "(?:اس سے پہلے کہ|قبل اس کے کہ) (?:بہت )?دیر ہو جائے", "type": "regex", "weight": 2, "note": "creates artificial time pressure"},
+        {"pattern": "(?:ڈیلیٹ|حذف) ہونے سے پہلے (?:شیئر|پھیلا)", "type": "regex", "weight": 2, "note": "claims imminent deletion to drive sharing"},
+        {"pattern": "جاگو", "type": "phrase", "weight": 1, "note": "exhorts the audience to 'wake up'"}
+      ]
+    },
+    "hi": {
+      "fear_appeal": [
+        {"pattern": "कोई भी सुरक्षित नहीं है", "type": "phrase", "weight": 2, "note": "asserts that nobody is safe"},
+        {"pattern": "आपके बच्चे (?:खतरे में|ख़तरे में|मर जाएंगे|मारे जाएंगे)", "type": "regex", "weight": 2, "note": "warns that the reader's children will be harmed"},
+        {"pattern": "अगला (?:नंबर )?(?:आपका|तुम्हारा) (?:है|होगा)", "type": "regex", "weight": 2, "note": "warns the reader they will be next"}
+      ],
+      "threat_framing": [
+        {"pattern": "अस्तित्व (?:का|के लिए) (?:खतरा|ख़तरा)", "type": "regex", "weight": 1, "note": "frames something as an existential threat"},
+        {"pattern": "(?:हमें|हमारे देश को|हमारी संस्कृति को) (?:नष्ट|खत्म|ख़त्म|तबाह) करना चाहते हैं", "type": "regex", "weight": 2, "note": "attributes an intent to destroy 'us'"},
+        {"pattern": "(?:हमारा देश|हमारी संस्कृति|हमारी सभ्यता) (?:खतरे में|ख़तरे में|हमले की चपेट में) है", "type": "regex", "weight": 2, "note": "describes the in-group as under attack"}
+      ],
+      "blame_assignment": [
+        {"pattern": "(?:सब|यह सब) (?:उन्हीं|उनकी|उसकी) (?:की )?(?:गलती|ग़लती) है", "type": "regex", "weight": 2, "note": "assigns total blame to one actor"},
+        {"pattern": "(?:एकमात्र|अकेले) (?:जिम्मेदार|ज़िम्मेदार|दोषी) (?:वही|वे) (?:हैं|है)", "type": "regex", "weight": 2, "note": "names a single actor as the only one responsible"},
+        {"pattern": "उनके हाथ खून से रंगे", "type": "phrase", "weight": 2, "note": "assigns moral guilt for deaths"}
+      ],
+      "victimization_framing": [
+        {"pattern": "असली (?:पीड़ित|शिकार) (?:हम|हम ही) हैं", "type": "regex", "weight": 2, "note": "casts the speaker's group as the true victim"},
+        {"pattern": "पूरी दुनिया हमारे (?:खिलाफ|ख़िलाफ़) है", "type": "regex", "weight": 2, "note": "presents the in-group as besieged by everyone"},
+        {"pattern": "सच बोलने (?:की|के लिए) (?:सजा|सज़ा)", "type": "regex", "weight": 2, "note": "frames criticism as persecution for truth-telling"}
+      ],
+      "scapegoating": [
+        {"pattern": "हमारी (?:सारी|सभी) समस्याओं (?:की जड़|के लिए) (?:वे|ये|यही)", "type": "regex", "weight": 2, "note": "attributes all problems to a single cause"},
+        {"pattern": "(?:सारी|सभी) बुराइयों की जड़", "type": "regex", "weight": 2, "note": "names something as the root of all evils"},
+        {"pattern": "इनसे छुटकारा", "type": "phrase", "weight": 1, "note": "calls for getting rid of a group (weak)"}
+      ],
+      "conspiracy_narrative": [
+        {"pattern": "नहीं चाहते कि आप (?:जानें|जान पाएं|देखें)", "type": "regex", "weight": 2, "note": "implies hidden knowledge suppressed by an unnamed group"},
+        {"pattern": "यह (?:संयोग|इत्तेफाक|इत्तेफ़ाक़) नहीं", "type": "regex", "weight": 2, "note": "asserts a hidden intentional link between events"},
+        {"pattern": "(?:छिपा हुआ|गुप्त) (?:एजेंडा|एजेंडे|षड्यंत्र|साजिश|साज़िश)", "type": "regex", "weight": 2, "note": "posits a concealed plan"}
+      ],
+      "false_dilemma": [
+        {"pattern": "या तो (?:आप|तुम) हमारे साथ (?:हैं|हो) या", "type": "regex", "weight": 2, "note": "reduces positions to two camps"},
+        {"pattern": "(?:सिर्फ|सिर्फ़|केवल) दो (?:ही )?(?:रास्ते|विकल्प)", "type": "regex", "weight": 2, "note": "asserts only two options exist"},
+        {"pattern": "कोई बीच का रास्ता नहीं", "type": "phrase", "weight": 2, "note": "denies intermediate positions"}
+      ],
+      "unsupported_causal_claim": [
+        {"pattern": "यह साबित (?:करता|होता) है कि", "type": "regex", "weight": 1, "note": "asserts proof without evidence"},
+        {"pattern": "एकमात्र स्पष्टीकरण", "type": "phrase", "weight": 2, "note": "excludes alternative explanations"},
+        {"pattern": "(?:साफ|साफ़|स्पष्ट) (?:तौर|रूप) (?:पर|से) (?:इसी|उन्हीं) की वजह से", "type": "regex", "weight": 2, "note": "asserts causation as obvious"}
+      ],
+      "misleading_statistics": [
+        {"pattern": "\\d{1,3}(?:[.,]\\d+)?\\s?(?:%|प्रतिशत) (?:लोग|नागरिक|मतदाता|डॉक्टर)", "type": "regex", "weight": 1, "note": "gives a population percentage with no source in the sentence", "unless": "(?:के अनुसार|सर्वेक्षण|सर्वे|अध्ययन|स्रोत|आंकड़ों)"},
+        {"pattern": "(?:सौ प्रतिशत|100\\s?%) (?:साबित|पक्का|गारंटी)", "type": "regex", "weight": 2, "note": "claims absolute (100%) certainty"},
+        {"pattern": "आंकड़े झूठ नहीं बोलते", "type": "phrase", "weight": 2, "note": "presents numbers as beyond question"}
+      ],
+      "identity_appeal": [
+        {"pattern": "(?:सच्चे|असली) (?:देशभक्त|नागरिक)", "type": "regex", "weight": 2, "note": "defines an 'authentic' in-group"},
+        {"pattern": "(?:जनता|देश) (?:के|का) दुश्मन", "type": "regex", "weight": 2, "note": "labels opponents enemies of the people"},
+        {"pattern": "हम बनाम वे", "type": "phrase", "weight": 1, "note": "frames politics as us-versus-them (weak)"}
+      ],
+      "loaded_language": [
+        {"pattern": "(?:गद्दार|गद्दारों)", "type": "regex", "weight": 1, "note": "uses a treason label"},
+        {"pattern": "(?:कठपुतली|कठपुतलियों|चमचे|चमचों)", "type": "regex", "weight": 1, "note": "uses a subordination label"},
+        {"pattern": "(?:कीड़े-मकोड़े|परजीवी)", "type": "regex", "weight": 1, "note": "uses a dehumanising label"},
+        {"pattern": "कठपुतली (?:सरकार|शासन)", "type": "regex", "weight": 2, "note": "labels a government a puppet"}
+      ],
+      "appeal_to_authority_unsourced": [
+        {"pattern": "(?:विशेषज्ञ|वैज्ञानिक|डॉक्टर) (?:कहते हैं|मानते हैं|चेतावनी देते हैं|सहमत हैं)", "type": "regex", "weight": 1, "note": "invokes unnamed experts", "unless": "(?:विश्वविद्यालय|संस्थान|मंत्रालय|के अनुसार)"},
+        {"pattern": "(?:सभी|सारे|ज्यादातर|ज़्यादातर) (?:विशेषज्ञ|वैज्ञानिक|डॉक्टर) (?:सहमत हैं|कहते हैं)", "type": "regex", "weight": 2, "note": "claims universal expert agreement without citation"},
+        {"pattern": "सब जानते हैं कि", "type": "phrase", "weight": 1, "note": "appeals to what 'everyone knows'"}
+      ],
+      "whataboutism": [
+        {"pattern": "कौन होते हैं (?:हमें )?(?:सिखाने|उपदेश देने|भाषण देने|ज्ञान देने)", "type": "regex", "weight": 2, "note": "challenges the critic's standing instead of the criticism"},
+        {"pattern": "पहले (?:अपने|अपनी) (?:गिरेबान|गिरेबां) में (?:झांकें|झांको|झाँकें)", "type": "regex", "weight": 2, "note": "tells critics to address their own failings first"},
+        {"pattern": "(?:वे|आप) भी (?:तो )?यही करते हैं", "type": "regex", "weight": 1, "note": "counters criticism with a tu quoque"}
+      ],
+      "ad_hominem": [
+        {"pattern": "किसे परवाह (?:है )?(?:कि )?(?:वह|वो|ये) क्या (?:कहता|कहती|कहते)", "type": "regex", "weight": 2, "note": "dismisses an argument by dismissing the speaker"},
+        {"pattern": "(?:वह|वो|ये) (?:सिर्फ|सिर्फ़|बस) एक (?:मूर्ख|जोकर|झूठा)", "type": "regex", "weight": 2, "note": "attacks the speaker's character"},
+        {"pattern": "(?:मूर्ख|जोकर)", "type": "regex", "weight": 1, "note": "uses a personal insult"}
+      ],
+      "urgency_call_to_action": [
+        {"pattern": "(?:इससे पहले कि|पहले कि) (?:बहुत )?देर हो जाए", "type": "regex", "weight": 2, "note": "creates artificial time pressure"},
+        {"pattern": "(?:डिलीट|हटाए जाने) (?:होने )?से पहले (?:शेयर|फैलाएं|फैलाओ)", "type": "regex", "weight": 2, "note": "claims imminent deletion to drive sharing"},
+        {"pattern": "जागो", "type": "phrase", "weight": 1, "note": "exhorts the audience to 'wake up'"}
+      ]
+    },
+    "zh": {
+      "fear_appeal": [
+        {"pattern": "(?:你们|你們|你|您)的(?:孩子|家人)(?:将会|將會|会|會|可能)(?:死|受害|遭殃|面临危险|面臨危險)", "type": "regex", "weight": 2, "note": "warns that the reader's family will be harmed"},
+        {"pattern": "没有人是安全的|沒有人是安全的|谁都不安全|誰都不安全", "type": "regex", "weight": 2, "note": "asserts that nobody is safe"},
+        {"pattern": "下一个就是你|下一個就是你", "type": "regex", "weight": 2, "note": "warns the reader they will be next"},
+        {"pattern": "生活在恐惧中|生活在恐懼中", "type": "regex", "weight": 1, "note": "describes living in fear (weak)"}
+      ],
+      "threat_framing": [
+        {"pattern": "生存威胁|生存威脅", "type": "regex", "weight": 1, "note": "frames something as an existential threat"},
+        {"pattern": "(?:想要|企图|企圖|妄图|妄圖)(?:摧毁|摧毀|消灭|消滅)(?:我们|我們)", "type": "regex", "weight": 2, "note": "attributes an intent to destroy 'us'"},
+        {"pattern": "(?:我们|我們)的(?:国家|國家|民族|文明|文化)(?:正在)?(?:遭到|受到)(?:攻击|攻擊|围攻|圍攻)", "type": "regex", "weight": 2, "note": "describes the in-group as under attack"},
+        {"pattern": "(?:从|從)地(?:图|圖)上抹去", "type": "regex", "weight": 2, "note": "frames an adversary as seeking annihilation"}
+      ],
+      "blame_assignment": [
+        {"pattern": "(?:全|都)是(?:他们|他們|他|她)的(?:错|錯)", "type": "regex", "weight": 2, "note": "assigns total blame to one actor"},
+        {"pattern": "(?:唯一|真正)的罪魁(?:祸|禍)首", "type": "regex", "weight": 2, "note": "names a single actor as the only one responsible"},
+        {"pattern": "(?:双手|雙手)沾(?:满|滿)(?:鲜血|鮮血)", "type": "regex", "weight": 2, "note": "assigns moral guilt for deaths"}
+      ],
+      "victimization_framing": [
+        {"pattern": "(?:我们|我們)才是(?:真正的)?受害者", "type": "regex", "weight": 2, "note": "casts the speaker's group as the true victim"},
+        {"pattern": "全世界都在(?:反对|反對|针对|針對)(?:我们|我們)", "type": "regex", "weight": 2, "note": "presents the in-group as besieged by everyone"},
+        {"pattern": "因(?:为|為)(?:说|說)(?:了)?真(?:话|話)(?:而)?(?:被|遭)(?:打压|打壓|封杀|封殺|迫害|噤声|噤聲)", "type": "regex", "weight": 2, "note": "frames criticism as persecution for truth-telling"}
+      ],
+      "scapegoating": [
+        {"pattern": "(?:我们|我們)(?:所有|一切)的(?:问题|問題|苦难|苦難)都(?:是因为|是因為|源于|源於|怪)", "type": "regex", "weight": 2, "note": "attributes all problems to a single cause"},
+        {"pattern": "万恶之源|萬惡之源", "type": "regex", "weight": 1, "note": "names something as the source of all evil (idiom)"},
+        {"pattern": "(?:除掉|赶走|趕走)(?:他们|他們)(?:就|，)", "type": "regex", "weight": 2, "note": "implies removing a group would solve problems"}
+      ],
+      "conspiracy_narrative": [
+        {"pattern": "(?:他们|他們)不想(?:让|讓)(?:你|你们|你們|大家)知道", "type": "regex", "weight": 2, "note": "implies hidden knowledge suppressed by an unnamed group"},
+        {"pattern": "(?:这|這)(?:绝|絕)?(?:不是|并非|並非)巧合", "type": "regex", "weight": 2, "note": "asserts a hidden intentional link between events"},
+        {"pattern": "(?:秘密|隐藏|隱藏)的?(?:议程|議程|计划|計劃|阴谋|陰謀)", "type": "regex", "weight": 2, "note": "posits a concealed plan"},
+        {"pattern": "幕后黑手|幕後黑手", "type": "regex", "weight": 1, "note": "posits a hidden hand behind events (idiom)"},
+        {"pattern": "(?:媒体|媒體)(?:不会|不會)(?:告诉|告訴)你", "type": "regex", "weight": 2, "note": "claims the media systematically suppresses the truth"}
+      ],
+      "false_dilemma": [
+        {"pattern": "不是(?:朋友|站在我们这边|站在我們這邊)就是(?:敌人|敵人)", "type": "regex", "weight": 2, "note": "reduces positions to friend or enemy"},
+        {"pattern": "要么[^。！？\\n]{1,30}要么|要麼[^。！？\\n]{1,30}要麼", "type": "regex", "weight": 1, "note": "frames a binary 'either ... or' (also neutral usage)"},
+        {"pattern": "(?:只有|只剩)(?:两|兩)(?:种|種|个|個)?(?:选择|選擇)", "type": "regex", "weight": 2, "note": "asserts only two options exist"},
+        {"pattern": "没有中间(?:路线|地带)|沒有中間(?:路線|地帶)", "type": "regex", "weight": 2, "note": "denies intermediate positions"}
+      ],
+      "unsupported_causal_claim": [
+        {"pattern": "(?:这|這)(?:恰恰|正好)?(?:证明|證明)了", "type": "regex", "weight": 1, "note": "asserts proof without evidence"},
+        {"pattern": "唯一的解(?:释|釋)", "type": "regex", "weight": 2, "note": "excludes alternative explanations"},
+        {"pattern": "(?:显然|顯然|很明显|很明顯)是(?:由|因为|因為)[^。！？\\n]{1,20}(?:造成|导致|導致|引起)", "type": "regex", "weight": 2, "note": "asserts causation as obvious"}
+      ],
+      "misleading_statistics": [
+        {"pattern": "\\d{1,3}(?:\\.\\d+)?\\s?%的(?:人|民众|民眾|公民|选民|選民|医生|醫生|科学家|科學家)", "type": "regex", "weight": 1, "note": "gives a population percentage with no source in the sentence", "unless": "(?:据|據|根据|根據|调查|調查|研究|来源|來源|统计|統計|数据显示|數據顯示)"},
+        {"pattern": "百分之百(?:证明|證明|确定|確定|安全)|100\\s?%(?:证明|證明|确定|確定)", "type": "regex", "weight": 2, "note": "claims absolute (100%) certainty"},
+        {"pattern": "数字不会说谎|數字不會說謊", "type": "regex", "weight": 2, "note": "presents numbers as beyond question"}
+      ],
+      "identity_appeal": [
+        {"pattern": "真正的(?:爱国者|愛國者|公民)", "type": "regex", "weight": 2, "note": "defines an 'authentic' in-group"},
+        {"pattern": "人民(?:的)?公敌|人民(?:的)?公敵", "type": "regex", "weight": 2, "note": "labels opponents enemies of the people"},
+        {"pattern": "内部的敌人|內部的敵人", "type": "regex", "weight": 2, "note": "labels members of society as internal enemies"},
+        {"pattern": "(?:我们|我們)和(?:他们|他們)不(?:一样|一樣)", "type": "regex", "weight": 1, "note": "draws an in-group boundary (weak)"}
+      ],
+      "loaded_language": [
+        {"pattern": "叛徒|卖国贼|賣國賊", "type": "regex", "weight": 1, "note": "uses a treason label"},
+        {"pattern": "走狗|傀儡|爪牙", "type": "regex", "weight": 1, "note": "uses a subordination label"},
+        {"pattern": "寄生虫|寄生蟲|蛀虫|蛀蟲", "type": "regex", "weight": 1, "note": "uses a dehumanising label"},
+        {"pattern": "傀儡(?:政府|政权|政權)", "type": "regex", "weight": 2, "note": "labels a government a puppet"},
+        {"pattern": "(?:罪恶|罪惡|血腥|恐怖)(?:政权|政權|集团|集團)", "type": "regex", "weight": 2, "note": "applies a criminalising label to a government or group"}
+      ],
+      "appeal_to_authority_unsourced": [
+        {"pattern": "(?:专家|專家|科学家|科學家|医生|醫生)(?:们|們)?(?:说|說|表示|警告|一致认为|一致認為)", "type": "regex", "weight": 1, "note": "invokes unnamed experts", "unless": "(?:大学|大學|研究所|研究院|据|據|部门|部門)"},
+        {"pattern": "(?:所有|大多数|大多數)(?:的)?(?:专家|專家|科学家|科學家)都(?:认为|認為|同意|说|說)", "type": "regex", "weight": 2, "note": "claims universal expert agreement without citation"},
+        {"pattern": "(?:研究|科学|科學)(?:表明|证明|證明)", "type": "regex", "weight": 1, "note": "cites unnamed studies", "unless": "(?:发表|發表|期刊|大学|大學)"},
+        {"pattern": "众所周知|眾所周知|大家都知道", "type": "regex", "weight": 1, "note": "appeals to what 'everyone knows'"}
+      ],
+      "whataboutism": [
+        {"pattern": "(?:他们|他們|你们|你們)有什(?:么|麼)(?:资格|資格)", "type": "regex", "weight": 2, "note": "challenges the critic's standing instead of the criticism"},
+        {"pattern": "先管好(?:你们|你們|他们|他們)?自己", "type": "regex", "weight": 2, "note": "tells critics to address their own failings first"},
+        {"pattern": "(?:他们|他們)自己也(?:这样|這樣)做", "type": "regex", "weight": 1, "note": "counters criticism with a tu quoque"}
+      ],
+      "ad_hominem": [
+        {"pattern": "(?:谁|誰)在乎(?:他|她|他们|他們)(?:说|說)(?:什么|什麼)", "type": "regex", "weight": 2, "note": "dismisses an argument by dismissing the speaker"},
+        {"pattern": "(?:他|她)(?:不过|不過|只不过|只不過)是(?:个|個)?(?:白痴|小丑|骗子|騙子)", "type": "regex", "weight": 2, "note": "attacks the speaker's character"},
+        {"pattern": "白痴|小丑|蠢货|蠢貨", "type": "regex", "weight": 1, "note": "uses a personal insult"}
+      ],
+      "urgency_call_to_action": [
+        {"pattern": "趁(?:还|還)(?:没|沒)(?:被)?(?:删|刪)|被(?:删|刪)除之前", "type": "regex", "weight": 2, "note": "claims imminent deletion to drive sharing"},
+        {"pattern": "在(?:为时|為時)已晚之前", "type": "regex", "weight": 2, "note": "creates artificial time pressure"},
+        {"pattern": "(?:快|赶紧|趕緊)(?:转发|轉發|扩散|擴散)", "type": "regex", "weight": 2, "note": "urges immediate sharing"},
+        {"pattern": "醒醒吧", "type": "phrase", "weight": 1, "note": "exhorts the audience to 'wake up'"}
+      ]
+    }
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "version": "frames-taxonomy-v1",
+  "description": "Configurable taxonomy of persuasive-framing / propaganda TECHNIQUES used by app.integrity.frames. A technique label describes HOW a text tries to persuade; it never establishes falsity, intent, coordination, sponsorship or attribution. The same definitions apply to every actor (any state, party, movement, outlet or individual). Ordinary emotional language, advocacy, criticism of any government and political disagreement are not, by themselves, instances of any category.",
+  "scope_values": {
+    "sentence": "Detector looks for lexical cues inside a single sentence (app.integrity.frames.detect_frames).",
+    "cross_document": "Computed across several documents, never per sentence (app.integrity.frames.detect_repetition).",
+    "context_only": "Cannot be assessed from the text alone; needs the source, the full original, the omitted facts or provenance. Never emitted by the detector."
+  },
+  "sources": [
+    {
+      "id": "disarm_techniques_index",
+      "title": "DISARM Red Framework - generated techniques index (generated_pages/techniques_index.md)",
+      "url": "https://raw.githubusercontent.com/DISARMFoundation/DISARMframeworks/main/generated_pages/techniques_index.md",
+      "retrieved": true,
+      "retrieved_on": "2026-10-23",
+      "version": "DISARM Red Framework V1.6 (commit 964938b 'New version V1.6 of Red Framework', 2024-11-19); latest commit on main seen: 49df5f6, 2025-02-10",
+      "used_for": "Every DISARM technique ID and name in this file was copied from this page."
+    },
+    {
+      "id": "disarm_red_framework_ids_csv",
+      "title": "DISARM Red Framework - generated_files/red_framework_ids.csv",
+      "url": "https://raw.githubusercontent.com/DISARMFoundation/DISARMframeworks/main/generated_files/red_framework_ids.csv",
+      "retrieved": true,
+      "retrieved_on": "2026-10-23",
+      "version": "same repository state as disarm_techniques_index",
+      "used_for": "Cross-check that mapped IDs exist in the Red framework grid (IDs only, no names in this file)."
+    },
+    {
+      "id": "disarm_repo_commits",
+      "title": "DISARMFoundation/DISARMframeworks commit history (main)",
+      "url": "https://github.com/DISARMFoundation/DISARMframeworks/commits/main",
+      "retrieved": true,
+      "retrieved_on": "2026-10-23",
+      "version": "n/a",
+      "used_for": "Establishing the framework version (V1.6) and repository date."
+    },
+    {
+      "id": "disarm_foundation_framework_page",
+      "title": "DISARM Foundation - DISARM Red Framework page",
+      "url": "https://www.disarm.foundation/framework",
+      "retrieved": true,
+      "retrieved_on": "2026-10-23",
+      "version": "page undated; mentions ongoing work on a prototype DISARM v2.0",
+      "used_for": "Context only: the framework is described as a common language for documenting influence operations (operational behaviours). No IDs taken from this page."
+    },
+    {
+      "id": "background_literature",
+      "title": "Background (author knowledge, NOT retrieved or re-verified during this work): Institute for Propaganda Analysis 'devices' (1930s); SemEval-2020 Task 11 propaganda-technique annotation (Da San Martino et al.); SemEval-2023 Task 3 multilingual persuasion techniques (Piskorski et al.)",
+      "url": null,
+      "retrieved": false,
+      "retrieved_on": null,
+      "version": "n/a",
+      "used_for": "General inspiration for category names (e.g. loaded language, whataboutism, false dilemma, appeal to authority). Definitions here are this project's own wording and are not quoted from these works."
+    }
+  ],
+  "categories": [
+    {
+      "id": "selective_presentation",
+      "label": "Selective presentation",
+      "definition": "Presenting only the facts, cases or data points that support a conclusion while leaving out comparably relevant ones that would weaken it (cherry-picking).",
+      "observable_indicators": ["Single anecdote or a hand-picked period offered as representative", "Comparison base or time window chosen without explanation", "Counter-evidence known to exist is not mentioned"],
+      "not_sufficient_alone": "Every text selects; brevity, a declared focus or a single-case story are not cherry-picking. Establishing selectivity requires knowing what relevant evidence was available and excluded.",
+      "alternative_interpretations": ["Space or format constraints (headline, short post)", "Explicitly declared focus on one aspect", "Author unaware of the omitted evidence", "Legitimate advocacy that openly argues one side"],
+      "disarm": [],
+      "requires_context": true,
+      "detector_supported": false,
+      "scope": "context_only"
+    },
+    {
+      "id": "material_omission",
+      "label": "Material omission",
+      "definition": "Leaving out information whose absence changes how a reasonable reader would understand the claim (e.g. omitting that a figure was later corrected, or that an event was staged as an exercise).",
+      "observable_indicators": ["Claim that is accurate only if a known qualifier is ignored", "Original source contains a caveat the text drops"],
+      "not_sufficient_alone": "An omission can only be shown by comparison with the full record; text alone cannot reveal what is missing.",
+      "alternative_interpretations": ["Information not yet available at publication time", "Editorial length limits", "Good-faith judgement that the detail was not relevant"],
+      "disarm": [],
+      "requires_context": true,
+      "detector_supported": false,
+      "scope": "context_only"
+    },
+    {
+      "id": "misleading_framing",
+      "label": "Misleading framing",
+      "definition": "Presenting real information inside a frame (headline, juxtaposition, caption, emphasis) that leads readers to a conclusion the underlying facts do not support.",
+      "observable_indicators": ["Headline asserts more than the body supports", "Real image or event presented with a new interpretive frame", "Juxtaposition implying a connection that is not stated"],
+      "not_sufficient_alone": "All communication frames; a frame is misleading only relative to the facts, which must be established independently.",
+      "alternative_interpretations": ["Legitimate editorial emphasis", "Differing but defensible interpretation of the same facts", "Clumsy writing rather than distortion"],
+      "disarm": [
+        {"id": "T0076", "name": "Distort", "tactic": "TA02", "relation": "related operational technique ('change the framing around' information); a misleading frame in one text is at most an observation relevant to it", "source": "disarm_techniques_index"}
+      ],
+      "requires_context": true,
+      "detector_supported": false,
+      "scope": "context_only"
+    },
+    {
+      "id": "fear_appeal",
+      "label": "Fear appeal",
+      "definition": "Trying to persuade by evoking fear of harm to the audience, their family or community, typically in vague, sweeping or catastrophic terms rather than with specific, verifiable risk information.",
+      "observable_indicators": ["Direct address warning the reader or their children will be harmed", "Claims that 'nobody is safe' or 'you will be next'", "Catastrophic outcomes asserted without evidence or probability"],
+      "not_sufficient_alone": "Accurate warnings about real dangers (public-health, weather, conflict) legitimately evoke fear. Fear language is a candidate only; whether the risk is real must be checked.",
+      "alternative_interpretations": ["Accurate public-safety or health warning", "Personal expression of genuine fear or grief", "Advocacy highlighting a documented risk", "Quotation or reporting of someone else's alarm"],
+      "disarm": [],
+      "requires_context": false,
+      "detector_supported": true,
+      "scope": "sentence"
+    },
+    {
+      "id": "threat_framing",
+      "label": "Threat framing",
+      "definition": "Portraying a group, institution or state as an existential or imminent threat to 'us' (our nation, culture, way of life), usually in totalising terms.",
+      "observable_indicators": ["'They want to destroy our way of life'", "Nation/culture described as 'under siege' or 'under attack' metaphorically", "'Threat to our very existence', 'wipe us off the map'"],
+      "not_sufficient_alone": "Real military, security or climate threats are discussed in similar words by governments, journalists and researchers. The cue indicates a framing, not that the threat is exaggerated.",
+      "alternative_interpretations": ["Accurate description of a real attack or declared hostile intent", "Official security assessment", "Quotation of a threat made by someone else", "Hyperbole in heated but legitimate debate"],
+      "disarm": [],
+      "requires_context": false,
+      "detector_supported": true,
+      "scope": "sentence"
+    },
+    {
+      "id": "blame_assignment",
+      "label": "Totalising blame assignment",
+      "definition": "Attributing a complex outcome entirely to a single actor in sweeping, moralised terms ('it's all their fault', 'solely responsible', 'blood on their hands'), foreclosing other causes.",
+      "observable_indicators": ["'All their fault'", "'Solely/entirely responsible', 'the only ones to blame'", "'Blood on their hands'", "'We all know who is to blame'"],
+      "not_sufficient_alone": "Holding officials accountable is a normal part of journalism and politics; courts and inquiries assign responsibility too. Only the totalising, evidence-free form is a candidate.",
+      "alternative_interpretations": ["Accountability claim backed by an inquiry or court finding", "Opposition criticism of a government's record", "Grief or anger after a tragedy", "Quotation of a party to the dispute"],
+      "disarm": [],
+      "requires_context": false,
+      "detector_supported": true,
+      "scope": "sentence"
+    },
+    {
+      "id": "victimization_framing",
+      "label": "Victimisation framing",
+      "definition": "Casting the speaker's own group as the true or principal victim, persecuted for its virtue or for 'telling the truth', often to deflect criticism or mobilise loyalty.",
+      "observable_indicators": ["'We are the real victims'", "'The whole world is against us'", "'Persecuted / silenced for telling the truth'"],
+      "not_sufficient_alone": "Groups that really are persecuted, censored or attacked describe their situation in these words. Whether the persecution is real must be checked.",
+      "alternative_interpretations": ["Documented persecution or discrimination", "Testimony of a genuine victim", "Press-freedom or human-rights reporting", "Reporting of a party's claim"],
+      "disarm": [],
+      "requires_context": false,
+      "detector_supported": true,
+      "scope": "sentence"
+    },
+    {
+      "id": "scapegoating",
+      "label": "Scapegoating",
+      "definition": "Attributing broad societal problems to a group (often an out-group) as their root cause, and implying that removing or punishing the group would solve them.",
+      "observable_indicators": ["'All our problems come from ...'", "'They are behind every ...'", "'The root of all evil'", "'Get rid of them and ...'"],
+      "not_sufficient_alone": "Sentences can describe scapegoating (e.g. in history or research). The detector does not know who the group is and does not use group names as cues.",
+      "alternative_interpretations": ["Historical or academic description of scapegoating", "Quotation for the purpose of criticism", "Hyperbolic complaint about a specific, accountable institution"],
+      "disarm": [],
+      "requires_context": false,
+      "detector_supported": true,
+      "scope": "sentence"
+    },
+    {
+      "id": "conspiracy_narrative",
+      "label": "Conspiracy narrative",
+      "definition": "Explaining events as the hidden, intentional work of a powerful group that conceals the truth from the public, typically with appeals to suppressed knowledge.",
+      "observable_indicators": ["'They don't want you to know'", "'It's no coincidence'", "'Hidden/secret agenda'", "'Pulling the strings'", "'What the media won't tell you'"],
+      "not_sufficient_alone": "Real conspiracies and cover-ups exist and are exposed by investigative journalists; 'cover-up' is a normal news word. The cue indicates the narrative form, not that the claim is false.",
+      "alternative_interpretations": ["Investigative reporting of a documented cover-up", "Debunking or describing a conspiracy theory", "Satire or irony", "Quotation of someone else's claim"],
+      "disarm": [
+        {"id": "T0022", "name": "Leverage Conspiracy Theory Narratives", "tactic": "TA14", "relation": "related operational technique; a single text using conspiracy-narrative language is at most weak evidence relevant to it and never establishes an operation", "source": "disarm_techniques_index"}
+      ],
+      "requires_context": false,
+      "detector_supported": true,
+      "scope": "sentence"
+    },
+    {
+      "id": "false_dilemma",
+      "label": "False dilemma",
+      "definition": "Presenting only two options (or sides) as if no others exist, typically 'with us or against us' or 'either X or catastrophe'.",
+      "observable_indicators": ["'Either you're with us or ...'", "'There are only two options'", "'There is no middle ground'", "'Either we ... or ...'"],
+      "not_sufficient_alone": "Some choices genuinely are binary (a referendum question, a yes/no vote). Whether other options exist must be judged in context.",
+      "alternative_interpretations": ["Genuinely binary decision", "Rhetorical emphasis in a debate", "Quotation of someone else", "Description of a forced choice imposed by circumstances"],
+      "disarm": [],
+      "requires_context": false,
+      "detector_supported": true,
+      "scope": "sentence"
+    },
+    {
+      "id": "unsupported_causal_claim",
+      "label": "Unsupported causal claim",
+      "definition": "Asserting with certainty that one thing caused another (or that a correlation 'proves' a cause) without presenting evidence for the mechanism.",
+      "observable_indicators": ["'This proves that ...'", "'The only explanation is ...'", "'Obviously caused by ...'", "'Ever since X, everything has gone wrong'"],
+      "not_sufficient_alone": "Many causal statements are well supported; the detector cannot see the evidence. Whether the claim is supported must be checked.",
+      "alternative_interpretations": ["Causal claim supported elsewhere in the text or by cited research", "Colloquial exaggeration", "Opinion clearly marked as such"],
+      "disarm": [],
+      "requires_context": true,
+      "detector_supported": true,
+      "scope": "sentence"
+    },
+    {
+      "id": "misleading_statistics",
+      "label": "Unsourced or absolute statistics",
+      "definition": "Numbers presented without a source, or with absolute certainty ('100% proven', 'the numbers don't lie'), so that the reader cannot check them.",
+      "observable_indicators": ["Percentage of a population with no attributed survey or dataset", "'100% proven/certain'", "'The numbers don't lie'", "'Nine out of ten ...' without source"],
+      "not_sufficient_alone": "Unsourced numbers may still be correct, and sourcing may appear in a neighbouring sentence the detector does not see. Sourced numbers are suppressed only when the source marker is in the same sentence.",
+      "alternative_interpretations": ["Source given elsewhere in the article or in a link", "Widely known official figure", "Rounded figure in casual speech"],
+      "disarm": [],
+      "requires_context": true,
+      "detector_supported": true,
+      "scope": "sentence"
+    },
+    {
+      "id": "identity_appeal",
+      "label": "Identity appeal (us vs. them)",
+      "definition": "Persuading by drawing a sharp in-group / out-group boundary ('real patriots', 'enemies of the people', 'us versus them') so that position-taking becomes a test of belonging.",
+      "observable_indicators": ["'Real/true patriots'", "'Enemy of the people', 'enemies within'", "'Us versus them'", "'They hate us'", "'Any true X knows ...'"],
+      "not_sufficient_alone": "Appeals to shared identity are common in ordinary civic, religious, sporting and community speech. Only the exclusionary form is a candidate.",
+      "alternative_interpretations": ["Inclusive civic or community appeal", "Sports or fan rivalry", "Self-description of a minority's experience", "Quotation or analysis of polarising rhetoric"],
+      "disarm": [],
+      "requires_context": false,
+      "detector_supported": true,
+      "scope": "sentence"
+    },
+    {
+      "id": "loaded_language",
+      "label": "Loaded language",
+      "definition": "Strongly charged labels that substitute for argument, especially dehumanising or treason-implying words applied to people or institutions ('traitors', 'puppets', 'parasites', 'bloodthirsty regime').",
+      "observable_indicators": ["Treason labels ('traitors', 'sell-outs')", "Subordination labels ('puppet government', 'lapdogs')", "Dehumanising labels ('vermin', 'parasites')"],
+      "not_sufficient_alone": "Single charged words are weak cues: they appear in quotations, literature, legal reporting (a court convicting someone of treason) and theatre ('puppet'). Single words never exceed low confidence.",
+      "alternative_interpretations": ["Quotation or reporting of insults", "Literal use (puppet theatre, parasitology)", "Legal or historical description", "Strong but legitimate criticism"],
+      "disarm": [],
+      "requires_context": false,
+      "detector_supported": true,
+      "scope": "sentence"
+    },
+    {
+      "id": "appeal_to_authority_unsourced",
+      "label": "Appeal to unnamed authority",
+      "definition": "Invoking vague authorities ('experts say', 'scientists agree', 'studies show', 'everyone knows') without naming who, where or which study, so the claim cannot be checked.",
+      "observable_indicators": ["'Experts say' with no named expert or institution", "'All scientists agree'", "'Studies show' with no citation", "'Everyone knows'"],
+      "not_sufficient_alone": "Journalism legitimately uses anonymous sources and summarises scientific consensus; the naming may be in a neighbouring sentence. Cues are suppressed when an institution/citation marker appears in the same sentence.",
+      "alternative_interpretations": ["Accurate summary of a well-documented consensus", "Protected anonymous source in professional journalism", "Citation given elsewhere in the text"],
+      "disarm": [],
+      "requires_context": false,
+      "detector_supported": true,
+      "scope": "sentence"
+    },
+    {
+      "id": "decontextualized_quotation",
+      "label": "Decontextualised quotation",
+      "definition": "A genuine quotation, image or clip stripped of the context that determines its meaning (e.g. cut mid-sentence, or presented as recent when it is old).",
+      "observable_indicators": ["Quotation whose original wording or date differs", "Clip cut before a qualifying statement"],
+      "not_sufficient_alone": "Requires comparison with the original source; quotation marks alone show nothing.",
+      "alternative_interpretations": ["Accurate excerpt", "Translation differences", "Good-faith summarisation"],
+      "disarm": [
+        {"id": "T0023.001", "name": "Reframe Context", "tactic": "TA06", "relation": "closely related operational technique (removing an event from its context to distort its meaning); can only be assessed against the original", "source": "disarm_techniques_index"}
+      ],
+      "requires_context": true,
+      "detector_supported": false,
+      "scope": "context_only"
+    },
+    {
+      "id": "fabricated_authority",
+      "label": "Fabricated authority",
+      "definition": "Citing an expert, institution, study or document that does not exist, or attributing credentials a person does not have.",
+      "observable_indicators": ["Named expert or institute that cannot be found", "Study citation that does not resolve"],
+      "not_sufficient_alone": "Requires checking whether the cited authority exists; text alone cannot tell a real from a fabricated name.",
+      "alternative_interpretations": ["Real but obscure authority", "Misspelt or translated name", "Defunct organisation"],
+      "disarm": [
+        {"id": "T0045", "name": "Use Fake Experts", "tactic": "TA08", "relation": "related operational technique; establishing it requires provenance research", "source": "disarm_techniques_index"}
+      ],
+      "requires_context": true,
+      "detector_supported": false,
+      "scope": "context_only"
+    },
+    {
+      "id": "impersonation",
+      "label": "Impersonation",
+      "definition": "Presenting content as coming from an existing person, outlet or institution that did not produce it (cloned sites, fake accounts, forged letterheads).",
+      "observable_indicators": ["Lookalike domain or handle", "Branding of a real outlet on content it did not publish"],
+      "not_sufficient_alone": "Requires provenance evidence (domain records, platform data, confirmation from the impersonated party).",
+      "alternative_interpretations": ["Clearly labelled parody", "Authorised syndication or republication", "Genuine but unfamiliar regional edition"],
+      "disarm": [
+        {"id": "T0143.003", "name": "Impersonated Persona", "tactic": "TA16", "relation": "closely related operational technique; requires provenance evidence, never inferred from text", "source": "disarm_techniques_index"}
+      ],
+      "requires_context": true,
+      "detector_supported": false,
+      "scope": "context_only"
+    },
+    {
+      "id": "repetition",
+      "label": "Repetition across sources",
+      "definition": "Identical or near-identical sentences appearing in several distinct sources. Computed across documents, never per sentence.",
+      "observable_indicators": ["Same sentence (after normalisation) in at least N distinct sources"],
+      "not_sufficient_alone": "Repetition is common and usually benign (wire syndication, quoting the same statement, press releases, boilerplate). It never establishes coordination; 'coordinated repetition' is not asserted by this module.",
+      "alternative_interpretations": ["Wire-service syndication", "Several outlets quoting the same public statement", "Press release republished", "Standard boilerplate or template text", "Organic copying of a viral post", "Duplicate ingestion of the same document"],
+      "disarm": [
+        {"id": "T0084.001", "name": "Use Copypasta", "tactic": "TA06", "relation": "overlapping observable (text copied across places); a repetition finding does not establish this technique, which describes an operator's choice", "source": "disarm_techniques_index"}
+      ],
+      "requires_context": true,
+      "detector_supported": true,
+      "scope": "cross_document",
+      "detector": "detect_repetition"
+    },
+    {
+      "id": "whataboutism",
+      "label": "Whataboutism",
+      "definition": "Deflecting criticism by pointing to the critic's (alleged) wrongdoing instead of addressing the criticism ('who are they to lecture us', 'look who's talking').",
+      "observable_indicators": ["'Who are they to lecture us'", "'Look who's talking'", "'Clean up your own house first'", "'What about ...' in reply to criticism"],
+      "not_sufficient_alone": "Pointing to inconsistency or double standards can be a legitimate argument; 'what about' is also an ordinary question. Context decides whether it deflects.",
+      "alternative_interpretations": ["Legitimate charge of double standards", "Ordinary question ('what about the budget?')", "Comparative policy analysis", "Quotation of an official's response"],
+      "disarm": [
+        {"id": "T0077", "name": "Distract", "tactic": "TA02", "relation": "related operational technique (DISARM describes accusing critics of the same activity); a single sentence is at most weak evidence", "source": "disarm_techniques_index"}
+      ],
+      "requires_context": false,
+      "detector_supported": true,
+      "scope": "sentence"
+    },
+    {
+      "id": "ad_hominem",
+      "label": "Ad hominem",
+      "definition": "Attacking the person making an argument (their character, motives, competence) instead of the argument itself.",
+      "observable_indicators": ["'Who cares what she says'", "'He is nothing but a clown'", "'Paid shill'", "'Of course he would say that'"],
+      "not_sufficient_alone": "Pointing to a documented conflict of interest is relevant information, not a fallacy. Insult words alone are weak cues.",
+      "alternative_interpretations": ["Documented conflict of interest", "Quotation of an insult", "Satire or comedy", "Heated but personal (non-argumentative) remark"],
+      "disarm": [],
+      "requires_context": false,
+      "detector_supported": true,
+      "scope": "sentence"
+    },
+    {
+      "id": "urgency_call_to_action",
+      "label": "Urgency / call to action",
+      "definition": "Pressing the audience to act or share immediately, often with artificial scarcity of time ('before it's too late', 'share before they delete it', 'wake up').",
+      "observable_indicators": ["'Share before they delete it'", "'Before it's too late'", "'Wake up, people'", "'Time is running out'"],
+      "not_sufficient_alone": "Emergency services, election authorities, charities and advertisers legitimately use urgent calls to action. Urgency is a candidate only.",
+      "alternative_interpretations": ["Genuine emergency or evacuation notice", "Deadline-driven civic communication (registration, tax)", "Charity or advocacy appeal", "Commercial advertising"],
+      "disarm": [],
+      "requires_context": false,
+      "detector_supported": true,
+      "scope": "sentence"
+    }
+  ]
+}

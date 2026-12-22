@@ -1,0 +1,2871 @@
+{
+  "data": {
+    "language_id": {
+      "license": "MIT (project)",
+      "provenance": "developer-authored synthetic sentences written for this test, 2026-10-23; not independent; validates mechanics, not real-world accuracy. Written after the identification rules; only the 'dev' split may be used for rule tuning, the 'test' split is held out. Many sentences are parallel translations of each other across languages.",
+      "sizes": {
+        "all": 216,
+        "dev": 108,
+        "test": 108
+      }
+    },
+    "statement_type": {
+      "license": "MIT (project)",
+      "provenance": "developer-authored synthetic sentences written for this test, 2026-10-23; not independent; validates mechanics, not real-world accuracy. Written after the statement-typing rules; only the 'dev' split may be used for rule tuning, the 'test' split is held out. Gold labels are the author's single judgement (no inter-annotator agreement).",
+      "sizes": {
+        "all": 204,
+        "dev": 102,
+        "test": 102
+      }
+    }
+  },
+  "headline_split": "test",
+  "language_id": {
+    "all": {
+      "confusion_pairs": {
+        "ar -> fa": 1,
+        "ar-Latn -> es": 1,
+        "zh-Hans -> zh": 1
+      },
+      "errors": [
+        {
+          "confidence": 0.303,
+          "gold": "ar-Latn",
+          "id": "arz-10",
+          "notes": [
+            "ambiguous: es vs ar-Latn (cue scores 4.50 vs 4.50)",
+            "Arabizi tokens present"
+          ],
+          "pred": "es"
+        },
+        {
+          "confidence": 0.321,
+          "gold": "ar",
+          "id": "sh-06",
+          "notes": [
+            "short text (6 letters); low confidence"
+          ],
+          "pred": "fa"
+        },
+        {
+          "confidence": 0.35,
+          "gold": "zh-Hans",
+          "id": "sh-10",
+          "notes": [
+            "no Simplified/Traditional distinguishing characters; returned generic zh",
+            "short text (4 letters); low confidence"
+          ],
+          "pred": "zh"
+        }
+      ],
+      "macro": {
+        "f1": 0.989,
+        "precision": 0.992,
+        "recall": 0.987
+      },
+      "overall": {
+        "accuracy": 0.986,
+        "correct": 213,
+        "n": 216,
+        "wilson95": [
+          0.96,
+          0.995
+        ]
+      },
+      "per_class": {
+        "ar": {
+          "f1": 0.977,
+          "precision": 1.0,
+          "predicted": 21,
+          "recall": 0.955,
+          "support": 22,
+          "tp": 21
+        },
+        "ar-Latn": {
+          "f1": 0.947,
+          "precision": 1.0,
+          "predicted": 9,
+          "recall": 0.9,
+          "support": 10,
+          "tp": 9
+        },
+        "de": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 14,
+          "recall": 1.0,
+          "support": 14,
+          "tp": 14
+        },
+        "en": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 15,
+          "recall": 1.0,
+          "support": 15,
+          "tp": 15
+        },
+        "es": {
+          "f1": 0.966,
+          "precision": 0.933,
+          "predicted": 15,
+          "recall": 1.0,
+          "support": 14,
+          "tp": 14
+        },
+        "fa": {
+          "f1": 0.966,
+          "precision": 0.933,
+          "predicted": 15,
+          "recall": 1.0,
+          "support": 14,
+          "tp": 14
+        },
+        "fr": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 14,
+          "recall": 1.0,
+          "support": 14,
+          "tp": 14
+        },
+        "hi": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 14,
+          "recall": 1.0,
+          "support": 14,
+          "tp": 14
+        },
+        "pt": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 14,
+          "recall": 1.0,
+          "support": 14,
+          "tp": 14
+        },
+        "ru": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 15,
+          "recall": 1.0,
+          "support": 15,
+          "tp": 15
+        },
+        "ru-Latn": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 2,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "tr": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 14,
+          "recall": 1.0,
+          "support": 14,
+          "tp": 14
+        },
+        "uk": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 13,
+          "recall": 1.0,
+          "support": 13,
+          "tp": 13
+        },
+        "ur": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 14,
+          "recall": 1.0,
+          "support": 14,
+          "tp": 14
+        },
+        "zh": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 1,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "zh-Hans": {
+          "f1": 0.963,
+          "precision": 1.0,
+          "predicted": 13,
+          "recall": 0.929,
+          "support": 14,
+          "tp": 13
+        },
+        "zh-Hant": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 13,
+          "recall": 1.0,
+          "support": 13,
+          "tp": 13
+        }
+      },
+      "split": "all",
+      "subsets": {
+        "arabizi": {
+          "accuracy": 0.9,
+          "correct": 9,
+          "n": 10,
+          "wilson95": [
+            0.596,
+            0.982
+          ]
+        },
+        "code_switch": {
+          "accuracy": 1.0,
+          "correct": 10,
+          "expected_language_recall": 1.0,
+          "is_multilingual_rate": 1.0,
+          "language_set_exact_match": 1.0,
+          "n": 10,
+          "wilson95": [
+            0.722,
+            1.0
+          ]
+        },
+        "dialect": {
+          "accuracy": 1.0,
+          "correct": 8,
+          "dialect_note_first_match": {
+            "correct": 8,
+            "n": 8,
+            "wilson95": [
+              0.676,
+              1.0
+            ]
+          },
+          "n": 8,
+          "wilson95": [
+            0.676,
+            1.0
+          ]
+        },
+        "emoji": {
+          "accuracy": 1.0,
+          "correct": 17,
+          "n": 17,
+          "wilson95": [
+            0.816,
+            1.0
+          ]
+        },
+        "hashtag": {
+          "accuracy": 1.0,
+          "correct": 15,
+          "n": 15,
+          "wilson95": [
+            0.796,
+            1.0
+          ]
+        },
+        "mixed_script": {
+          "accuracy": 1.0,
+          "correct": 3,
+          "n": 3,
+          "wilson95": [
+            0.438,
+            1.0
+          ]
+        },
+        "short": {
+          "accuracy": 0.857,
+          "correct": 12,
+          "mean_confidence": 0.378,
+          "n": 14,
+          "und_rate": 0.0,
+          "wilson95": [
+            0.601,
+            0.96
+          ]
+        },
+        "simplified": {
+          "accuracy": 0.923,
+          "correct": 12,
+          "n": 13,
+          "wilson95": [
+            0.667,
+            0.986
+          ]
+        },
+        "traditional": {
+          "accuracy": 1.0,
+          "correct": 13,
+          "n": 13,
+          "wilson95": [
+            0.772,
+            1.0
+          ]
+        },
+        "transliterated": {
+          "accuracy": 0.917,
+          "correct": 11,
+          "n": 12,
+          "wilson95": [
+            0.646,
+            0.985
+          ]
+        }
+      }
+    },
+    "dev": {
+      "confusion_pairs": {},
+      "errors": [],
+      "macro": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "overall": {
+        "accuracy": 1.0,
+        "correct": 108,
+        "n": 108,
+        "wilson95": [
+          0.966,
+          1.0
+        ]
+      },
+      "per_class": {
+        "ar": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 11,
+          "recall": 1.0,
+          "support": 11,
+          "tp": 11
+        },
+        "ar-Latn": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 5,
+          "recall": 1.0,
+          "support": 5,
+          "tp": 5
+        },
+        "de": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 8,
+          "recall": 1.0,
+          "support": 8,
+          "tp": 8
+        },
+        "en": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 7,
+          "recall": 1.0,
+          "support": 7,
+          "tp": 7
+        },
+        "es": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 7,
+          "recall": 1.0,
+          "support": 7,
+          "tp": 7
+        },
+        "fa": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 8,
+          "recall": 1.0,
+          "support": 8,
+          "tp": 8
+        },
+        "fr": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 7,
+          "recall": 1.0,
+          "support": 7,
+          "tp": 7
+        },
+        "hi": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 7,
+          "recall": 1.0,
+          "support": 7,
+          "tp": 7
+        },
+        "pt": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 7,
+          "recall": 1.0,
+          "support": 7,
+          "tp": 7
+        },
+        "ru": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 7,
+          "recall": 1.0,
+          "support": 7,
+          "tp": 7
+        },
+        "ru-Latn": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 1,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "tr": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 6,
+          "recall": 1.0,
+          "support": 6,
+          "tp": 6
+        },
+        "uk": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 7,
+          "recall": 1.0,
+          "support": 7,
+          "tp": 7
+        },
+        "ur": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 7,
+          "recall": 1.0,
+          "support": 7,
+          "tp": 7
+        },
+        "zh-Hans": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 6,
+          "recall": 1.0,
+          "support": 6,
+          "tp": 6
+        },
+        "zh-Hant": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 7,
+          "recall": 1.0,
+          "support": 7,
+          "tp": 7
+        }
+      },
+      "split": "dev",
+      "subsets": {
+        "arabizi": {
+          "accuracy": 1.0,
+          "correct": 5,
+          "n": 5,
+          "wilson95": [
+            0.566,
+            1.0
+          ]
+        },
+        "code_switch": {
+          "accuracy": 1.0,
+          "correct": 5,
+          "expected_language_recall": 1.0,
+          "is_multilingual_rate": 1.0,
+          "language_set_exact_match": 1.0,
+          "n": 5,
+          "wilson95": [
+            0.566,
+            1.0
+          ]
+        },
+        "dialect": {
+          "accuracy": 1.0,
+          "correct": 4,
+          "dialect_note_first_match": {
+            "correct": 4,
+            "n": 4,
+            "wilson95": [
+              0.51,
+              1.0
+            ]
+          },
+          "n": 4,
+          "wilson95": [
+            0.51,
+            1.0
+          ]
+        },
+        "emoji": {
+          "accuracy": 1.0,
+          "correct": 13,
+          "n": 13,
+          "wilson95": [
+            0.772,
+            1.0
+          ]
+        },
+        "hashtag": {
+          "accuracy": 1.0,
+          "correct": 14,
+          "n": 14,
+          "wilson95": [
+            0.785,
+            1.0
+          ]
+        },
+        "mixed_script": {
+          "accuracy": 1.0,
+          "correct": 1,
+          "n": 1,
+          "wilson95": [
+            0.207,
+            1.0
+          ]
+        },
+        "short": {
+          "accuracy": 1.0,
+          "correct": 7,
+          "mean_confidence": 0.372,
+          "n": 7,
+          "und_rate": 0.0,
+          "wilson95": [
+            0.646,
+            1.0
+          ]
+        },
+        "simplified": {
+          "accuracy": 1.0,
+          "correct": 6,
+          "n": 6,
+          "wilson95": [
+            0.61,
+            1.0
+          ]
+        },
+        "traditional": {
+          "accuracy": 1.0,
+          "correct": 7,
+          "n": 7,
+          "wilson95": [
+            0.646,
+            1.0
+          ]
+        },
+        "transliterated": {
+          "accuracy": 1.0,
+          "correct": 6,
+          "n": 6,
+          "wilson95": [
+            0.61,
+            1.0
+          ]
+        }
+      }
+    },
+    "test": {
+      "confusion_pairs": {
+        "ar -> fa": 1,
+        "ar-Latn -> es": 1,
+        "zh-Hans -> zh": 1
+      },
+      "errors": [
+        {
+          "confidence": 0.303,
+          "gold": "ar-Latn",
+          "id": "arz-10",
+          "notes": [
+            "ambiguous: es vs ar-Latn (cue scores 4.50 vs 4.50)",
+            "Arabizi tokens present"
+          ],
+          "pred": "es"
+        },
+        {
+          "confidence": 0.321,
+          "gold": "ar",
+          "id": "sh-06",
+          "notes": [
+            "short text (6 letters); low confidence"
+          ],
+          "pred": "fa"
+        },
+        {
+          "confidence": 0.35,
+          "gold": "zh-Hans",
+          "id": "sh-10",
+          "notes": [
+            "no Simplified/Traditional distinguishing characters; returned generic zh",
+            "short text (4 letters); low confidence"
+          ],
+          "pred": "zh"
+        }
+      ],
+      "macro": {
+        "f1": 0.977,
+        "precision": 0.983,
+        "recall": 0.974
+      },
+      "overall": {
+        "accuracy": 0.972,
+        "correct": 105,
+        "n": 108,
+        "wilson95": [
+          0.921,
+          0.991
+        ]
+      },
+      "per_class": {
+        "ar": {
+          "f1": 0.952,
+          "precision": 1.0,
+          "predicted": 10,
+          "recall": 0.909,
+          "support": 11,
+          "tp": 10
+        },
+        "ar-Latn": {
+          "f1": 0.889,
+          "precision": 1.0,
+          "predicted": 4,
+          "recall": 0.8,
+          "support": 5,
+          "tp": 4
+        },
+        "de": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 6,
+          "recall": 1.0,
+          "support": 6,
+          "tp": 6
+        },
+        "en": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 8,
+          "recall": 1.0,
+          "support": 8,
+          "tp": 8
+        },
+        "es": {
+          "f1": 0.933,
+          "precision": 0.875,
+          "predicted": 8,
+          "recall": 1.0,
+          "support": 7,
+          "tp": 7
+        },
+        "fa": {
+          "f1": 0.923,
+          "precision": 0.857,
+          "predicted": 7,
+          "recall": 1.0,
+          "support": 6,
+          "tp": 6
+        },
+        "fr": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 7,
+          "recall": 1.0,
+          "support": 7,
+          "tp": 7
+        },
+        "hi": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 7,
+          "recall": 1.0,
+          "support": 7,
+          "tp": 7
+        },
+        "pt": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 7,
+          "recall": 1.0,
+          "support": 7,
+          "tp": 7
+        },
+        "ru": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 8,
+          "recall": 1.0,
+          "support": 8,
+          "tp": 8
+        },
+        "ru-Latn": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 1,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "tr": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 8,
+          "recall": 1.0,
+          "support": 8,
+          "tp": 8
+        },
+        "uk": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 6,
+          "recall": 1.0,
+          "support": 6,
+          "tp": 6
+        },
+        "ur": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 7,
+          "recall": 1.0,
+          "support": 7,
+          "tp": 7
+        },
+        "zh": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 1,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "zh-Hans": {
+          "f1": 0.933,
+          "precision": 1.0,
+          "predicted": 7,
+          "recall": 0.875,
+          "support": 8,
+          "tp": 7
+        },
+        "zh-Hant": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 6,
+          "recall": 1.0,
+          "support": 6,
+          "tp": 6
+        }
+      },
+      "split": "test",
+      "subsets": {
+        "arabizi": {
+          "accuracy": 0.8,
+          "correct": 4,
+          "n": 5,
+          "wilson95": [
+            0.376,
+            0.964
+          ]
+        },
+        "code_switch": {
+          "accuracy": 1.0,
+          "correct": 5,
+          "expected_language_recall": 1.0,
+          "is_multilingual_rate": 1.0,
+          "language_set_exact_match": 1.0,
+          "n": 5,
+          "wilson95": [
+            0.566,
+            1.0
+          ]
+        },
+        "dialect": {
+          "accuracy": 1.0,
+          "correct": 4,
+          "dialect_note_first_match": {
+            "correct": 4,
+            "n": 4,
+            "wilson95": [
+              0.51,
+              1.0
+            ]
+          },
+          "n": 4,
+          "wilson95": [
+            0.51,
+            1.0
+          ]
+        },
+        "emoji": {
+          "accuracy": 1.0,
+          "correct": 4,
+          "n": 4,
+          "wilson95": [
+            0.51,
+            1.0
+          ]
+        },
+        "hashtag": {
+          "accuracy": 1.0,
+          "correct": 1,
+          "n": 1,
+          "wilson95": [
+            0.207,
+            1.0
+          ]
+        },
+        "mixed_script": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "wilson95": [
+            0.342,
+            1.0
+          ]
+        },
+        "short": {
+          "accuracy": 0.714,
+          "correct": 5,
+          "mean_confidence": 0.384,
+          "n": 7,
+          "und_rate": 0.0,
+          "wilson95": [
+            0.359,
+            0.918
+          ]
+        },
+        "simplified": {
+          "accuracy": 0.857,
+          "correct": 6,
+          "n": 7,
+          "wilson95": [
+            0.487,
+            0.974
+          ]
+        },
+        "traditional": {
+          "accuracy": 1.0,
+          "correct": 6,
+          "n": 6,
+          "wilson95": [
+            0.61,
+            1.0
+          ]
+        },
+        "transliterated": {
+          "accuracy": 0.833,
+          "correct": 5,
+          "n": 6,
+          "wilson95": [
+            0.436,
+            0.97
+          ]
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Evaluation data is developer-authored and synthetic, written by the same person who wrote the rules; it is not independent and not real-world. Metrics validate mechanics only.",
+    "Rules were tuned (if at all) only on the 'dev' split; 'test' is held out but still shares author, style and topics with 'dev'. Many language-ID sentences are parallel translations, which inflates consistency.",
+    "Sample sizes are small (about 6 test items per language for language ID, 2-4 per type per language for statement typing); Wilson 95% intervals are wide and per-class F1 is unstable.",
+    "Statement typing is evaluated with the gold language code, independently of language-ID errors.",
+    "Short-text items include greetings/thanks words that also appear in the cue lists, so short-text accuracy is optimistic.",
+    "Gold statement types are a single annotator's judgement; borderline items (reported predictions, causal claims with anchors) have defensible alternative labels.",
+    "No language in the registry is validated on independent data (LanguageInfo.validated is False everywhere)."
+  ],
+  "method_versions": {
+    "language": "langid-v1",
+    "normalize": "norm-v1",
+    "statements": "stmt-v1"
+  },
+  "statement_typing": {
+    "all": {
+      "confusion_pairs": {
+        "factual_claim -> prediction": 1,
+        "interpretation -> other": 5,
+        "prediction -> attribution_report": 1,
+        "prediction -> other": 1
+      },
+      "errors": [
+        {
+          "cues": [],
+          "gold": "interpretation",
+          "id": "st-en-i8",
+          "pred": "other"
+        },
+        {
+          "cues": [
+            "attribution:selon"
+          ],
+          "gold": "prediction",
+          "id": "st-fr-p4",
+          "pred": "attribution_report"
+        },
+        {
+          "cues": [],
+          "gold": "interpretation",
+          "id": "st-fr-i2",
+          "pred": "other"
+        },
+        {
+          "cues": [],
+          "gold": "interpretation",
+          "id": "st-fr-i4",
+          "pred": "other"
+        },
+        {
+          "cues": [],
+          "gold": "interpretation",
+          "id": "st-es-i4",
+          "pred": "other"
+        },
+        {
+          "cues": [],
+          "gold": "prediction",
+          "id": "st-ru-p1",
+          "pred": "other"
+        },
+        {
+          "cues": [],
+          "gold": "interpretation",
+          "id": "st-ru-i4",
+          "pred": "other"
+        },
+        {
+          "cues": [
+            "anchor:number:4.5",
+            "anchor:date:周四",
+            "anchor:percent",
+            "anchor:entity:entity_like(weak)",
+            "prediction:将"
+          ],
+          "gold": "factual_claim",
+          "id": "st-zh-f1",
+          "pred": "prediction"
+        }
+      ],
+      "macro": {
+        "f1": 0.98,
+        "precision": 0.992,
+        "recall": 0.969
+      },
+      "overall": {
+        "accuracy": 0.961,
+        "correct": 196,
+        "n": 204,
+        "wilson95": [
+          0.925,
+          0.98
+        ]
+      },
+      "per_class": {
+        "attribution_report": {
+          "f1": 0.985,
+          "precision": 0.97,
+          "predicted": 33,
+          "recall": 1.0,
+          "support": 32,
+          "tp": 32
+        },
+        "factual_claim": {
+          "f1": 0.984,
+          "precision": 1.0,
+          "predicted": 31,
+          "recall": 0.969,
+          "support": 32,
+          "tp": 31
+        },
+        "interpretation": {
+          "f1": 0.915,
+          "precision": 1.0,
+          "predicted": 27,
+          "recall": 0.844,
+          "support": 32,
+          "tp": 27
+        },
+        "opinion": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 32,
+          "recall": 1.0,
+          "support": 32,
+          "tp": 32
+        },
+        "other": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 6,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "prediction": {
+          "f1": 0.952,
+          "precision": 0.968,
+          "predicted": 31,
+          "recall": 0.938,
+          "support": 32,
+          "tp": 30
+        },
+        "question": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 32,
+          "recall": 1.0,
+          "support": 32,
+          "tp": 32
+        },
+        "rhetorical": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 4,
+          "recall": 1.0,
+          "support": 4,
+          "tp": 4
+        },
+        "satire_marker": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 8,
+          "recall": 1.0,
+          "support": 8,
+          "tp": 8
+        }
+      },
+      "per_language": {
+        "ar": {
+          "macro": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "overall": {
+            "accuracy": 1.0,
+            "correct": 25,
+            "n": 25,
+            "wilson95": [
+              0.867,
+              1.0
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "interpretation": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "prediction": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "satire_marker": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 1.0,
+              "support": 1,
+              "tp": 1
+            }
+          }
+        },
+        "en": {
+          "macro": {
+            "f1": 0.992,
+            "precision": 1.0,
+            "recall": 0.984
+          },
+          "overall": {
+            "accuracy": 0.982,
+            "correct": 55,
+            "n": 56,
+            "wilson95": [
+              0.906,
+              0.997
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 8,
+              "recall": 1.0,
+              "support": 8,
+              "tp": 8
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 8,
+              "recall": 1.0,
+              "support": 8,
+              "tp": 8
+            },
+            "interpretation": {
+              "f1": 0.933,
+              "precision": 1.0,
+              "predicted": 7,
+              "recall": 0.875,
+              "support": 8,
+              "tp": 7
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 8,
+              "recall": 1.0,
+              "support": 8,
+              "tp": 8
+            },
+            "other": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "predicted": 1,
+              "recall": 0.0,
+              "support": 0,
+              "tp": 0
+            },
+            "prediction": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 8,
+              "recall": 1.0,
+              "support": 8,
+              "tp": 8
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 8,
+              "recall": 1.0,
+              "support": 8,
+              "tp": 8
+            },
+            "rhetorical": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "satire_marker": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            }
+          }
+        },
+        "es": {
+          "macro": {
+            "f1": 0.98,
+            "precision": 1.0,
+            "recall": 0.964
+          },
+          "overall": {
+            "accuracy": 0.96,
+            "correct": 24,
+            "n": 25,
+            "wilson95": [
+              0.805,
+              0.993
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "interpretation": {
+              "f1": 0.857,
+              "precision": 1.0,
+              "predicted": 3,
+              "recall": 0.75,
+              "support": 4,
+              "tp": 3
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "other": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "predicted": 1,
+              "recall": 0.0,
+              "support": 0,
+              "tp": 0
+            },
+            "prediction": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "satire_marker": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 1.0,
+              "support": 1,
+              "tp": 1
+            }
+          }
+        },
+        "fa": {
+          "macro": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "overall": {
+            "accuracy": 1.0,
+            "correct": 24,
+            "n": 24,
+            "wilson95": [
+              0.862,
+              1.0
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "interpretation": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "prediction": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            }
+          }
+        },
+        "fr": {
+          "macro": {
+            "f1": 0.916,
+            "precision": 0.971,
+            "recall": 0.893
+          },
+          "overall": {
+            "accuracy": 0.88,
+            "correct": 22,
+            "n": 25,
+            "wilson95": [
+              0.7,
+              0.958
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 0.889,
+              "precision": 0.8,
+              "predicted": 5,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "interpretation": {
+              "f1": 0.667,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 0.5,
+              "support": 4,
+              "tp": 2
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "other": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "predicted": 2,
+              "recall": 0.0,
+              "support": 0,
+              "tp": 0
+            },
+            "prediction": {
+              "f1": 0.857,
+              "precision": 1.0,
+              "predicted": 3,
+              "recall": 0.75,
+              "support": 4,
+              "tp": 3
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "satire_marker": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 1.0,
+              "support": 1,
+              "tp": 1
+            }
+          }
+        },
+        "ru": {
+          "macro": {
+            "f1": 0.952,
+            "precision": 1.0,
+            "recall": 0.917
+          },
+          "overall": {
+            "accuracy": 0.917,
+            "correct": 22,
+            "n": 24,
+            "wilson95": [
+              0.742,
+              0.977
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "interpretation": {
+              "f1": 0.857,
+              "precision": 1.0,
+              "predicted": 3,
+              "recall": 0.75,
+              "support": 4,
+              "tp": 3
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "other": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "predicted": 2,
+              "recall": 0.0,
+              "support": 0,
+              "tp": 0
+            },
+            "prediction": {
+              "f1": 0.857,
+              "precision": 1.0,
+              "predicted": 3,
+              "recall": 0.75,
+              "support": 4,
+              "tp": 3
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            }
+          }
+        },
+        "zh-Hans": {
+          "macro": {
+            "f1": 0.964,
+            "precision": 0.971,
+            "recall": 0.964
+          },
+          "overall": {
+            "accuracy": 0.96,
+            "correct": 24,
+            "n": 25,
+            "wilson95": [
+              0.805,
+              0.993
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "factual_claim": {
+              "f1": 0.857,
+              "precision": 1.0,
+              "predicted": 3,
+              "recall": 0.75,
+              "support": 4,
+              "tp": 3
+            },
+            "interpretation": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "prediction": {
+              "f1": 0.889,
+              "precision": 0.8,
+              "predicted": 5,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "satire_marker": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 1.0,
+              "support": 1,
+              "tp": 1
+            }
+          }
+        }
+      },
+      "satire_false_positives": 0,
+      "split": "all"
+    },
+    "dev": {
+      "confusion_pairs": {
+        "factual_claim -> prediction": 1,
+        "prediction -> other": 1
+      },
+      "errors": [
+        {
+          "cues": [],
+          "gold": "prediction",
+          "id": "st-ru-p1",
+          "pred": "other"
+        },
+        {
+          "cues": [
+            "anchor:number:4.5",
+            "anchor:date:周四",
+            "anchor:percent",
+            "anchor:entity:entity_like(weak)",
+            "prediction:将"
+          ],
+          "gold": "factual_claim",
+          "id": "st-zh-f1",
+          "pred": "prediction"
+        }
+      ],
+      "macro": {
+        "f1": 0.988,
+        "precision": 0.992,
+        "recall": 0.984
+      },
+      "overall": {
+        "accuracy": 0.98,
+        "correct": 100,
+        "n": 102,
+        "wilson95": [
+          0.931,
+          0.995
+        ]
+      },
+      "per_class": {
+        "attribution_report": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 16,
+          "recall": 1.0,
+          "support": 16,
+          "tp": 16
+        },
+        "factual_claim": {
+          "f1": 0.968,
+          "precision": 1.0,
+          "predicted": 15,
+          "recall": 0.938,
+          "support": 16,
+          "tp": 15
+        },
+        "interpretation": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 16,
+          "recall": 1.0,
+          "support": 16,
+          "tp": 16
+        },
+        "opinion": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 16,
+          "recall": 1.0,
+          "support": 16,
+          "tp": 16
+        },
+        "other": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 1,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "prediction": {
+          "f1": 0.938,
+          "precision": 0.938,
+          "predicted": 16,
+          "recall": 0.938,
+          "support": 16,
+          "tp": 15
+        },
+        "question": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 16,
+          "recall": 1.0,
+          "support": 16,
+          "tp": 16
+        },
+        "rhetorical": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 2,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "satire_marker": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 4,
+          "recall": 1.0,
+          "support": 4,
+          "tp": 4
+        }
+      },
+      "per_language": {
+        "ar": {
+          "macro": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "overall": {
+            "accuracy": 1.0,
+            "correct": 13,
+            "n": 13,
+            "wilson95": [
+              0.772,
+              1.0
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "interpretation": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "prediction": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "satire_marker": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 1.0,
+              "support": 1,
+              "tp": 1
+            }
+          }
+        },
+        "en": {
+          "macro": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "overall": {
+            "accuracy": 1.0,
+            "correct": 28,
+            "n": 28,
+            "wilson95": [
+              0.879,
+              1.0
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "interpretation": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "prediction": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "rhetorical": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "satire_marker": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            }
+          }
+        },
+        "es": {
+          "macro": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "overall": {
+            "accuracy": 1.0,
+            "correct": 12,
+            "n": 12,
+            "wilson95": [
+              0.757,
+              1.0
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "interpretation": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "prediction": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            }
+          }
+        },
+        "fa": {
+          "macro": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "overall": {
+            "accuracy": 1.0,
+            "correct": 12,
+            "n": 12,
+            "wilson95": [
+              0.757,
+              1.0
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "interpretation": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "prediction": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            }
+          }
+        },
+        "fr": {
+          "macro": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "overall": {
+            "accuracy": 1.0,
+            "correct": 13,
+            "n": 13,
+            "wilson95": [
+              0.772,
+              1.0
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "interpretation": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "prediction": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "satire_marker": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 1.0,
+              "support": 1,
+              "tp": 1
+            }
+          }
+        },
+        "ru": {
+          "macro": {
+            "f1": 0.945,
+            "precision": 1.0,
+            "recall": 0.917
+          },
+          "overall": {
+            "accuracy": 0.917,
+            "correct": 11,
+            "n": 12,
+            "wilson95": [
+              0.646,
+              0.985
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "interpretation": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "other": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "predicted": 1,
+              "recall": 0.0,
+              "support": 0,
+              "tp": 0
+            },
+            "prediction": {
+              "f1": 0.667,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 0.5,
+              "support": 2,
+              "tp": 1
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            }
+          }
+        },
+        "zh-Hans": {
+          "macro": {
+            "f1": 0.911,
+            "precision": 0.945,
+            "recall": 0.917
+          },
+          "overall": {
+            "accuracy": 0.917,
+            "correct": 11,
+            "n": 12,
+            "wilson95": [
+              0.646,
+              0.985
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "factual_claim": {
+              "f1": 0.667,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 0.5,
+              "support": 2,
+              "tp": 1
+            },
+            "interpretation": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "prediction": {
+              "f1": 0.8,
+              "precision": 0.667,
+              "predicted": 3,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            }
+          }
+        }
+      },
+      "satire_false_positives": 0,
+      "split": "dev"
+    },
+    "test": {
+      "confusion_pairs": {
+        "interpretation -> other": 5,
+        "prediction -> attribution_report": 1
+      },
+      "errors": [
+        {
+          "cues": [],
+          "gold": "interpretation",
+          "id": "st-en-i8",
+          "pred": "other"
+        },
+        {
+          "cues": [
+            "attribution:selon"
+          ],
+          "gold": "prediction",
+          "id": "st-fr-p4",
+          "pred": "attribution_report"
+        },
+        {
+          "cues": [],
+          "gold": "interpretation",
+          "id": "st-fr-i2",
+          "pred": "other"
+        },
+        {
+          "cues": [],
+          "gold": "interpretation",
+          "id": "st-fr-i4",
+          "pred": "other"
+        },
+        {
+          "cues": [],
+          "gold": "interpretation",
+          "id": "st-es-i4",
+          "pred": "other"
+        },
+        {
+          "cues": [],
+          "gold": "interpretation",
+          "id": "st-ru-i4",
+          "pred": "other"
+        }
+      ],
+      "macro": {
+        "f1": 0.969,
+        "precision": 0.993,
+        "recall": 0.953
+      },
+      "overall": {
+        "accuracy": 0.941,
+        "correct": 96,
+        "n": 102,
+        "wilson95": [
+          0.878,
+          0.973
+        ]
+      },
+      "per_class": {
+        "attribution_report": {
+          "f1": 0.97,
+          "precision": 0.941,
+          "predicted": 17,
+          "recall": 1.0,
+          "support": 16,
+          "tp": 16
+        },
+        "factual_claim": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 16,
+          "recall": 1.0,
+          "support": 16,
+          "tp": 16
+        },
+        "interpretation": {
+          "f1": 0.815,
+          "precision": 1.0,
+          "predicted": 11,
+          "recall": 0.688,
+          "support": 16,
+          "tp": 11
+        },
+        "opinion": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 16,
+          "recall": 1.0,
+          "support": 16,
+          "tp": 16
+        },
+        "other": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 5,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "prediction": {
+          "f1": 0.968,
+          "precision": 1.0,
+          "predicted": 15,
+          "recall": 0.938,
+          "support": 16,
+          "tp": 15
+        },
+        "question": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 16,
+          "recall": 1.0,
+          "support": 16,
+          "tp": 16
+        },
+        "rhetorical": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 2,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "satire_marker": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "predicted": 4,
+          "recall": 1.0,
+          "support": 4,
+          "tp": 4
+        }
+      },
+      "per_language": {
+        "ar": {
+          "macro": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "overall": {
+            "accuracy": 1.0,
+            "correct": 12,
+            "n": 12,
+            "wilson95": [
+              0.757,
+              1.0
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "interpretation": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "prediction": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            }
+          }
+        },
+        "en": {
+          "macro": {
+            "f1": 0.982,
+            "precision": 1.0,
+            "recall": 0.969
+          },
+          "overall": {
+            "accuracy": 0.964,
+            "correct": 27,
+            "n": 28,
+            "wilson95": [
+              0.823,
+              0.994
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "interpretation": {
+              "f1": 0.857,
+              "precision": 1.0,
+              "predicted": 3,
+              "recall": 0.75,
+              "support": 4,
+              "tp": 3
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "other": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "predicted": 1,
+              "recall": 0.0,
+              "support": 0,
+              "tp": 0
+            },
+            "prediction": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 4,
+              "recall": 1.0,
+              "support": 4,
+              "tp": 4
+            },
+            "rhetorical": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "satire_marker": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            }
+          }
+        },
+        "es": {
+          "macro": {
+            "f1": 0.952,
+            "precision": 1.0,
+            "recall": 0.929
+          },
+          "overall": {
+            "accuracy": 0.923,
+            "correct": 12,
+            "n": 13,
+            "wilson95": [
+              0.667,
+              0.986
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "interpretation": {
+              "f1": 0.667,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 0.5,
+              "support": 2,
+              "tp": 1
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "other": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "predicted": 1,
+              "recall": 0.0,
+              "support": 0,
+              "tp": 0
+            },
+            "prediction": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "satire_marker": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 1.0,
+              "support": 1,
+              "tp": 1
+            }
+          }
+        },
+        "fa": {
+          "macro": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "overall": {
+            "accuracy": 1.0,
+            "correct": 12,
+            "n": 12,
+            "wilson95": [
+              0.757,
+              1.0
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "interpretation": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "prediction": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            }
+          }
+        },
+        "fr": {
+          "macro": {
+            "f1": 0.745,
+            "precision": 0.778,
+            "recall": 0.75
+          },
+          "overall": {
+            "accuracy": 0.75,
+            "correct": 9,
+            "n": 12,
+            "wilson95": [
+              0.468,
+              0.911
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 0.8,
+              "precision": 0.667,
+              "predicted": 3,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "interpretation": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "predicted": 0,
+              "recall": 0.0,
+              "support": 2,
+              "tp": 0
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "other": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "predicted": 2,
+              "recall": 0.0,
+              "support": 0,
+              "tp": 0
+            },
+            "prediction": {
+              "f1": 0.667,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 0.5,
+              "support": 2,
+              "tp": 1
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            }
+          }
+        },
+        "ru": {
+          "macro": {
+            "f1": 0.945,
+            "precision": 1.0,
+            "recall": 0.917
+          },
+          "overall": {
+            "accuracy": 0.917,
+            "correct": 11,
+            "n": 12,
+            "wilson95": [
+              0.646,
+              0.985
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "interpretation": {
+              "f1": 0.667,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 0.5,
+              "support": 2,
+              "tp": 1
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "other": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "predicted": 1,
+              "recall": 0.0,
+              "support": 0,
+              "tp": 0
+            },
+            "prediction": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            }
+          }
+        },
+        "zh-Hans": {
+          "macro": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "overall": {
+            "accuracy": 1.0,
+            "correct": 13,
+            "n": 13,
+            "wilson95": [
+              0.772,
+              1.0
+            ]
+          },
+          "per_class": {
+            "attribution_report": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "factual_claim": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "interpretation": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "opinion": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "prediction": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "question": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 2,
+              "recall": 1.0,
+              "support": 2,
+              "tp": 2
+            },
+            "satire_marker": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "predicted": 1,
+              "recall": 1.0,
+              "support": 1,
+              "tp": 1
+            }
+          }
+        }
+      },
+      "satire_false_positives": 0,
+      "split": "test"
+    }
+  }
+}

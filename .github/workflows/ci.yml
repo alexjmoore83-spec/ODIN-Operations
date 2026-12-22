@@ -1,0 +1,58 @@
+# NOT YET RUN: written 2026-10-11 in an environment with no CI runner. Validate on first push; expect to adjust it.
+# All tests use mock AI, a temporary database and no external services. Nothing here contacts a live data source.
+name: ci
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"   # weekly dependency audit
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.14"]   # the version the lock file was tested on; add 3.11-3.13 once verified
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -r requirements.lock && python -m pip install -e . --no-deps && python -m pip install pytest
+      - name: Static integrity
+        run: python scripts/check_static_integrity.py
+      - name: Test suite
+        run: python -m pytest -q -p no:cacheprovider
+        env:
+          AI_PROVIDER: mock
+          COLLECTION_KILL_SWITCH: "true"
+          TRANSLATION_EXTERNAL_ENABLED: "false"
+
+  migrations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: python -m pip install -r requirements.lock
+      - name: Fresh database upgrades to head, then audit chain verifies
+        run: |
+          alembic -x db_url=sqlite:////tmp/ci.db upgrade head
+          python scripts/audit_verify.py --db /tmp/ci.db
+
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: python -m pip install pip-audit
+      - name: Known-vulnerability scan of the pinned set
+        run: pip-audit -r requirements.lock --no-deps --disable-pip

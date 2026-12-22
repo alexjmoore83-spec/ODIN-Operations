@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="ODIN Operations">
+  <!-- ODIN Operations app icon. © 2026 Alex. ODIN Operations™ is a trademark of Alex. -->
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0" stop-color="#1B2460"/>
+      <stop offset="0.55" stop-color="#0C1236"/>
+      <stop offset="1" stop-color="#05071A"/>
+    </radialGradient>
+    <linearGradient id="spectrum" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.22" stop-color="#3B82F6"/>
+      <stop offset="0.42" stop-color="#8B5CF6"/>
+      <stop offset="0.62" stop-color="#EC4899"/>
+      <stop offset="0.82" stop-color="#F97316"/>
+      <stop offset="1" stop-color="#FACC15"/>
+    </linearGradient>
+    <linearGradient id="spectrumR" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.22" stop-color="#3B82F6"/>
+      <stop offset="0.42" stop-color="#8B5CF6"/>
+      <stop offset="0.62" stop-color="#EC4899"/>
+      <stop offset="0.82" stop-color="#F97316"/>
+      <stop offset="1" stop-color="#FACC15"/>
+    </linearGradient>
+    <linearGradient id="wingL" x1="1" y1="0.2" x2="0" y2="0.9">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.45" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#C026D3"/>
+    </linearGradient>
+    <linearGradient id="wingR" x1="0" y1="0.2" x2="1" y2="0.9">
+      <stop offset="0" stop-color="#FACC15"/>
+      <stop offset="0.45" stop-color="#F97316"/>
+      <stop offset="1" stop-color="#EC4899"/>
+    </linearGradient>
+    <radialGradient id="iris" cx="0.42" cy="0.38" r="0.7">
+      <stop offset="0" stop-color="#A5F3FC"/>
+      <stop offset="0.3" stop-color="#22D3EE"/>
+      <stop offset="0.6" stop-color="#6366F1"/>
+      <stop offset="0.85" stop-color="#A21CAF"/>
+      <stop offset="1" stop-color="#4C1D95"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#3B82F6" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#0C1236" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <clipPath id="irisClip"><circle cx="512" cy="512" r="118"/></clipPath>
+  </defs>
+
+  <!-- squircle tile (Apple icon grid: 824 px tile, 100 px margin) -->
+  <g filter="url(#shadow)">
+    <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+  </g>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#gloss)"/>
+  <rect x="102" y="102" width="820" height="820" rx="184" fill="none" stroke="url(#spectrum)" stroke-opacity="0.55" stroke-width="4"/>
+
+  <!-- faint star field -->
+  <g fill="#FFFFFF">
+    <circle cx="232" cy="236" r="3" opacity="0.5"/><circle cx="790" cy="214" r="2.5" opacity="0.45"/>
+    <circle cx="842" cy="372" r="2" opacity="0.4"/><circle cx="186" cy="420" r="2" opacity="0.35"/>
+    <circle cx="300" cy="822" r="2.5" opacity="0.4"/><circle cx="760" cy="836" r="3" opacity="0.45"/>
+    <circle cx="660" cy="170" r="2" opacity="0.35"/><circle cx="380" cy="168" r="2" opacity="0.35"/>
+  </g>
+
+  <circle cx="512" cy="512" r="330" fill="url(#halo)"/>
+
+  <!-- outer spectrum ring with rune ticks -->
+  <circle cx="512" cy="512" r="318" fill="none" stroke="url(#spectrum)" stroke-width="14" filter="url(#softglow)"/>
+  <circle cx="512" cy="512" r="292" fill="none" stroke="url(#spectrumR)" stroke-width="3" stroke-opacity="0.7" stroke-dasharray="6 18"/>
+
+  <!-- left raven wing (three feathers) -->
+  <g filter="url(#softglow)">
+    <path d="M370 470 C 300 420, 238 352, 214 262 C 286 300, 352 360, 404 438 Z" fill="url(#wingL)"/>
+    <path d="M356 530 C 278 506, 206 456, 168 380 C 250 396, 322 438, 384 500 Z" fill="url(#wingL)" opacity="0.92"/>
+    <path d="M362 590 C 282 590, 214 566, 168 510 C 248 508, 318 528, 380 562 Z" fill="url(#wingL)" opacity="0.85"/>
+  </g>
+  <!-- right raven wing (mirrored) -->
+  <g filter="url(#softglow)">
+    <path d="M654 470 C 724 420, 786 352, 810 262 C 738 300, 672 360, 620 438 Z" fill="url(#wingR)"/>
+    <path d="M668 530 C 746 506, 818 456, 856 380 C 774 396, 702 438, 640 500 Z" fill="url(#wingR)" opacity="0.92"/>
+    <path d="M662 590 C 742 590, 810 566, 856 510 C 776 508, 706 528, 644 562 Z" fill="url(#wingR)" opacity="0.85"/>
+  </g>
+
+  <!-- the eye: almond outline -->
+  <path d="M296 512 Q 512 236 728 512 Q 512 788 296 512 Z" fill="#070B24" stroke="url(#spectrum)" stroke-width="16" stroke-linejoin="round" filter="url(#glow)"/>
+
+  <!-- iris: a network globe -->
+  <circle cx="512" cy="512" r="118" fill="url(#iris)" filter="url(#softglow)"/>
+  <g clip-path="url(#irisClip)" fill="none" stroke="#E0F2FE" stroke-opacity="0.55" stroke-width="3">
+    <ellipse cx="512" cy="512" rx="118" ry="42"/>
+    <ellipse cx="512" cy="512" rx="118" ry="84"/>
+    <ellipse cx="512" cy="512" rx="42" ry="118"/>
+    <ellipse cx="512" cy="512" rx="84" ry="118"/>
+    <line x1="394" y1="512" x2="630" y2="512"/>
+    <line x1="512" y1="394" x2="512" y2="630"/>
+  </g>
+  <g stroke="#FDE68A" stroke-opacity="0.9" stroke-width="3.5">
+    <line x1="446" y1="458" x2="574" y2="446"/>
+    <line x1="574" y1="446" x2="590" y2="560"/>
+    <line x1="590" y1="560" x2="470" y2="584"/>
+    <line x1="470" y1="584" x2="446" y2="458"/>
+    <line x1="446" y1="458" x2="590" y2="560"/>
+  </g>
+  <g filter="url(#softglow)">
+    <circle cx="446" cy="458" r="10" fill="#FACC15"/>
+    <circle cx="574" cy="446" r="10" fill="#22D3EE"/>
+    <circle cx="590" cy="560" r="10" fill="#EC4899"/>
+    <circle cx="470" cy="584" r="10" fill="#A78BFA"/>
+  </g>
+
+  <!-- pupil and highlights -->
+  <circle cx="512" cy="512" r="44" fill="#030515"/>
+  <circle cx="512" cy="512" r="44" fill="none" stroke="#22D3EE" stroke-opacity="0.8" stroke-width="4"/>
+  <circle cx="497" cy="496" r="13" fill="#FFFFFF" opacity="0.95"/>
+  <circle cx="530" cy="530" r="5" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- top and bottom rune marks -->
+  <g fill="url(#spectrum)" filter="url(#softglow)">
+    <path d="M512 172 L530 206 L512 240 L494 206 Z"/>
+    <path d="M512 784 L530 818 L512 852 L494 818 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+ENV/
+
+# Database & runtime files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.sqlite3
+
+# Runtime artifacts that must never be committed
+*.db.bak
+*.db-journal
+data/revoked_sessions.json
+data/revoked_sessions.json.lock
+data/qa_checkpoint.json
+data/archives/
+data/exports/
+data/cases/
+
+# Local recovery points (contain database copies and environment files)
+backups/
+
+# Desktop app build output (large; rebuild with packaging/macos/build_app.sh)
+dist/
+*.dmg
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS Specific
+.DS_Store
+Thumbs.db
+
+# Third-party article text collected by scripts/collect_real_public_dataset.py (copyrighted by the publishers; never redistribute)
+data/experiments/real_public_01/

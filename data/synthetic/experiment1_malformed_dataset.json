@@ -1,0 +1,41 @@
+[
+  {
+    "title": "Empty Text Record",
+    "text": "",
+    "author": "tester_empty",
+    "platform": "test_platform",
+    "published_at": "2026-05-01T12:00:00Z",
+    "source_name": "Test Error Feed"
+  },
+  {
+    "title": "Malformed Timestamp Record",
+    "text": "Valid substantive text regarding cargo vessel transit speed logs.",
+    "author": "tester_bad_time",
+    "platform": "test_platform",
+    "published_at": "not-a-valid-date-xyz-999",
+    "source_name": "Test Error Feed"
+  },
+  {
+    "title": "Missing Source Record",
+    "text": "Substantive text without explicit source name assigned in payload.",
+    "author": "tester_no_source",
+    "platform": "test_platform",
+    "published_at": "2026-05-01T14:00:00Z"
+  },
+  {
+    "title": "Baseline Valid Record",
+    "text": "Valid substantive text regarding maritime buoy channel calibration logs.",
+    "author": "tester_baseline",
+    "platform": "test_platform",
+    "published_at": "2026-05-01T15:00:00Z",
+    "source_name": "Test Error Feed"
+  },
+  {
+    "title": "Duplicate Record Duplicate",
+    "text": "Valid substantive text regarding maritime buoy channel calibration logs.",
+    "author": "tester_dup",
+    "platform": "test_platform",
+    "published_at": "2026-05-01T16:00:00Z",
+    "source_name": "Test Error Feed"
+  }
+]

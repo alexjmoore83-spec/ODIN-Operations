@@ -1,0 +1,5819 @@
+{
+  "generated_at_utc": "2026-10-23T15:23:39+00:00",
+  "data_file": "app/integrity/data/eval/coordination_multilingual_eval.json",
+  "data_provenance": "Developer-authored SYNTHETIC posts, written by hand by the coding agent on 2026-10-23 (UTC) for the multilingual tokenization fix of app/network/coordination.py. No real posts, accounts, outlets or events. Not reviewed by native speakers; some texts may read unnaturally. Labels are true BY CONSTRUCTION (the author decided which posts are copies), not by annotation of observed behaviour.",
+  "split_policy": "Each language has one 'dev' world and one 'test' world (12 + 12 = 50%). Nothing was tuned: the detector has no parameter that was changed or chosen with this data. The dev split was used only to debug the evaluation script.",
+  "unit": "unordered pair of posts in the same world; positive iff both posts are coordinated_copy",
+  "before": "scripts/eval_coordination_multilingual.py::_legacy_linked_pairs (pre-fix whitespace tokenisation, private copy)",
+  "after": "app.network.coordination.detect_coordination_patterns (defaults)",
+  "legacy_copy_verification": {
+    "original_module": "/tmp/coord_orig/coordination_original.py",
+    "worlds_checked": 24,
+    "mismatched_worlds": [],
+    "faithful": true
+  },
+  "definitions": {
+    "fpr_syndication_pairs": "pairs where both posts are declared news/wire syndication; share predicted positive",
+    "fpr_independent_same_event_pairs": "pairs with at least one independent_same_event post whose partner is also about the same event (coordinated_copy, syndication or independent_same_event); share predicted positive",
+    "fpr_all_negative_pairs": "all pairs that are not coordinated_copy x coordinated_copy",
+    "ci": "Wilson score interval, 95%"
+  },
+  "results": {
+    "per_split": {
+      "test": {
+        "languages": {
+          "en": {
+            "before": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 6,
+              "precision": {
+                "k": 4,
+                "n": 4,
+                "value": 1.0,
+                "wilson95": [
+                  0.5101,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 4,
+                "n": 10,
+                "value": 0.4,
+                "wilson95": [
+                  0.1682,
+                  0.6873
+                ]
+              },
+              "f1": 0.5714,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 6,
+              "precision": {
+                "k": 4,
+                "n": 4,
+                "value": 1.0,
+                "wilson95": [
+                  0.5101,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 4,
+                "n": 10,
+                "value": 0.4,
+                "wilson95": [
+                  0.1682,
+                  0.6873
+                ]
+              },
+              "f1": 0.5714,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "fr": {
+            "before": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 5,
+              "precision": {
+                "k": 5,
+                "n": 5,
+                "value": 1.0,
+                "wilson95": [
+                  0.5655,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 5,
+                "n": 10,
+                "value": 0.5,
+                "wilson95": [
+                  0.2366,
+                  0.7634
+                ]
+              },
+              "f1": 0.6667,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "es": {
+            "before": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 5,
+              "precision": {
+                "k": 5,
+                "n": 5,
+                "value": 1.0,
+                "wilson95": [
+                  0.5655,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 5,
+                "n": 10,
+                "value": 0.5,
+                "wilson95": [
+                  0.2366,
+                  0.7634
+                ]
+              },
+              "f1": 0.6667,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 5,
+              "precision": {
+                "k": 5,
+                "n": 5,
+                "value": 1.0,
+                "wilson95": [
+                  0.5655,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 5,
+                "n": 10,
+                "value": 0.5,
+                "wilson95": [
+                  0.2366,
+                  0.7634
+                ]
+              },
+              "f1": 0.6667,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "tr": {
+            "before": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 6,
+              "precision": {
+                "k": 4,
+                "n": 4,
+                "value": 1.0,
+                "wilson95": [
+                  0.5101,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 4,
+                "n": 10,
+                "value": 0.4,
+                "wilson95": [
+                  0.1682,
+                  0.6873
+                ]
+              },
+              "f1": 0.5714,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "ru": {
+            "before": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "uk": {
+            "before": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 6,
+              "precision": {
+                "k": 4,
+                "n": 4,
+                "value": 1.0,
+                "wilson95": [
+                  0.5101,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 4,
+                "n": 10,
+                "value": 0.4,
+                "wilson95": [
+                  0.1682,
+                  0.6873
+                ]
+              },
+              "f1": 0.5714,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 6,
+              "precision": {
+                "k": 4,
+                "n": 4,
+                "value": 1.0,
+                "wilson95": [
+                  0.5101,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 4,
+                "n": 10,
+                "value": 0.4,
+                "wilson95": [
+                  0.1682,
+                  0.6873
+                ]
+              },
+              "f1": 0.5714,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "ar": {
+            "before": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 2,
+              "precision": {
+                "k": 8,
+                "n": 8,
+                "value": 1.0,
+                "wilson95": [
+                  0.6756,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 8,
+                "n": 10,
+                "value": 0.8,
+                "wilson95": [
+                  0.4902,
+                  0.9433
+                ]
+              },
+              "f1": 0.8889,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "fa": {
+            "before": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 2,
+              "precision": {
+                "k": 8,
+                "n": 8,
+                "value": 1.0,
+                "wilson95": [
+                  0.6756,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 8,
+                "n": 10,
+                "value": 0.8,
+                "wilson95": [
+                  0.4902,
+                  0.9433
+                ]
+              },
+              "f1": 0.8889,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "ur": {
+            "before": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 2,
+              "precision": {
+                "k": 8,
+                "n": 8,
+                "value": 1.0,
+                "wilson95": [
+                  0.6756,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 8,
+                "n": 10,
+                "value": 0.8,
+                "wilson95": [
+                  0.4902,
+                  0.9433
+                ]
+              },
+              "f1": 0.8889,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "hi": {
+            "before": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "zh-Hans": {
+            "before": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 9,
+              "precision": {
+                "k": 1,
+                "n": 1,
+                "value": 1.0,
+                "wilson95": [
+                  0.2065,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 1,
+                "n": 10,
+                "value": 0.1,
+                "wilson95": [
+                  0.0179,
+                  0.4042
+                ]
+              },
+              "f1": 0.1818,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 5,
+              "precision": {
+                "k": 5,
+                "n": 5,
+                "value": 1.0,
+                "wilson95": [
+                  0.5655,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 5,
+                "n": 10,
+                "value": 0.5,
+                "wilson95": [
+                  0.2366,
+                  0.7634
+                ]
+              },
+              "f1": 0.6667,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "zh-Hant": {
+            "before": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 9,
+              "precision": {
+                "k": 1,
+                "n": 1,
+                "value": 1.0,
+                "wilson95": [
+                  0.2065,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 1,
+                "n": 10,
+                "value": 0.1,
+                "wilson95": [
+                  0.0179,
+                  0.4042
+                ]
+              },
+              "f1": 0.1818,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 5,
+              "precision": {
+                "k": 5,
+                "n": 5,
+                "value": 1.0,
+                "wilson95": [
+                  0.5655,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 5,
+                "n": 10,
+                "value": 0.5,
+                "wilson95": [
+                  0.2366,
+                  0.7634
+                ]
+              },
+              "f1": 0.6667,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          }
+        },
+        "all_languages": {
+          "before": {
+            "tp": 29,
+            "fp": 0,
+            "fn": 91,
+            "precision": {
+              "k": 29,
+              "n": 29,
+              "value": 1.0,
+              "wilson95": [
+                0.883,
+                1.0
+              ]
+            },
+            "recall": {
+              "k": 29,
+              "n": 120,
+              "value": 0.2417,
+              "wilson95": [
+                0.1739,
+                0.3255
+              ]
+            },
+            "f1": 0.3893,
+            "fpr_syndication_pairs": {
+              "k": 0,
+              "n": 36,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.0964
+              ]
+            },
+            "fpr_independent_same_event_pairs": {
+              "k": 0,
+              "n": 324,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.0117
+              ]
+            },
+            "fpr_all_negative_pairs": {
+              "k": 0,
+              "n": 816,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.0047
+              ]
+            }
+          },
+          "after": {
+            "tp": 60,
+            "fp": 0,
+            "fn": 60,
+            "precision": {
+              "k": 60,
+              "n": 60,
+              "value": 1.0,
+              "wilson95": [
+                0.9398,
+                1.0
+              ]
+            },
+            "recall": {
+              "k": 60,
+              "n": 120,
+              "value": 0.5,
+              "wilson95": [
+                0.4119,
+                0.5881
+              ]
+            },
+            "f1": 0.6667,
+            "fpr_syndication_pairs": {
+              "k": 0,
+              "n": 36,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.0964
+              ]
+            },
+            "fpr_independent_same_event_pairs": {
+              "k": 0,
+              "n": 324,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.0117
+              ]
+            },
+            "fpr_all_negative_pairs": {
+              "k": 0,
+              "n": 816,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.0047
+              ]
+            }
+          }
+        }
+      },
+      "dev": {
+        "languages": {
+          "en": {
+            "before": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 6,
+              "precision": {
+                "k": 4,
+                "n": 4,
+                "value": 1.0,
+                "wilson95": [
+                  0.5101,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 4,
+                "n": 10,
+                "value": 0.4,
+                "wilson95": [
+                  0.1682,
+                  0.6873
+                ]
+              },
+              "f1": 0.5714,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 4,
+              "precision": {
+                "k": 6,
+                "n": 6,
+                "value": 1.0,
+                "wilson95": [
+                  0.6097,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 6,
+                "n": 10,
+                "value": 0.6,
+                "wilson95": [
+                  0.3127,
+                  0.8318
+                ]
+              },
+              "f1": 0.75,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "fr": {
+            "before": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 2,
+              "precision": {
+                "k": 8,
+                "n": 8,
+                "value": 1.0,
+                "wilson95": [
+                  0.6756,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 8,
+                "n": 10,
+                "value": 0.8,
+                "wilson95": [
+                  0.4902,
+                  0.9433
+                ]
+              },
+              "f1": 0.8889,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "es": {
+            "before": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 5,
+              "precision": {
+                "k": 5,
+                "n": 5,
+                "value": 1.0,
+                "wilson95": [
+                  0.5655,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 5,
+                "n": 10,
+                "value": 0.5,
+                "wilson95": [
+                  0.2366,
+                  0.7634
+                ]
+              },
+              "f1": 0.6667,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "tr": {
+            "before": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 2,
+              "precision": {
+                "k": 8,
+                "n": 8,
+                "value": 1.0,
+                "wilson95": [
+                  0.6756,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 8,
+                "n": 10,
+                "value": 0.8,
+                "wilson95": [
+                  0.4902,
+                  0.9433
+                ]
+              },
+              "f1": 0.8889,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "ru": {
+            "before": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 5,
+              "precision": {
+                "k": 5,
+                "n": 5,
+                "value": 1.0,
+                "wilson95": [
+                  0.5655,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 5,
+                "n": 10,
+                "value": 0.5,
+                "wilson95": [
+                  0.2366,
+                  0.7634
+                ]
+              },
+              "f1": 0.6667,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "uk": {
+            "before": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "ar": {
+            "before": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 2,
+              "precision": {
+                "k": 8,
+                "n": 8,
+                "value": 1.0,
+                "wilson95": [
+                  0.6756,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 8,
+                "n": 10,
+                "value": 0.8,
+                "wilson95": [
+                  0.4902,
+                  0.9433
+                ]
+              },
+              "f1": 0.8889,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "fa": {
+            "before": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 5,
+              "precision": {
+                "k": 5,
+                "n": 5,
+                "value": 1.0,
+                "wilson95": [
+                  0.5655,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 5,
+                "n": 10,
+                "value": 0.5,
+                "wilson95": [
+                  0.2366,
+                  0.7634
+                ]
+              },
+              "f1": 0.6667,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "ur": {
+            "before": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 2,
+              "precision": {
+                "k": 8,
+                "n": 8,
+                "value": 1.0,
+                "wilson95": [
+                  0.6756,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 8,
+                "n": 10,
+                "value": 0.8,
+                "wilson95": [
+                  0.4902,
+                  0.9433
+                ]
+              },
+              "f1": 0.8889,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "hi": {
+            "before": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 8,
+              "precision": {
+                "k": 2,
+                "n": 2,
+                "value": 1.0,
+                "wilson95": [
+                  0.3424,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 2,
+                "n": 10,
+                "value": 0.2,
+                "wilson95": [
+                  0.0567,
+                  0.5098
+                ]
+              },
+              "f1": 0.3333,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 2,
+              "precision": {
+                "k": 8,
+                "n": 8,
+                "value": 1.0,
+                "wilson95": [
+                  0.6756,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 8,
+                "n": 10,
+                "value": 0.8,
+                "wilson95": [
+                  0.4902,
+                  0.9433
+                ]
+              },
+              "f1": 0.8889,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "zh-Hans": {
+            "before": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 9,
+              "precision": {
+                "k": 1,
+                "n": 1,
+                "value": 1.0,
+                "wilson95": [
+                  0.2065,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 1,
+                "n": 10,
+                "value": 0.1,
+                "wilson95": [
+                  0.0179,
+                  0.4042
+                ]
+              },
+              "f1": 0.1818,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 5,
+              "precision": {
+                "k": 5,
+                "n": 5,
+                "value": 1.0,
+                "wilson95": [
+                  0.5655,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 5,
+                "n": 10,
+                "value": 0.5,
+                "wilson95": [
+                  0.2366,
+                  0.7634
+                ]
+              },
+              "f1": 0.6667,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          },
+          "zh-Hant": {
+            "before": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 9,
+              "precision": {
+                "k": 1,
+                "n": 1,
+                "value": 1.0,
+                "wilson95": [
+                  0.2065,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 1,
+                "n": 10,
+                "value": 0.1,
+                "wilson95": [
+                  0.0179,
+                  0.4042
+                ]
+              },
+              "f1": 0.1818,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            },
+            "after": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 5,
+              "precision": {
+                "k": 5,
+                "n": 5,
+                "value": 1.0,
+                "wilson95": [
+                  0.5655,
+                  1.0
+                ]
+              },
+              "recall": {
+                "k": 5,
+                "n": 10,
+                "value": 0.5,
+                "wilson95": [
+                  0.2366,
+                  0.7634
+                ]
+              },
+              "f1": 0.6667,
+              "fpr_syndication_pairs": {
+                "k": 0,
+                "n": 3,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.5615
+                ]
+              },
+              "fpr_independent_same_event_pairs": {
+                "k": 0,
+                "n": 27,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.1246
+                ]
+              },
+              "fpr_all_negative_pairs": {
+                "k": 0,
+                "n": 68,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0535
+                ]
+              }
+            }
+          }
+        },
+        "all_languages": {
+          "before": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 96,
+            "precision": {
+              "k": 24,
+              "n": 24,
+              "value": 1.0,
+              "wilson95": [
+                0.862,
+                1.0
+              ]
+            },
+            "recall": {
+              "k": 24,
+              "n": 120,
+              "value": 0.2,
+              "wilson95": [
+                0.1382,
+                0.2804
+              ]
+            },
+            "f1": 0.3333,
+            "fpr_syndication_pairs": {
+              "k": 0,
+              "n": 36,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.0964
+              ]
+            },
+            "fpr_independent_same_event_pairs": {
+              "k": 0,
+              "n": 324,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.0117
+              ]
+            },
+            "fpr_all_negative_pairs": {
+              "k": 0,
+              "n": 816,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.0047
+              ]
+            }
+          },
+          "after": {
+            "tp": 73,
+            "fp": 0,
+            "fn": 47,
+            "precision": {
+              "k": 73,
+              "n": 73,
+              "value": 1.0,
+              "wilson95": [
+                0.95,
+                1.0
+              ]
+            },
+            "recall": {
+              "k": 73,
+              "n": 120,
+              "value": 0.6083,
+              "wilson95": [
+                0.5189,
+                0.691
+              ]
+            },
+            "f1": 0.7565,
+            "fpr_syndication_pairs": {
+              "k": 0,
+              "n": 36,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.0964
+              ]
+            },
+            "fpr_independent_same_event_pairs": {
+              "k": 0,
+              "n": 324,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.0117
+              ]
+            },
+            "fpr_all_negative_pairs": {
+              "k": 0,
+              "n": 816,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.0047
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "per_world": {
+    "en-dev": {
+      "language": "en",
+      "split": "dev",
+      "posts": 13,
+      "before": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 6,
+        "precision": {
+          "k": 4,
+          "n": 4,
+          "value": 1.0,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 4,
+          "n": 10,
+          "value": 0.4,
+          "wilson95": [
+            0.1682,
+            0.6873
+          ]
+        },
+        "f1": 0.5714,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 4,
+        "precision": {
+          "k": 6,
+          "n": 6,
+          "value": 1.0,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 6,
+          "n": 10,
+          "value": 0.6,
+          "wilson95": [
+            0.3127,
+            0.8318
+          ]
+        },
+        "f1": 0.75,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "en-dev-c1",
+          "en-dev-c4"
+        ],
+        [
+          "en-dev-c3",
+          "en-dev-c4"
+        ],
+        [
+          "en-dev-c3",
+          "en-dev-c5"
+        ],
+        [
+          "en-dev-c4",
+          "en-dev-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "en-test": {
+      "language": "en",
+      "split": "test",
+      "posts": 13,
+      "before": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 6,
+        "precision": {
+          "k": 4,
+          "n": 4,
+          "value": 1.0,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 4,
+          "n": 10,
+          "value": 0.4,
+          "wilson95": [
+            0.1682,
+            0.6873
+          ]
+        },
+        "f1": 0.5714,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 6,
+        "precision": {
+          "k": 4,
+          "n": 4,
+          "value": 1.0,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 4,
+          "n": 10,
+          "value": 0.4,
+          "wilson95": [
+            0.1682,
+            0.6873
+          ]
+        },
+        "f1": 0.5714,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "en-test-c1",
+          "en-test-c4"
+        ],
+        [
+          "en-test-c1",
+          "en-test-c5"
+        ],
+        [
+          "en-test-c2",
+          "en-test-c5"
+        ],
+        [
+          "en-test-c3",
+          "en-test-c4"
+        ],
+        [
+          "en-test-c3",
+          "en-test-c5"
+        ],
+        [
+          "en-test-c4",
+          "en-test-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "fr-dev": {
+      "language": "fr",
+      "split": "dev",
+      "posts": 13,
+      "before": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 2,
+        "precision": {
+          "k": 8,
+          "n": 8,
+          "value": 1.0,
+          "wilson95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 8,
+          "n": 10,
+          "value": 0.8,
+          "wilson95": [
+            0.4902,
+            0.9433
+          ]
+        },
+        "f1": 0.8889,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "fr-dev-c1",
+          "fr-dev-c4"
+        ],
+        [
+          "fr-dev-c4",
+          "fr-dev-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "fr-test": {
+      "language": "fr",
+      "split": "test",
+      "posts": 13,
+      "before": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 5,
+        "precision": {
+          "k": 5,
+          "n": 5,
+          "value": 1.0,
+          "wilson95": [
+            0.5655,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 5,
+          "n": 10,
+          "value": 0.5,
+          "wilson95": [
+            0.2366,
+            0.7634
+          ]
+        },
+        "f1": 0.6667,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "fr-test-c1",
+          "fr-test-c4"
+        ],
+        [
+          "fr-test-c1",
+          "fr-test-c5"
+        ],
+        [
+          "fr-test-c2",
+          "fr-test-c5"
+        ],
+        [
+          "fr-test-c3",
+          "fr-test-c5"
+        ],
+        [
+          "fr-test-c4",
+          "fr-test-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "es-dev": {
+      "language": "es",
+      "split": "dev",
+      "posts": 13,
+      "before": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 5,
+        "precision": {
+          "k": 5,
+          "n": 5,
+          "value": 1.0,
+          "wilson95": [
+            0.5655,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 5,
+          "n": 10,
+          "value": 0.5,
+          "wilson95": [
+            0.2366,
+            0.7634
+          ]
+        },
+        "f1": 0.6667,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "es-dev-c1",
+          "es-dev-c4"
+        ],
+        [
+          "es-dev-c1",
+          "es-dev-c5"
+        ],
+        [
+          "es-dev-c2",
+          "es-dev-c5"
+        ],
+        [
+          "es-dev-c3",
+          "es-dev-c5"
+        ],
+        [
+          "es-dev-c4",
+          "es-dev-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "es-test": {
+      "language": "es",
+      "split": "test",
+      "posts": 13,
+      "before": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 5,
+        "precision": {
+          "k": 5,
+          "n": 5,
+          "value": 1.0,
+          "wilson95": [
+            0.5655,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 5,
+          "n": 10,
+          "value": 0.5,
+          "wilson95": [
+            0.2366,
+            0.7634
+          ]
+        },
+        "f1": 0.6667,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 5,
+        "precision": {
+          "k": 5,
+          "n": 5,
+          "value": 1.0,
+          "wilson95": [
+            0.5655,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 5,
+          "n": 10,
+          "value": 0.5,
+          "wilson95": [
+            0.2366,
+            0.7634
+          ]
+        },
+        "f1": 0.6667,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "es-test-c1",
+          "es-test-c4"
+        ],
+        [
+          "es-test-c1",
+          "es-test-c5"
+        ],
+        [
+          "es-test-c2",
+          "es-test-c5"
+        ],
+        [
+          "es-test-c3",
+          "es-test-c5"
+        ],
+        [
+          "es-test-c4",
+          "es-test-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "tr-dev": {
+      "language": "tr",
+      "split": "dev",
+      "posts": 13,
+      "before": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 2,
+        "precision": {
+          "k": 8,
+          "n": 8,
+          "value": 1.0,
+          "wilson95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 8,
+          "n": 10,
+          "value": 0.8,
+          "wilson95": [
+            0.4902,
+            0.9433
+          ]
+        },
+        "f1": 0.8889,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "tr-dev-c1",
+          "tr-dev-c4"
+        ],
+        [
+          "tr-dev-c4",
+          "tr-dev-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "tr-test": {
+      "language": "tr",
+      "split": "test",
+      "posts": 13,
+      "before": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 6,
+        "precision": {
+          "k": 4,
+          "n": 4,
+          "value": 1.0,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 4,
+          "n": 10,
+          "value": 0.4,
+          "wilson95": [
+            0.1682,
+            0.6873
+          ]
+        },
+        "f1": 0.5714,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "tr-test-c1",
+          "tr-test-c3"
+        ],
+        [
+          "tr-test-c1",
+          "tr-test-c4"
+        ],
+        [
+          "tr-test-c2",
+          "tr-test-c3"
+        ],
+        [
+          "tr-test-c3",
+          "tr-test-c4"
+        ],
+        [
+          "tr-test-c3",
+          "tr-test-c5"
+        ],
+        [
+          "tr-test-c4",
+          "tr-test-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "ru-dev": {
+      "language": "ru",
+      "split": "dev",
+      "posts": 13,
+      "before": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 5,
+        "precision": {
+          "k": 5,
+          "n": 5,
+          "value": 1.0,
+          "wilson95": [
+            0.5655,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 5,
+          "n": 10,
+          "value": 0.5,
+          "wilson95": [
+            0.2366,
+            0.7634
+          ]
+        },
+        "f1": 0.6667,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "ru-dev-c1",
+          "ru-dev-c4"
+        ],
+        [
+          "ru-dev-c1",
+          "ru-dev-c5"
+        ],
+        [
+          "ru-dev-c2",
+          "ru-dev-c5"
+        ],
+        [
+          "ru-dev-c3",
+          "ru-dev-c5"
+        ],
+        [
+          "ru-dev-c4",
+          "ru-dev-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "ru-test": {
+      "language": "ru",
+      "split": "test",
+      "posts": 13,
+      "before": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "ru-test-c1",
+          "ru-test-c3"
+        ],
+        [
+          "ru-test-c1",
+          "ru-test-c4"
+        ],
+        [
+          "ru-test-c1",
+          "ru-test-c5"
+        ],
+        [
+          "ru-test-c2",
+          "ru-test-c3"
+        ],
+        [
+          "ru-test-c2",
+          "ru-test-c5"
+        ],
+        [
+          "ru-test-c3",
+          "ru-test-c4"
+        ],
+        [
+          "ru-test-c3",
+          "ru-test-c5"
+        ],
+        [
+          "ru-test-c4",
+          "ru-test-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "uk-dev": {
+      "language": "uk",
+      "split": "dev",
+      "posts": 13,
+      "before": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "uk-dev-c1",
+          "uk-dev-c3"
+        ],
+        [
+          "uk-dev-c1",
+          "uk-dev-c4"
+        ],
+        [
+          "uk-dev-c1",
+          "uk-dev-c5"
+        ],
+        [
+          "uk-dev-c2",
+          "uk-dev-c3"
+        ],
+        [
+          "uk-dev-c2",
+          "uk-dev-c5"
+        ],
+        [
+          "uk-dev-c3",
+          "uk-dev-c4"
+        ],
+        [
+          "uk-dev-c3",
+          "uk-dev-c5"
+        ],
+        [
+          "uk-dev-c4",
+          "uk-dev-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "uk-test": {
+      "language": "uk",
+      "split": "test",
+      "posts": 13,
+      "before": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 6,
+        "precision": {
+          "k": 4,
+          "n": 4,
+          "value": 1.0,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 4,
+          "n": 10,
+          "value": 0.4,
+          "wilson95": [
+            0.1682,
+            0.6873
+          ]
+        },
+        "f1": 0.5714,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 6,
+        "precision": {
+          "k": 4,
+          "n": 4,
+          "value": 1.0,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 4,
+          "n": 10,
+          "value": 0.4,
+          "wilson95": [
+            0.1682,
+            0.6873
+          ]
+        },
+        "f1": 0.5714,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "uk-test-c1",
+          "uk-test-c4"
+        ],
+        [
+          "uk-test-c1",
+          "uk-test-c5"
+        ],
+        [
+          "uk-test-c2",
+          "uk-test-c5"
+        ],
+        [
+          "uk-test-c3",
+          "uk-test-c4"
+        ],
+        [
+          "uk-test-c3",
+          "uk-test-c5"
+        ],
+        [
+          "uk-test-c4",
+          "uk-test-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "ar-dev": {
+      "language": "ar",
+      "split": "dev",
+      "posts": 13,
+      "before": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 2,
+        "precision": {
+          "k": 8,
+          "n": 8,
+          "value": 1.0,
+          "wilson95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 8,
+          "n": 10,
+          "value": 0.8,
+          "wilson95": [
+            0.4902,
+            0.9433
+          ]
+        },
+        "f1": 0.8889,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "ar-dev-c1",
+          "ar-dev-c4"
+        ],
+        [
+          "ar-dev-c4",
+          "ar-dev-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "ar-test": {
+      "language": "ar",
+      "split": "test",
+      "posts": 13,
+      "before": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 2,
+        "precision": {
+          "k": 8,
+          "n": 8,
+          "value": 1.0,
+          "wilson95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 8,
+          "n": 10,
+          "value": 0.8,
+          "wilson95": [
+            0.4902,
+            0.9433
+          ]
+        },
+        "f1": 0.8889,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "ar-test-c1",
+          "ar-test-c4"
+        ],
+        [
+          "ar-test-c4",
+          "ar-test-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "fa-dev": {
+      "language": "fa",
+      "split": "dev",
+      "posts": 13,
+      "before": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 5,
+        "precision": {
+          "k": 5,
+          "n": 5,
+          "value": 1.0,
+          "wilson95": [
+            0.5655,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 5,
+          "n": 10,
+          "value": 0.5,
+          "wilson95": [
+            0.2366,
+            0.7634
+          ]
+        },
+        "f1": 0.6667,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "fa-dev-c1",
+          "fa-dev-c4"
+        ],
+        [
+          "fa-dev-c1",
+          "fa-dev-c5"
+        ],
+        [
+          "fa-dev-c2",
+          "fa-dev-c5"
+        ],
+        [
+          "fa-dev-c3",
+          "fa-dev-c5"
+        ],
+        [
+          "fa-dev-c4",
+          "fa-dev-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "fa-test": {
+      "language": "fa",
+      "split": "test",
+      "posts": 13,
+      "before": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 2,
+        "precision": {
+          "k": 8,
+          "n": 8,
+          "value": 1.0,
+          "wilson95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 8,
+          "n": 10,
+          "value": 0.8,
+          "wilson95": [
+            0.4902,
+            0.9433
+          ]
+        },
+        "f1": 0.8889,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "fa-test-c1",
+          "fa-test-c4"
+        ],
+        [
+          "fa-test-c4",
+          "fa-test-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "ur-dev": {
+      "language": "ur",
+      "split": "dev",
+      "posts": 13,
+      "before": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 2,
+        "precision": {
+          "k": 8,
+          "n": 8,
+          "value": 1.0,
+          "wilson95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 8,
+          "n": 10,
+          "value": 0.8,
+          "wilson95": [
+            0.4902,
+            0.9433
+          ]
+        },
+        "f1": 0.8889,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "ur-dev-c1",
+          "ur-dev-c4"
+        ],
+        [
+          "ur-dev-c4",
+          "ur-dev-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "ur-test": {
+      "language": "ur",
+      "split": "test",
+      "posts": 13,
+      "before": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 2,
+        "precision": {
+          "k": 8,
+          "n": 8,
+          "value": 1.0,
+          "wilson95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 8,
+          "n": 10,
+          "value": 0.8,
+          "wilson95": [
+            0.4902,
+            0.9433
+          ]
+        },
+        "f1": 0.8889,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "ur-test-c1",
+          "ur-test-c4"
+        ],
+        [
+          "ur-test-c4",
+          "ur-test-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "hi-dev": {
+      "language": "hi",
+      "split": "dev",
+      "posts": 13,
+      "before": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 2,
+        "precision": {
+          "k": 8,
+          "n": 8,
+          "value": 1.0,
+          "wilson95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 8,
+          "n": 10,
+          "value": 0.8,
+          "wilson95": [
+            0.4902,
+            0.9433
+          ]
+        },
+        "f1": 0.8889,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "hi-dev-c1",
+          "hi-dev-c4"
+        ],
+        [
+          "hi-dev-c4",
+          "hi-dev-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "hi-test": {
+      "language": "hi",
+      "split": "test",
+      "posts": 13,
+      "before": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "value": 1.0,
+          "wilson95": [
+            0.3424,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "value": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "f1": 0.3333,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "hi-test-c1",
+          "hi-test-c3"
+        ],
+        [
+          "hi-test-c1",
+          "hi-test-c4"
+        ],
+        [
+          "hi-test-c1",
+          "hi-test-c5"
+        ],
+        [
+          "hi-test-c2",
+          "hi-test-c3"
+        ],
+        [
+          "hi-test-c2",
+          "hi-test-c5"
+        ],
+        [
+          "hi-test-c3",
+          "hi-test-c4"
+        ],
+        [
+          "hi-test-c3",
+          "hi-test-c5"
+        ],
+        [
+          "hi-test-c4",
+          "hi-test-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "zh-Hans-dev": {
+      "language": "zh-Hans",
+      "split": "dev",
+      "posts": 13,
+      "before": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 9,
+        "precision": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.2065,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 1,
+          "n": 10,
+          "value": 0.1,
+          "wilson95": [
+            0.0179,
+            0.4042
+          ]
+        },
+        "f1": 0.1818,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 5,
+        "precision": {
+          "k": 5,
+          "n": 5,
+          "value": 1.0,
+          "wilson95": [
+            0.5655,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 5,
+          "n": 10,
+          "value": 0.5,
+          "wilson95": [
+            0.2366,
+            0.7634
+          ]
+        },
+        "f1": 0.6667,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "zh-Hans-dev-c1",
+          "zh-Hans-dev-c4"
+        ],
+        [
+          "zh-Hans-dev-c1",
+          "zh-Hans-dev-c5"
+        ],
+        [
+          "zh-Hans-dev-c2",
+          "zh-Hans-dev-c5"
+        ],
+        [
+          "zh-Hans-dev-c3",
+          "zh-Hans-dev-c5"
+        ],
+        [
+          "zh-Hans-dev-c4",
+          "zh-Hans-dev-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "zh-Hans-test": {
+      "language": "zh-Hans",
+      "split": "test",
+      "posts": 13,
+      "before": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 9,
+        "precision": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.2065,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 1,
+          "n": 10,
+          "value": 0.1,
+          "wilson95": [
+            0.0179,
+            0.4042
+          ]
+        },
+        "f1": 0.1818,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 5,
+        "precision": {
+          "k": 5,
+          "n": 5,
+          "value": 1.0,
+          "wilson95": [
+            0.5655,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 5,
+          "n": 10,
+          "value": 0.5,
+          "wilson95": [
+            0.2366,
+            0.7634
+          ]
+        },
+        "f1": 0.6667,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "zh-Hans-test-c1",
+          "zh-Hans-test-c4"
+        ],
+        [
+          "zh-Hans-test-c1",
+          "zh-Hans-test-c5"
+        ],
+        [
+          "zh-Hans-test-c2",
+          "zh-Hans-test-c5"
+        ],
+        [
+          "zh-Hans-test-c3",
+          "zh-Hans-test-c5"
+        ],
+        [
+          "zh-Hans-test-c4",
+          "zh-Hans-test-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "zh-Hant-dev": {
+      "language": "zh-Hant",
+      "split": "dev",
+      "posts": 13,
+      "before": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 9,
+        "precision": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.2065,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 1,
+          "n": 10,
+          "value": 0.1,
+          "wilson95": [
+            0.0179,
+            0.4042
+          ]
+        },
+        "f1": 0.1818,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 5,
+        "precision": {
+          "k": 5,
+          "n": 5,
+          "value": 1.0,
+          "wilson95": [
+            0.5655,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 5,
+          "n": 10,
+          "value": 0.5,
+          "wilson95": [
+            0.2366,
+            0.7634
+          ]
+        },
+        "f1": 0.6667,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "zh-Hant-dev-c1",
+          "zh-Hant-dev-c4"
+        ],
+        [
+          "zh-Hant-dev-c1",
+          "zh-Hant-dev-c5"
+        ],
+        [
+          "zh-Hant-dev-c2",
+          "zh-Hant-dev-c5"
+        ],
+        [
+          "zh-Hant-dev-c3",
+          "zh-Hant-dev-c5"
+        ],
+        [
+          "zh-Hant-dev-c4",
+          "zh-Hant-dev-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    },
+    "zh-Hant-test": {
+      "language": "zh-Hant",
+      "split": "test",
+      "posts": 13,
+      "before": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 9,
+        "precision": {
+          "k": 1,
+          "n": 1,
+          "value": 1.0,
+          "wilson95": [
+            0.2065,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 1,
+          "n": 10,
+          "value": 0.1,
+          "wilson95": [
+            0.0179,
+            0.4042
+          ]
+        },
+        "f1": 0.1818,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "after": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 5,
+        "precision": {
+          "k": 5,
+          "n": 5,
+          "value": 1.0,
+          "wilson95": [
+            0.5655,
+            1.0
+          ]
+        },
+        "recall": {
+          "k": 5,
+          "n": 10,
+          "value": 0.5,
+          "wilson95": [
+            0.2366,
+            0.7634
+          ]
+        },
+        "f1": 0.6667,
+        "fpr_syndication_pairs": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fpr_independent_same_event_pairs": {
+          "k": 0,
+          "n": 27,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "fpr_all_negative_pairs": {
+          "k": 0,
+          "n": 68,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.0535
+          ]
+        }
+      },
+      "missed_positive_pairs_after": [
+        [
+          "zh-Hant-test-c1",
+          "zh-Hant-test-c4"
+        ],
+        [
+          "zh-Hant-test-c1",
+          "zh-Hant-test-c5"
+        ],
+        [
+          "zh-Hant-test-c2",
+          "zh-Hant-test-c5"
+        ],
+        [
+          "zh-Hant-test-c3",
+          "zh-Hant-test-c5"
+        ],
+        [
+          "zh-Hant-test-c4",
+          "zh-Hant-test-c5"
+        ]
+      ],
+      "false_positive_pairs_after": []
+    }
+  },
+  "limitations": [
+    "Synthetic, developer-authored data (one author, the same agent that wrote the fix); not reviewed by native speakers. Says nothing about real-world accuracy; the detector remains UNVALIDATED on real data.",
+    "Tiny samples: 10 positive pairs, 3 syndication pairs and 27 independent-same-event pairs per language per split. Wilson intervals are wide; per-language differences of a few pairs are not meaningful.",
+    "Every world uses the same fixed schedule and the same variant design (identical / orthographic / light edit), so results mostly measure normalisation coverage of the variants the author chose, not campaign behaviour.",
+    "The author chose the variants knowing what the fix does. Some variants that the normaliser does NOT fold were deliberately included (Ukrainian apostrophe U+2019, Persian joined 'میکند', Hindi गयीं/गईं, Chinese characters outside the ~184-character Traditional->Simplified table), but the selection is not a sample of real orthographic variation.",
+    "All syndication posts declare source_type news/wire_report, so syndication FPR only shows the declared-source exemption works in each script; it says nothing about undeclared outlets (still flagged, see design doc).",
+    "Pairs are 'predicted positive' only when directly linked (same identical-text cluster or a reported near-identical pair); no transitive closure. Light edits posted > 300 s from every other copy cannot be linked by design (near-identical window).",
+    "Thresholds (Jaccard 0.80, 300 s, 1 h, floors 20 / 8) were not tuned on this data. Bigram Jaccard is length-sensitive: one changed Chinese character removes up to 2 of ~N-1 bigrams, so short Chinese light edits fall below 0.80.",
+    "Negative controls are lexically easy (independent posts use different wording; syndication is declared). Zero false positives here is weak evidence: no hard negatives (e.g. many citizens quoting the same official sentence) were authored.",
+    "Non-CJK word tokens keep attached punctuation (legacy behaviour kept so English results do not change), so punctuation-only variants in alphabetic scripts are still missed when they also differ from the exact-text key (visible in ru/tr/hi/uk test or dev worlds).",
+    "Language identification is heuristic (app/integrity/language.py, itself only evaluated on developer-authored data); with the current normaliser the detected language has no effect on the matching key (see coordination._match_key)."
+  ]
+}

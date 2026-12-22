@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#2B3A63" stroke-opacity="0.22" stroke-width="1"/>
+    </pattern>
+    <pattern id="major" width="200" height="200" patternUnits="userSpaceOnUse">
+      <path d="M200 0 H0 V200" fill="none" stroke="#22D3EE" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="fade" cx="0.5" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="m"><rect width="1600" height="1000" fill="url(#fade)"/></mask>
+  </defs>
+  <g mask="url(#m)">
+    <rect width="1600" height="1000" fill="url(#grid)"/>
+    <rect width="1600" height="1000" fill="url(#major)"/>
+    <!-- topographic contour lines -->
+    <g fill="none" stroke="#4F8CFF" stroke-opacity="0.08" stroke-width="1.2">
+      <path d="M-50 720 C 200 640, 380 760, 620 690 S 1040 600, 1260 660 S 1560 720, 1700 650"/>
+      <path d="M-50 760 C 210 690, 400 800, 630 735 S 1050 650, 1270 705 S 1570 770, 1700 700"/>
+      <path d="M-50 805 C 220 740, 420 845, 640 780 S 1060 700, 1280 750 S 1580 815, 1700 750"/>
+      <path d="M-50 850 C 230 790, 440 890, 650 825 S 1070 750, 1290 795 S 1590 860, 1700 800"/>
+      <path d="M1180 140 c 70 -40 170 -30 210 30 s -10 130 -90 140 s -170 -10 -180 -70 s 0 -70 60 -100 z"/>
+      <path d="M1160 130 c 80 -55 205 -45 255 30 s -10 160 -110 172 s -205 -14 -218 -88 s 0 -82 73 -114 z"/>
+      <path d="M1140 120 c 90 -70 240 -60 300 30 s -10 190 -130 204 s -240 -18 -256 -106 s 0 -94 86 -128 z"/>
+    </g>
+    <!-- constellation / network motif -->
+    <g stroke="#22D3EE" stroke-opacity="0.16" stroke-width="1">
+      <line x1="180" y1="210" x2="320" y2="150"/><line x1="320" y1="150" x2="455" y2="240"/>
+      <line x1="455" y1="240" x2="380" y2="360"/><line x1="380" y1="360" x2="180" y2="210"/>
+      <line x1="455" y1="240" x2="610" y2="190"/><line x1="610" y1="190" x2="720" y2="300"/>
+      <line x1="1320" y1="520" x2="1450" y2="430"/><line x1="1450" y1="430" x2="1530" y2="560"/>
+      <line x1="1320" y1="520" x2="1530" y2="560"/>
+    </g>
+    <g fill="#22D3EE" fill-opacity="0.35">
+      <circle cx="180" cy="210" r="2.5"/><circle cx="320" cy="150" r="2"/><circle cx="455" cy="240" r="3"/>
+      <circle cx="380" cy="360" r="2"/><circle cx="610" cy="190" r="2"/><circle cx="720" cy="300" r="2.5"/>
+      <circle cx="1320" cy="520" r="2.5"/><circle cx="1450" cy="430" r="2"/><circle cx="1530" cy="560" r="2.5"/>
+    </g>
+    <g fill="#A78BFA" fill-opacity="0.35">
+      <circle cx="455" cy="240" r="6" fill-opacity="0.08"/><circle cx="1450" cy="430" r="6" fill-opacity="0.08"/>
+    </g>
+  </g>
+</svg>

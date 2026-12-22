@@ -1,0 +1,24 @@
+[theme]
+# Base Streamlit theme = dark "Neon Command" tokens (app/ui/tokens.py DARK). Light mode is applied
+# by the app's CSS layer; native canvas widgets (st.dataframe) follow this base theme.
+base = "dark"
+primaryColor = "#22D3EE"
+backgroundColor = "#05070D"
+secondaryBackgroundColor = "#0A0F1E"
+textColor = "#E8EEFF"
+font = "sans serif"
+
+[server]
+headless = true
+# Local workstation: bind to loopback only. Use a reverse proxy for any remote exposure.
+address = "127.0.0.1"
+# XSRF protection must stay enabled (it requires CORS protection to remain enabled too).
+enableCORS = true
+enableXsrfProtection = true
+maxUploadSize = 25
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

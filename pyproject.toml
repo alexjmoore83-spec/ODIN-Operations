@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "odin-operations"
+version = "0.1.0"
+description = "ODIN Operations: open-source OSINT analytics workstation (Community Edition)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Alex" }
+]
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
+    "pydantic>=2.6.0",
+    "sqlalchemy>=2.0.0",
+    "alembic>=1.13.0",
+    "streamlit>=1.65.0",
+    "urllib3>=2.8.0",
+    "plotly>=5.19.0",
+    "scikit-learn>=1.4.0",
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+    "networkx>=3.2.0",
+    "scipy>=1.12.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.27.0",
+    "pydantic-settings>=2.2.0",
+    "python-dateutil>=2.8.2",
+    "Pillow>=12.3.0",
+]
+
+[project.optional-dependencies]
+postgres = [
+    "psycopg[binary]>=3.2",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "httpx>=0.27.0",
+]
+
+[tool.setuptools.packages.find]
+# The application package only. alembic/, scripts/, data/, docs/ and tests/ are used from a checkout (see README), not installed.
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"

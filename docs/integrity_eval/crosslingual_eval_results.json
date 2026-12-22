@@ -1,0 +1,2861 @@
+{
+  "method_version": "xling-v1",
+  "concept_lexicon_version": "concepts-v1",
+  "eval_version": "xling-eval-v1",
+  "eval_provenance": "Synthetic, developer-authored pairs written after the xling-v1 algorithm by the same developer who wrote the algorithm and the concept lexicon; not independent, not sampled from real media, translations not verified by native speakers. Events are modelled loosely on widely reported news; numbers and details may be simplified and are not fact-checked. Splits alternate by position inside each language-pair group (parity flipped between groups); thresholds must not be tuned on the test split.",
+  "embedding_provider": null,
+  "splits": {
+    "test": {
+      "n_pairs": 74,
+      "label_counts": {
+        "same_claim": 27,
+        "contradiction": 11,
+        "related_topic": 24,
+        "unrelated": 12
+      },
+      "same_claim_binary": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 14,
+        "support": 27,
+        "predicted": 13,
+        "precision": 1.0,
+        "precision_ci95": [
+          0.7719,
+          1.0
+        ],
+        "recall": 0.4815,
+        "recall_ci95": [
+          0.3074,
+          0.6601
+        ],
+        "f1": 0.65
+      },
+      "accuracy_4way": {
+        "k": 43,
+        "n": 74,
+        "rate": 0.5811,
+        "ci95": [
+          0.4674,
+          0.6868
+        ]
+      },
+      "confusion_4way": {
+        "rows=label, cols=verdict(mapped)": true,
+        "same_claim": {
+          "same_claim": 13,
+          "contradiction": 0,
+          "related_topic": 13,
+          "unrelated": 1
+        },
+        "contradiction": {
+          "same_claim": 0,
+          "contradiction": 6,
+          "related_topic": 5,
+          "unrelated": 0
+        },
+        "related_topic": {
+          "same_claim": 0,
+          "contradiction": 1,
+          "related_topic": 12,
+          "unrelated": 11
+        },
+        "unrelated": {
+          "same_claim": 0,
+          "contradiction": 0,
+          "related_topic": 0,
+          "unrelated": 12
+        }
+      },
+      "false_merge_rate_related_or_unrelated": {
+        "k": 0,
+        "n": 36,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0964
+        ]
+      },
+      "false_merge_rate_hard_negatives": {
+        "k": 0,
+        "n": 17,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1843
+        ]
+      },
+      "contradictions_called_same_claim": {
+        "k": 0,
+        "n": 11,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.2588
+        ]
+      },
+      "per_language_pair": {
+        "ar-fa": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 4,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.2065,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "ar-ur": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 2,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.2065,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "en-ar": {
+          "n": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 1,
+          "same_claim": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "support": 2,
+            "predicted": 0,
+            "precision": null,
+            "precision_ci95": null,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.6576
+            ],
+            "f1": null
+          }
+        },
+        "en-de": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 2,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "support": 2,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 0.5,
+            "recall_ci95": [
+              0.0945,
+              0.9055
+            ],
+            "f1": 0.6667
+          }
+        },
+        "en-en": {
+          "n": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 1,
+          "correct_4way": 2,
+          "same_claim": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "support": 1,
+            "predicted": 0,
+            "precision": null,
+            "precision_ci95": null,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.7935
+            ],
+            "f1": null
+          }
+        },
+        "en-es": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 2,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "support": 2,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 0.5,
+            "recall_ci95": [
+              0.0945,
+              0.9055
+            ],
+            "f1": 0.6667
+          }
+        },
+        "en-fa": {
+          "n": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 3,
+          "same_claim": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "support": 2,
+            "predicted": 0,
+            "precision": null,
+            "precision_ci95": null,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.6576
+            ],
+            "f1": null
+          }
+        },
+        "en-fr": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 4,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.2065,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "en-hi": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 2,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.2065,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "en-pt": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 3,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.2065,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "en-ru": {
+          "n": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 1,
+          "same_claim": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "support": 2,
+            "predicted": 0,
+            "precision": null,
+            "precision_ci95": null,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.6576
+            ],
+            "f1": null
+          }
+        },
+        "en-tr": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 4,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.2065,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "en-uk": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 2,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.2065,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "en-ur": {
+          "n": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 2,
+          "same_claim": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "support": 2,
+            "predicted": 0,
+            "precision": null,
+            "precision_ci95": null,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.6576
+            ],
+            "f1": null
+          }
+        },
+        "en-zh-Hans": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 2,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "support": 2,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 0.5,
+            "recall_ci95": [
+              0.0945,
+              0.9055
+            ],
+            "f1": 0.6667
+          }
+        },
+        "en-zh-Hant": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 3,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.2065,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "fr-es": {
+          "n": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 1,
+          "same_claim": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "support": 1,
+            "predicted": 0,
+            "precision": null,
+            "precision_ci95": null,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.7935
+            ],
+            "f1": null
+          }
+        },
+        "ru-uk": {
+          "n": 3,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 1,
+          "correct_4way": 1,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "support": 2,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 0.5,
+            "recall_ci95": [
+              0.0945,
+              0.9055
+            ],
+            "f1": 0.6667
+          }
+        },
+        "zh-Hans-zh-Hant": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 2,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.2065,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        }
+      },
+      "mismatches": [
+        {
+          "id": "xl-012",
+          "language_pair": "en-es",
+          "label": "related_topic",
+          "verdict": "possible_contradiction",
+          "score": 0.4765,
+          "tags": [
+            "hard_negative",
+            "same_event_different_claim"
+          ]
+        },
+        {
+          "id": "xl-016",
+          "language_pair": "en-es",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.4641,
+          "tags": [
+            "paraphrase",
+            "with_translation"
+          ]
+        },
+        {
+          "id": "xl-021",
+          "language_pair": "en-pt",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0588,
+          "tags": [
+            "hard_negative",
+            "same_entity_different_claim"
+          ]
+        },
+        {
+          "id": "xl-026",
+          "language_pair": "en-de",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.5294,
+          "tags": [
+            "paraphrase"
+          ]
+        },
+        {
+          "id": "xl-030",
+          "language_pair": "en-de",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0588,
+          "tags": [
+            "topic_only"
+          ]
+        },
+        {
+          "id": "xl-042",
+          "language_pair": "en-ru",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.5765,
+          "tags": [
+            "paraphrase"
+          ]
+        },
+        {
+          "id": "xl-044",
+          "language_pair": "en-ru",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.1261,
+          "tags": [
+            "hard_negative",
+            "same_event_different_claim"
+          ]
+        },
+        {
+          "id": "xl-048",
+          "language_pair": "en-ru",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.4798,
+          "tags": [
+            "paraphrase",
+            "with_translation"
+          ]
+        },
+        {
+          "id": "xl-051",
+          "language_pair": "en-uk",
+          "label": "contradiction",
+          "verdict": "related_topic",
+          "score": 0.4435,
+          "tags": [
+            "hard_negative",
+            "negation"
+          ]
+        },
+        {
+          "id": "xl-053",
+          "language_pair": "en-uk",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0529,
+          "tags": [
+            "hard_negative",
+            "same_event_different_claim"
+          ]
+        },
+        {
+          "id": "xl-058",
+          "language_pair": "en-ar",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.5294,
+          "tags": [
+            "paraphrase"
+          ]
+        },
+        {
+          "id": "xl-060",
+          "language_pair": "en-ar",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0265,
+          "tags": [
+            "hard_negative",
+            "same_event_different_claim"
+          ]
+        },
+        {
+          "id": "xl-062",
+          "language_pair": "en-ar",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.5294,
+          "tags": [
+            "paraphrase",
+            "no_shared_anchor"
+          ]
+        },
+        {
+          "id": "xl-066",
+          "language_pair": "en-fa",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.6047,
+          "tags": [
+            "translation_like"
+          ]
+        },
+        {
+          "id": "xl-074",
+          "language_pair": "en-fa",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.303,
+          "tags": [
+            "paraphrase",
+            "with_translation",
+            "no_shared_anchor"
+          ]
+        },
+        {
+          "id": "xl-076",
+          "language_pair": "en-ur",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.3882,
+          "tags": [
+            "paraphrase"
+          ]
+        },
+        {
+          "id": "xl-082",
+          "language_pair": "en-ur",
+          "label": "same_claim",
+          "verdict": "unrelated",
+          "score": 0.0645,
+          "tags": [
+            "paraphrase",
+            "with_translation",
+            "no_shared_anchor"
+          ]
+        },
+        {
+          "id": "xl-085",
+          "language_pair": "en-hi",
+          "label": "contradiction",
+          "verdict": "related_topic",
+          "score": 0.3882,
+          "tags": [
+            "hard_negative",
+            "negation"
+          ]
+        },
+        {
+          "id": "xl-087",
+          "language_pair": "en-hi",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0529,
+          "tags": [
+            "hard_negative",
+            "same_entity_different_claim"
+          ]
+        },
+        {
+          "id": "xl-094",
+          "language_pair": "en-zh-Hans",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0529,
+          "tags": [
+            "hard_negative",
+            "same_entity_different_claim"
+          ]
+        },
+        {
+          "id": "xl-096",
+          "language_pair": "en-zh-Hans",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.5294,
+          "tags": [
+            "paraphrase",
+            "no_shared_anchor"
+          ]
+        },
+        {
+          "id": "xl-102",
+          "language_pair": "en-zh-Hant",
+          "label": "contradiction",
+          "verdict": "related_topic",
+          "score": 0.3353,
+          "tags": [
+            "hard_negative",
+            "different_numbers"
+          ]
+        },
+        {
+          "id": "xl-111",
+          "language_pair": "ru-uk",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.4871,
+          "tags": [
+            "paraphrase"
+          ]
+        },
+        {
+          "id": "xl-113",
+          "language_pair": "ru-uk",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0588,
+          "tags": [
+            "topic_only"
+          ]
+        },
+        {
+          "id": "xl-124",
+          "language_pair": "zh-Hans-zh-Hant",
+          "label": "contradiction",
+          "verdict": "related_topic",
+          "score": 0.4474,
+          "tags": [
+            "hard_negative",
+            "different_numbers"
+          ]
+        },
+        {
+          "id": "xl-126",
+          "language_pair": "zh-Hans-zh-Hant",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0672,
+          "tags": [
+            "hard_negative",
+            "same_entity_different_claim"
+          ]
+        },
+        {
+          "id": "xl-130",
+          "language_pair": "fr-es",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.5294,
+          "tags": [
+            "translation_like"
+          ]
+        },
+        {
+          "id": "xl-134",
+          "language_pair": "fr-es",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0588,
+          "tags": [
+            "topic_only"
+          ]
+        },
+        {
+          "id": "xl-138",
+          "language_pair": "ar-ur",
+          "label": "contradiction",
+          "verdict": "related_topic",
+          "score": 0.6247,
+          "tags": [
+            "hard_negative",
+            "different_numbers"
+          ]
+        },
+        {
+          "id": "xl-140",
+          "language_pair": "ar-ur",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0588,
+          "tags": [
+            "hard_negative",
+            "same_entity_different_claim"
+          ]
+        },
+        {
+          "id": "xl-144",
+          "language_pair": "en-en",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.5215,
+          "tags": [
+            "paraphrase",
+            "same_language"
+          ]
+        }
+      ]
+    },
+    "dev": {
+      "n_pairs": 74,
+      "label_counts": {
+        "same_claim": 28,
+        "contradiction": 8,
+        "related_topic": 31,
+        "unrelated": 7
+      },
+      "same_claim_binary": {
+        "tp": 21,
+        "fp": 0,
+        "fn": 7,
+        "support": 28,
+        "predicted": 21,
+        "precision": 1.0,
+        "precision_ci95": [
+          0.8454,
+          1.0
+        ],
+        "recall": 0.75,
+        "recall_ci95": [
+          0.5664,
+          0.8732
+        ],
+        "f1": 0.8571
+      },
+      "accuracy_4way": {
+        "k": 63,
+        "n": 74,
+        "rate": 0.8514,
+        "ci95": [
+          0.7531,
+          0.9149
+        ]
+      },
+      "confusion_4way": {
+        "rows=label, cols=verdict(mapped)": true,
+        "same_claim": {
+          "same_claim": 21,
+          "contradiction": 0,
+          "related_topic": 5,
+          "unrelated": 2
+        },
+        "contradiction": {
+          "same_claim": 0,
+          "contradiction": 7,
+          "related_topic": 1,
+          "unrelated": 0
+        },
+        "related_topic": {
+          "same_claim": 0,
+          "contradiction": 0,
+          "related_topic": 28,
+          "unrelated": 3
+        },
+        "unrelated": {
+          "same_claim": 0,
+          "contradiction": 0,
+          "related_topic": 0,
+          "unrelated": 7
+        }
+      },
+      "false_merge_rate_related_or_unrelated": {
+        "k": 0,
+        "n": 38,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0918
+        ]
+      },
+      "false_merge_rate_hard_negatives": {
+        "k": 0,
+        "n": 19,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1682
+        ]
+      },
+      "contradictions_called_same_claim": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.3244
+        ]
+      },
+      "per_language_pair": {
+        "ar-fa": {
+          "n": 3,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 3,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.2065,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "ar-ur": {
+          "n": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 2,
+          "same_claim": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "support": 1,
+            "predicted": 0,
+            "precision": null,
+            "precision_ci95": null,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.7935
+            ],
+            "f1": null
+          }
+        },
+        "en-ar": {
+          "n": 5,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 5,
+          "same_claim": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "support": 2,
+            "predicted": 2,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.3424,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.3424,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "en-de": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 4,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.2065,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "en-en": {
+          "n": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 1,
+          "same_claim": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "support": 1,
+            "predicted": 0,
+            "precision": null,
+            "precision_ci95": null,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.7935
+            ],
+            "f1": null
+          }
+        },
+        "en-es": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 4,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.2065,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "en-fa": {
+          "n": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 4,
+          "same_claim": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "support": 2,
+            "predicted": 2,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.3424,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.3424,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "en-fr": {
+          "n": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 4,
+          "same_claim": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "support": 2,
+            "predicted": 2,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.3424,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.3424,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "en-hi": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 3,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "support": 2,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 0.5,
+            "recall_ci95": [
+              0.0945,
+              0.9055
+            ],
+            "f1": 0.6667
+          }
+        },
+        "en-pt": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 3,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "support": 2,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 0.5,
+            "recall_ci95": [
+              0.0945,
+              0.9055
+            ],
+            "f1": 0.6667
+          }
+        },
+        "en-ru": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 4,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.2065,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "en-tr": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 3,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "support": 2,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 0.5,
+            "recall_ci95": [
+              0.0945,
+              0.9055
+            ],
+            "f1": 0.6667
+          }
+        },
+        "en-uk": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 3,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "support": 2,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 0.5,
+            "recall_ci95": [
+              0.0945,
+              0.9055
+            ],
+            "f1": 0.6667
+          }
+        },
+        "en-ur": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 4,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.2065,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "en-zh-Hans": {
+          "n": 5,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 4,
+          "same_claim": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "support": 2,
+            "predicted": 2,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.3424,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.3424,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "en-zh-Hant": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 3,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "support": 2,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 0.5,
+            "recall_ci95": [
+              0.0945,
+              0.9055
+            ],
+            "f1": 0.6667
+          }
+        },
+        "fr-es": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 4,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.2065,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "ru-uk": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 4,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.2065,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "zh-Hans-zh-Hant": {
+          "n": 3,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 2,
+          "correct_4way": 1,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.2065,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        }
+      },
+      "mismatches": [
+        {
+          "id": "xl-024",
+          "language_pair": "en-pt",
+          "label": "same_claim",
+          "verdict": "unrelated",
+          "score": 0.0649,
+          "tags": [
+            "paraphrase",
+            "with_translation",
+            "no_shared_anchor"
+          ]
+        },
+        {
+          "id": "xl-040",
+          "language_pair": "en-tr",
+          "label": "same_claim",
+          "verdict": "unrelated",
+          "score": 0.0567,
+          "tags": [
+            "paraphrase",
+            "with_translation",
+            "no_shared_anchor"
+          ]
+        },
+        {
+          "id": "xl-056",
+          "language_pair": "en-uk",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.2204,
+          "tags": [
+            "paraphrase",
+            "with_translation",
+            "no_shared_anchor"
+          ]
+        },
+        {
+          "id": "xl-090",
+          "language_pair": "en-hi",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.4076,
+          "tags": [
+            "paraphrase",
+            "with_translation"
+          ]
+        },
+        {
+          "id": "xl-093",
+          "language_pair": "en-zh-Hans",
+          "label": "contradiction",
+          "verdict": "related_topic",
+          "score": 0.4765,
+          "tags": [
+            "hard_negative",
+            "different_numbers"
+          ]
+        },
+        {
+          "id": "xl-107",
+          "language_pair": "en-zh-Hant",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.2985,
+          "tags": [
+            "paraphrase",
+            "with_translation",
+            "no_shared_anchor"
+          ]
+        },
+        {
+          "id": "xl-125",
+          "language_pair": "zh-Hans-zh-Hant",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.386,
+          "tags": [
+            "hard_negative",
+            "same_event_different_claim"
+          ]
+        },
+        {
+          "id": "xl-127",
+          "language_pair": "zh-Hans-zh-Hant",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0605,
+          "tags": [
+            "topic_only"
+          ]
+        },
+        {
+          "id": "xl-137",
+          "language_pair": "ar-ur",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.451,
+          "tags": [
+            "translation_like"
+          ]
+        },
+        {
+          "id": "xl-143",
+          "language_pair": "en-en",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.4203,
+          "tags": [
+            "paraphrase",
+            "same_language"
+          ]
+        },
+        {
+          "id": "xl-147",
+          "language_pair": "en-en",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0654,
+          "tags": [
+            "same_language"
+          ]
+        }
+      ]
+    },
+    "all": {
+      "n_pairs": 148,
+      "label_counts": {
+        "same_claim": 55,
+        "contradiction": 19,
+        "related_topic": 55,
+        "unrelated": 19
+      },
+      "same_claim_binary": {
+        "tp": 34,
+        "fp": 0,
+        "fn": 21,
+        "support": 55,
+        "predicted": 34,
+        "precision": 1.0,
+        "precision_ci95": [
+          0.8985,
+          1.0
+        ],
+        "recall": 0.6182,
+        "recall_ci95": [
+          0.4861,
+          0.7348
+        ],
+        "f1": 0.7641
+      },
+      "accuracy_4way": {
+        "k": 106,
+        "n": 148,
+        "rate": 0.7162,
+        "ci95": [
+          0.6388,
+          0.7827
+        ]
+      },
+      "confusion_4way": {
+        "rows=label, cols=verdict(mapped)": true,
+        "same_claim": {
+          "same_claim": 34,
+          "contradiction": 0,
+          "related_topic": 18,
+          "unrelated": 3
+        },
+        "contradiction": {
+          "same_claim": 0,
+          "contradiction": 13,
+          "related_topic": 6,
+          "unrelated": 0
+        },
+        "related_topic": {
+          "same_claim": 0,
+          "contradiction": 1,
+          "related_topic": 40,
+          "unrelated": 14
+        },
+        "unrelated": {
+          "same_claim": 0,
+          "contradiction": 0,
+          "related_topic": 0,
+          "unrelated": 19
+        }
+      },
+      "false_merge_rate_related_or_unrelated": {
+        "k": 0,
+        "n": 74,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0494
+        ]
+      },
+      "false_merge_rate_hard_negatives": {
+        "k": 0,
+        "n": 36,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0964
+        ]
+      },
+      "contradictions_called_same_claim": {
+        "k": 0,
+        "n": 19,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1682
+        ]
+      },
+      "per_language_pair": {
+        "ar-fa": {
+          "n": 7,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 4,
+          "correct_4way": 7,
+          "same_claim": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "support": 2,
+            "predicted": 2,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.3424,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.3424,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "ar-ur": {
+          "n": 7,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 4,
+          "correct_4way": 4,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "support": 2,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 0.5,
+            "recall_ci95": [
+              0.0945,
+              0.9055
+            ],
+            "f1": 0.6667
+          }
+        },
+        "en-ar": {
+          "n": 9,
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "false_merges": 0,
+          "negatives": 4,
+          "correct_4way": 6,
+          "same_claim": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "support": 4,
+            "predicted": 2,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.3424,
+              1.0
+            ],
+            "recall": 0.5,
+            "recall_ci95": [
+              0.15,
+              0.85
+            ],
+            "f1": 0.6667
+          }
+        },
+        "en-de": {
+          "n": 8,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 4,
+          "correct_4way": 6,
+          "same_claim": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "support": 3,
+            "predicted": 2,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.3424,
+              1.0
+            ],
+            "recall": 0.6667,
+            "recall_ci95": [
+              0.2077,
+              0.9385
+            ],
+            "f1": 0.8
+          }
+        },
+        "en-en": {
+          "n": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "false_merges": 0,
+          "negatives": 3,
+          "correct_4way": 3,
+          "same_claim": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "support": 2,
+            "predicted": 0,
+            "precision": null,
+            "precision_ci95": null,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.6576
+            ],
+            "f1": null
+          }
+        },
+        "en-es": {
+          "n": 8,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 4,
+          "correct_4way": 6,
+          "same_claim": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "support": 3,
+            "predicted": 2,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.3424,
+              1.0
+            ],
+            "recall": 0.6667,
+            "recall_ci95": [
+              0.2077,
+              0.9385
+            ],
+            "f1": 0.8
+          }
+        },
+        "en-fa": {
+          "n": 9,
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "false_merges": 0,
+          "negatives": 4,
+          "correct_4way": 7,
+          "same_claim": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "support": 4,
+            "predicted": 2,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.3424,
+              1.0
+            ],
+            "recall": 0.5,
+            "recall_ci95": [
+              0.15,
+              0.85
+            ],
+            "f1": 0.6667
+          }
+        },
+        "en-fr": {
+          "n": 8,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 4,
+          "correct_4way": 8,
+          "same_claim": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "support": 3,
+            "predicted": 3,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.4385,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.4385,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        },
+        "en-hi": {
+          "n": 8,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 4,
+          "correct_4way": 5,
+          "same_claim": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "support": 3,
+            "predicted": 2,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.3424,
+              1.0
+            ],
+            "recall": 0.6667,
+            "recall_ci95": [
+              0.2077,
+              0.9385
+            ],
+            "f1": 0.8
+          }
+        },
+        "en-pt": {
+          "n": 8,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 4,
+          "correct_4way": 6,
+          "same_claim": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "support": 3,
+            "predicted": 2,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.3424,
+              1.0
+            ],
+            "recall": 0.6667,
+            "recall_ci95": [
+              0.2077,
+              0.9385
+            ],
+            "f1": 0.8
+          }
+        },
+        "en-ru": {
+          "n": 8,
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "false_merges": 0,
+          "negatives": 4,
+          "correct_4way": 5,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "support": 3,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 0.3333,
+            "recall_ci95": [
+              0.0615,
+              0.7923
+            ],
+            "f1": 0.5
+          }
+        },
+        "en-tr": {
+          "n": 8,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 4,
+          "correct_4way": 7,
+          "same_claim": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "support": 3,
+            "predicted": 2,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.3424,
+              1.0
+            ],
+            "recall": 0.6667,
+            "recall_ci95": [
+              0.2077,
+              0.9385
+            ],
+            "f1": 0.8
+          }
+        },
+        "en-uk": {
+          "n": 8,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 4,
+          "correct_4way": 5,
+          "same_claim": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "support": 3,
+            "predicted": 2,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.3424,
+              1.0
+            ],
+            "recall": 0.6667,
+            "recall_ci95": [
+              0.2077,
+              0.9385
+            ],
+            "f1": 0.8
+          }
+        },
+        "en-ur": {
+          "n": 8,
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "false_merges": 0,
+          "negatives": 4,
+          "correct_4way": 6,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "support": 3,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 0.3333,
+            "recall_ci95": [
+              0.0615,
+              0.7923
+            ],
+            "f1": 0.5
+          }
+        },
+        "en-zh-Hans": {
+          "n": 9,
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 4,
+          "correct_4way": 6,
+          "same_claim": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 1,
+            "support": 4,
+            "predicted": 3,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.4385,
+              1.0
+            ],
+            "recall": 0.75,
+            "recall_ci95": [
+              0.3006,
+              0.9544
+            ],
+            "f1": 0.8571
+          }
+        },
+        "en-zh-Hant": {
+          "n": 8,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 4,
+          "correct_4way": 6,
+          "same_claim": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "support": 3,
+            "predicted": 2,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.3424,
+              1.0
+            ],
+            "recall": 0.6667,
+            "recall_ci95": [
+              0.2077,
+              0.9385
+            ],
+            "f1": 0.8
+          }
+        },
+        "fr-es": {
+          "n": 7,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 4,
+          "correct_4way": 5,
+          "same_claim": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "support": 2,
+            "predicted": 1,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.2065,
+              1.0
+            ],
+            "recall": 0.5,
+            "recall_ci95": [
+              0.0945,
+              0.9055
+            ],
+            "f1": 0.6667
+          }
+        },
+        "ru-uk": {
+          "n": 7,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "false_merges": 0,
+          "negatives": 3,
+          "correct_4way": 5,
+          "same_claim": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "support": 3,
+            "predicted": 2,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.3424,
+              1.0
+            ],
+            "recall": 0.6667,
+            "recall_ci95": [
+              0.2077,
+              0.9385
+            ],
+            "f1": 0.8
+          }
+        },
+        "zh-Hans-zh-Hant": {
+          "n": 7,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "false_merges": 0,
+          "negatives": 4,
+          "correct_4way": 3,
+          "same_claim": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "support": 2,
+            "predicted": 2,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.3424,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.3424,
+              1.0
+            ],
+            "f1": 1.0
+          }
+        }
+      },
+      "mismatches": [
+        {
+          "id": "xl-012",
+          "language_pair": "en-es",
+          "label": "related_topic",
+          "verdict": "possible_contradiction",
+          "score": 0.4765,
+          "tags": [
+            "hard_negative",
+            "same_event_different_claim"
+          ]
+        },
+        {
+          "id": "xl-016",
+          "language_pair": "en-es",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.4641,
+          "tags": [
+            "paraphrase",
+            "with_translation"
+          ]
+        },
+        {
+          "id": "xl-021",
+          "language_pair": "en-pt",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0588,
+          "tags": [
+            "hard_negative",
+            "same_entity_different_claim"
+          ]
+        },
+        {
+          "id": "xl-024",
+          "language_pair": "en-pt",
+          "label": "same_claim",
+          "verdict": "unrelated",
+          "score": 0.0649,
+          "tags": [
+            "paraphrase",
+            "with_translation",
+            "no_shared_anchor"
+          ]
+        },
+        {
+          "id": "xl-026",
+          "language_pair": "en-de",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.5294,
+          "tags": [
+            "paraphrase"
+          ]
+        },
+        {
+          "id": "xl-030",
+          "language_pair": "en-de",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0588,
+          "tags": [
+            "topic_only"
+          ]
+        },
+        {
+          "id": "xl-040",
+          "language_pair": "en-tr",
+          "label": "same_claim",
+          "verdict": "unrelated",
+          "score": 0.0567,
+          "tags": [
+            "paraphrase",
+            "with_translation",
+            "no_shared_anchor"
+          ]
+        },
+        {
+          "id": "xl-042",
+          "language_pair": "en-ru",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.5765,
+          "tags": [
+            "paraphrase"
+          ]
+        },
+        {
+          "id": "xl-044",
+          "language_pair": "en-ru",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.1261,
+          "tags": [
+            "hard_negative",
+            "same_event_different_claim"
+          ]
+        },
+        {
+          "id": "xl-048",
+          "language_pair": "en-ru",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.4798,
+          "tags": [
+            "paraphrase",
+            "with_translation"
+          ]
+        },
+        {
+          "id": "xl-051",
+          "language_pair": "en-uk",
+          "label": "contradiction",
+          "verdict": "related_topic",
+          "score": 0.4435,
+          "tags": [
+            "hard_negative",
+            "negation"
+          ]
+        },
+        {
+          "id": "xl-053",
+          "language_pair": "en-uk",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0529,
+          "tags": [
+            "hard_negative",
+            "same_event_different_claim"
+          ]
+        },
+        {
+          "id": "xl-056",
+          "language_pair": "en-uk",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.2204,
+          "tags": [
+            "paraphrase",
+            "with_translation",
+            "no_shared_anchor"
+          ]
+        },
+        {
+          "id": "xl-058",
+          "language_pair": "en-ar",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.5294,
+          "tags": [
+            "paraphrase"
+          ]
+        },
+        {
+          "id": "xl-060",
+          "language_pair": "en-ar",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0265,
+          "tags": [
+            "hard_negative",
+            "same_event_different_claim"
+          ]
+        },
+        {
+          "id": "xl-062",
+          "language_pair": "en-ar",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.5294,
+          "tags": [
+            "paraphrase",
+            "no_shared_anchor"
+          ]
+        },
+        {
+          "id": "xl-066",
+          "language_pair": "en-fa",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.6047,
+          "tags": [
+            "translation_like"
+          ]
+        },
+        {
+          "id": "xl-074",
+          "language_pair": "en-fa",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.303,
+          "tags": [
+            "paraphrase",
+            "with_translation",
+            "no_shared_anchor"
+          ]
+        },
+        {
+          "id": "xl-076",
+          "language_pair": "en-ur",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.3882,
+          "tags": [
+            "paraphrase"
+          ]
+        },
+        {
+          "id": "xl-082",
+          "language_pair": "en-ur",
+          "label": "same_claim",
+          "verdict": "unrelated",
+          "score": 0.0645,
+          "tags": [
+            "paraphrase",
+            "with_translation",
+            "no_shared_anchor"
+          ]
+        },
+        {
+          "id": "xl-085",
+          "language_pair": "en-hi",
+          "label": "contradiction",
+          "verdict": "related_topic",
+          "score": 0.3882,
+          "tags": [
+            "hard_negative",
+            "negation"
+          ]
+        },
+        {
+          "id": "xl-087",
+          "language_pair": "en-hi",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0529,
+          "tags": [
+            "hard_negative",
+            "same_entity_different_claim"
+          ]
+        },
+        {
+          "id": "xl-090",
+          "language_pair": "en-hi",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.4076,
+          "tags": [
+            "paraphrase",
+            "with_translation"
+          ]
+        },
+        {
+          "id": "xl-093",
+          "language_pair": "en-zh-Hans",
+          "label": "contradiction",
+          "verdict": "related_topic",
+          "score": 0.4765,
+          "tags": [
+            "hard_negative",
+            "different_numbers"
+          ]
+        },
+        {
+          "id": "xl-094",
+          "language_pair": "en-zh-Hans",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0529,
+          "tags": [
+            "hard_negative",
+            "same_entity_different_claim"
+          ]
+        },
+        {
+          "id": "xl-096",
+          "language_pair": "en-zh-Hans",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.5294,
+          "tags": [
+            "paraphrase",
+            "no_shared_anchor"
+          ]
+        },
+        {
+          "id": "xl-102",
+          "language_pair": "en-zh-Hant",
+          "label": "contradiction",
+          "verdict": "related_topic",
+          "score": 0.3353,
+          "tags": [
+            "hard_negative",
+            "different_numbers"
+          ]
+        },
+        {
+          "id": "xl-107",
+          "language_pair": "en-zh-Hant",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.2985,
+          "tags": [
+            "paraphrase",
+            "with_translation",
+            "no_shared_anchor"
+          ]
+        },
+        {
+          "id": "xl-111",
+          "language_pair": "ru-uk",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.4871,
+          "tags": [
+            "paraphrase"
+          ]
+        },
+        {
+          "id": "xl-113",
+          "language_pair": "ru-uk",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0588,
+          "tags": [
+            "topic_only"
+          ]
+        },
+        {
+          "id": "xl-124",
+          "language_pair": "zh-Hans-zh-Hant",
+          "label": "contradiction",
+          "verdict": "related_topic",
+          "score": 0.4474,
+          "tags": [
+            "hard_negative",
+            "different_numbers"
+          ]
+        },
+        {
+          "id": "xl-125",
+          "language_pair": "zh-Hans-zh-Hant",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.386,
+          "tags": [
+            "hard_negative",
+            "same_event_different_claim"
+          ]
+        },
+        {
+          "id": "xl-126",
+          "language_pair": "zh-Hans-zh-Hant",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0672,
+          "tags": [
+            "hard_negative",
+            "same_entity_different_claim"
+          ]
+        },
+        {
+          "id": "xl-127",
+          "language_pair": "zh-Hans-zh-Hant",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0605,
+          "tags": [
+            "topic_only"
+          ]
+        },
+        {
+          "id": "xl-130",
+          "language_pair": "fr-es",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.5294,
+          "tags": [
+            "translation_like"
+          ]
+        },
+        {
+          "id": "xl-134",
+          "language_pair": "fr-es",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0588,
+          "tags": [
+            "topic_only"
+          ]
+        },
+        {
+          "id": "xl-137",
+          "language_pair": "ar-ur",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.451,
+          "tags": [
+            "translation_like"
+          ]
+        },
+        {
+          "id": "xl-138",
+          "language_pair": "ar-ur",
+          "label": "contradiction",
+          "verdict": "related_topic",
+          "score": 0.6247,
+          "tags": [
+            "hard_negative",
+            "different_numbers"
+          ]
+        },
+        {
+          "id": "xl-140",
+          "language_pair": "ar-ur",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0588,
+          "tags": [
+            "hard_negative",
+            "same_entity_different_claim"
+          ]
+        },
+        {
+          "id": "xl-143",
+          "language_pair": "en-en",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.4203,
+          "tags": [
+            "paraphrase",
+            "same_language"
+          ]
+        },
+        {
+          "id": "xl-144",
+          "language_pair": "en-en",
+          "label": "same_claim",
+          "verdict": "related_topic",
+          "score": 0.5215,
+          "tags": [
+            "paraphrase",
+            "same_language"
+          ]
+        },
+        {
+          "id": "xl-147",
+          "language_pair": "en-en",
+          "label": "related_topic",
+          "verdict": "unrelated",
+          "score": 0.0654,
+          "tags": [
+            "same_language"
+          ]
+        }
+      ]
+    }
+  },
+  "translation_assisted_subset": {
+    "n": 13,
+    "pairs": [
+      {
+        "id": "xl-008",
+        "split": "dev",
+        "label": "same_claim",
+        "verdict_without_translation": "likely_same_claim",
+        "verdict_with_translation": "likely_same_claim",
+        "score_without": 0.6235,
+        "score_with": 0.5813,
+        "translation_similarity": 0.222
+      },
+      {
+        "id": "xl-016",
+        "split": "test",
+        "label": "same_claim",
+        "verdict_without_translation": "related_topic",
+        "verdict_with_translation": "related_topic",
+        "score_without": 0.4871,
+        "score_with": 0.4641,
+        "translation_similarity": 0.2687
+      },
+      {
+        "id": "xl-024",
+        "split": "dev",
+        "label": "same_claim",
+        "verdict_without_translation": "unrelated",
+        "verdict_with_translation": "unrelated",
+        "score_without": 0.0588,
+        "score_with": 0.0649,
+        "translation_similarity": 0.117
+      },
+      {
+        "id": "xl-032",
+        "split": "test",
+        "label": "same_claim",
+        "verdict_without_translation": "likely_same_claim",
+        "verdict_with_translation": "likely_same_claim",
+        "score_without": 1.0,
+        "score_with": 0.9639,
+        "translation_similarity": 0.6569
+      },
+      {
+        "id": "xl-040",
+        "split": "dev",
+        "label": "same_claim",
+        "verdict_without_translation": "unrelated",
+        "verdict_with_translation": "unrelated",
+        "score_without": 0.0588,
+        "score_with": 0.0567,
+        "translation_similarity": 0.0387
+      },
+      {
+        "id": "xl-048",
+        "split": "test",
+        "label": "same_claim",
+        "verdict_without_translation": "related_topic",
+        "verdict_with_translation": "related_topic",
+        "score_without": 0.519,
+        "score_with": 0.4798,
+        "translation_similarity": 0.147
+      },
+      {
+        "id": "xl-056",
+        "split": "dev",
+        "label": "same_claim",
+        "verdict_without_translation": "related_topic",
+        "verdict_with_translation": "related_topic",
+        "score_without": 0.2157,
+        "score_with": 0.2204,
+        "translation_similarity": 0.2604
+      },
+      {
+        "id": "xl-065",
+        "split": "dev",
+        "label": "same_claim",
+        "verdict_without_translation": "likely_same_claim",
+        "verdict_with_translation": "likely_same_claim",
+        "score_without": 0.7812,
+        "score_with": 0.7263,
+        "translation_similarity": 0.2598
+      },
+      {
+        "id": "xl-074",
+        "split": "test",
+        "label": "same_claim",
+        "verdict_without_translation": "related_topic",
+        "verdict_with_translation": "related_topic",
+        "score_without": 0.2941,
+        "score_with": 0.303,
+        "translation_similarity": 0.3786
+      },
+      {
+        "id": "xl-082",
+        "split": "test",
+        "label": "same_claim",
+        "verdict_without_translation": "unrelated",
+        "verdict_with_translation": "unrelated",
+        "score_without": 0.0588,
+        "score_with": 0.0645,
+        "translation_similarity": 0.113
+      },
+      {
+        "id": "xl-090",
+        "split": "dev",
+        "label": "same_claim",
+        "verdict_without_translation": "related_topic",
+        "verdict_with_translation": "related_topic",
+        "score_without": 0.4341,
+        "score_with": 0.4076,
+        "translation_similarity": 0.2026
+      },
+      {
+        "id": "xl-099",
+        "split": "dev",
+        "label": "same_claim",
+        "verdict_without_translation": "likely_same_claim",
+        "verdict_with_translation": "likely_same_claim",
+        "score_without": 0.8588,
+        "score_with": 0.8507,
+        "translation_similarity": 0.7813
+      },
+      {
+        "id": "xl-107",
+        "split": "dev",
+        "label": "same_claim",
+        "verdict_without_translation": "related_topic",
+        "verdict_with_translation": "related_topic",
+        "score_without": 0.2941,
+        "score_with": 0.2985,
+        "translation_similarity": 0.3353
+      }
+    ],
+    "correct_without": 4,
+    "correct_with": 4
+  },
+  "limitations": [
+    "Pairs are synthetic and were written by the same developer who wrote the algorithm and the concept lexicon (after the algorithm); they are not independent and not sampled from real media.",
+    "Translations in the pairs and in the lexicon were written by the developer and are not verified by native speakers.",
+    "Single annotator, no inter-annotator agreement; the boundary between same_claim, contradiction and related_topic is contestable (e.g. updated death tolls).",
+    "Sample sizes are small (about 3-4 pairs per language pair per split); per-language-pair numbers are anecdotal and Wilson intervals are wide.",
+    "Passages are short single sentences; real documents are longer and contain several claims, which will raise both concept overlap and the chance of false merges.",
+    "No neural multilingual embedding model was used; recall depends on lexicon coverage, so paraphrases outside the ~120-concept lexicon are missed.",
+    "Chinese names are not transliterated, so en-zh pairs can only be anchored by numbers.",
+    "Several same_claim pairs are near-literal translations, which overstates recall compared with independently written reports of the same claim.",
+    "The dev split was inspected while fixing lexicon gaps; only the test split should be quoted, and even it is not independent."
+  ]
+}

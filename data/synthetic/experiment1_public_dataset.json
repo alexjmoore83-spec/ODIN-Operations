@@ -1,0 +1,962 @@
+[
+  {
+    "source_name": "Rotterdam Port Authority Public Bulletin",
+    "platform": "agency_portal",
+    "title": "Berth Waiting Times Report - Sector 1",
+    "text": "Container vessel queue at Maasvlakte terminal sector 1 reached 17 hours awaiting tug assistance during scheduled channel soundings.",
+    "author": "harbor_master_open",
+    "url": "https://portofrotterdam.example.org/bulletins/2026/notice-0001",
+    "published_at": "2026-05-01T11:00:00+00:00",
+    "metadata": {
+      "content_type": "operational_notice",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 1
+    }
+  },
+  {
+    "source_name": "North Sea Maritime Safety Service",
+    "platform": "rss_public",
+    "title": "Navigational Hazard Warning #2",
+    "text": "Temporary navigation aid outage reported at buoy 2 north of light vessel following standard maintenance inspection.",
+    "author": "nav_safety_desk",
+    "url": "https://northseanav.example.org/safety-notices/2026/notice-0002",
+    "published_at": "2026-05-01T14:07:00+00:00",
+    "metadata": {
+      "content_type": "safety_warning",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 2
+    }
+  },
+  {
+    "source_name": "Baltic Logistics Open Wire",
+    "platform": "news_wire",
+    "title": "Intermodal Rail Capacity Bulletin 3",
+    "text": "Rotterdam-Ruhr rail freight corridor operating at 31% nominal capacity due to planned weekend track replacement.",
+    "author": "freight_analyst_pub",
+    "url": "https://balticlogistics.example.org/wire/2026/notice-0003",
+    "published_at": "2026-05-01T17:14:00+00:00",
+    "metadata": {
+      "content_type": "infrastructure_bulletin",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 3
+    }
+  },
+  {
+    "source_name": "Hamburg Port Operations Public Log",
+    "platform": "agency_portal",
+    "title": "Bunker Fuel Availability Index 4",
+    "text": "Very Low Sulfur Fuel Oil (VLSFO) replenishment pricing posted at 38 USD/MT at western anchorage fueling berths.",
+    "author": "terminal_ops_public",
+    "url": "https://hamburgport.example.org/ops-log/2026/notice-0004",
+    "published_at": "2026-05-01T20:21:00+00:00",
+    "metadata": {
+      "content_type": "commercial_market",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 4
+    }
+  },
+  {
+    "source_name": "English Channel Open AIS Advisory",
+    "platform": "forum_public",
+    "title": "Customs Electronic Clearance Processing Update 5",
+    "text": "Automated import cargo manifest submission system recorded median processing throughput of 45 seconds per bill of lading.",
+    "author": "maritime_observer_01",
+    "url": "https://channelwatch.example.org/advisories/2026/notice-0005",
+    "published_at": "2026-05-01T23:28:00+00:00",
+    "metadata": {
+      "content_type": "regulatory_notice",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 5
+    }
+  },
+  {
+    "source_name": "European Rail Freight Coordination Forum",
+    "platform": "forum_public",
+    "title": "Meteorological Coastal Advisory 6",
+    "text": "Wind velocity recorded at 52 knots from northwest along coastal fairway; pilotage services operating under standard adverse weather procedures.",
+    "author": "intermodal_monitor",
+    "url": "https://railfreight-forum.example.org/discussions/2026/notice-0006",
+    "published_at": "2026-05-02T02:35:00+00:00",
+    "metadata": {
+      "content_type": "weather_advisory",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 6
+    }
+  },
+  {
+    "source_name": "Rotterdam Port Authority Public Bulletin",
+    "platform": "agency_portal",
+    "title": "Lock Chamber Dredging Schedule 7",
+    "text": "Northern lock chamber at Terneuzen scheduled for hydrographic maintenance survey commencing at 59:00 UTC.",
+    "author": "harbor_master_open",
+    "url": "https://portofrotterdam.example.org/bulletins/2026/notice-0007",
+    "published_at": "2026-05-02T05:42:00+00:00",
+    "metadata": {
+      "content_type": "maintenance_log",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 7
+    }
+  },
+  {
+    "source_name": "North Sea Maritime Safety Service",
+    "platform": "rss_public",
+    "title": "Automated Crane Diagnostics Summary 8",
+    "text": "Automated stacking crane system batch 8 completed preventive telemetry diagnostic with 66 units available for container handling.",
+    "author": "nav_safety_desk",
+    "url": "https://northseanav.example.org/safety-notices/2026/notice-0008",
+    "published_at": "2026-05-02T08:49:00+00:00",
+    "metadata": {
+      "content_type": "equipment_status",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 8
+    }
+  },
+  {
+    "source_name": "Baltic Logistics Open Wire",
+    "platform": "news_wire",
+    "title": "Tide and Hydrographic Soundings Log 9",
+    "text": "High water level measured at +73 cm above mean sea level during spring tide cycle across outer sea channel.",
+    "author": "freight_analyst_pub",
+    "url": "https://balticlogistics.example.org/wire/2026/notice-0009",
+    "published_at": "2026-05-02T11:56:00+00:00",
+    "metadata": {
+      "content_type": "hydrographic_data",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 9
+    }
+  },
+  {
+    "source_name": "Hamburg Port Operations Public Log",
+    "platform": "agency_portal",
+    "title": "Inland Barge Traffic Coordination Advisory 10",
+    "text": "Rhine river water gauge at Kaub recorded 80 cm depth; recommended draft loading guidelines issued for inland freight convoys.",
+    "author": "terminal_ops_public",
+    "url": "https://hamburgport.example.org/ops-log/2026/notice-0010",
+    "published_at": "2026-05-02T15:03:00+00:00",
+    "metadata": {
+      "content_type": "traffic_coordination",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 10
+    }
+  },
+  {
+    "source_name": "Rotterdam Port Authority Public Bulletin",
+    "platform": "agency_portal",
+    "title": "Berth Waiting Times Report - Sector 11",
+    "text": "Container vessel queue at Maasvlakte terminal sector 11 reached 87 hours awaiting tug assistance during scheduled channel soundings.",
+    "author": "harbor_master_open",
+    "url": "https://portofrotterdam.example.org/bulletins/2026/notice-0011",
+    "published_at": "2026-05-02T17:00:00+00:00",
+    "metadata": {
+      "content_type": "operational_notice",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 11
+    }
+  },
+  {
+    "source_name": "North Sea Maritime Safety Service",
+    "platform": "rss_public",
+    "title": "Navigational Hazard Warning #12",
+    "text": "Temporary navigation aid outage reported at buoy 12 north of light vessel following standard maintenance inspection.",
+    "author": "nav_safety_desk",
+    "url": "https://northseanav.example.org/safety-notices/2026/notice-0012",
+    "published_at": "2026-05-02T20:07:00+00:00",
+    "metadata": {
+      "content_type": "safety_warning",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 12
+    }
+  },
+  {
+    "source_name": "Baltic Logistics Open Wire",
+    "platform": "news_wire",
+    "title": "Intermodal Rail Capacity Bulletin 13",
+    "text": "Rotterdam-Ruhr rail freight corridor operating at 16% nominal capacity due to planned weekend track replacement.",
+    "author": "freight_analyst_pub",
+    "url": "https://balticlogistics.example.org/wire/2026/notice-0013",
+    "published_at": "2026-05-02T23:14:00+00:00",
+    "metadata": {
+      "content_type": "infrastructure_bulletin",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 13
+    }
+  },
+  {
+    "source_name": "Hamburg Port Operations Public Log",
+    "platform": "agency_portal",
+    "title": "Bunker Fuel Availability Index 14",
+    "text": "Very Low Sulfur Fuel Oil (VLSFO) replenishment pricing posted at 23 USD/MT at western anchorage fueling berths.",
+    "author": "terminal_ops_public",
+    "url": "https://hamburgport.example.org/ops-log/2026/notice-0014",
+    "published_at": "2026-05-03T02:21:00+00:00",
+    "metadata": {
+      "content_type": "commercial_market",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 14
+    }
+  },
+  {
+    "source_name": "English Channel Open AIS Advisory",
+    "platform": "forum_public",
+    "title": "Customs Electronic Clearance Processing Update 15",
+    "text": "Automated import cargo manifest submission system recorded median processing throughput of 30 seconds per bill of lading.",
+    "author": "maritime_observer_01",
+    "url": "https://channelwatch.example.org/advisories/2026/notice-0015",
+    "published_at": "2026-05-03T05:28:00+00:00",
+    "metadata": {
+      "content_type": "regulatory_notice",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 15
+    }
+  },
+  {
+    "source_name": "European Rail Freight Coordination Forum",
+    "platform": "forum_public",
+    "title": "Meteorological Coastal Advisory 16",
+    "text": "Wind velocity recorded at 37 knots from northwest along coastal fairway; pilotage services operating under standard adverse weather procedures.",
+    "author": "intermodal_monitor",
+    "url": "https://railfreight-forum.example.org/discussions/2026/notice-0016",
+    "published_at": "2026-05-03T08:35:00+00:00",
+    "metadata": {
+      "content_type": "weather_advisory",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 16
+    }
+  },
+  {
+    "source_name": "Rotterdam Port Authority Public Bulletin",
+    "platform": "agency_portal",
+    "title": "Lock Chamber Dredging Schedule 17",
+    "text": "Northern lock chamber at Terneuzen scheduled for hydrographic maintenance survey commencing at 44:00 UTC.",
+    "author": "harbor_master_open",
+    "url": "https://portofrotterdam.example.org/bulletins/2026/notice-0017",
+    "published_at": "2026-05-03T11:42:00+00:00",
+    "metadata": {
+      "content_type": "maintenance_log",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 17
+    }
+  },
+  {
+    "source_name": "North Sea Maritime Safety Service",
+    "platform": "rss_public",
+    "title": "Automated Crane Diagnostics Summary 18",
+    "text": "Automated stacking crane system batch 18 completed preventive telemetry diagnostic with 51 units available for container handling.",
+    "author": "nav_safety_desk",
+    "url": "https://northseanav.example.org/safety-notices/2026/notice-0018",
+    "published_at": "2026-05-03T14:49:00+00:00",
+    "metadata": {
+      "content_type": "equipment_status",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 18
+    }
+  },
+  {
+    "source_name": "Baltic Logistics Open Wire",
+    "platform": "news_wire",
+    "title": "Tide and Hydrographic Soundings Log 19",
+    "text": "High water level measured at +58 cm above mean sea level during spring tide cycle across outer sea channel.",
+    "author": "freight_analyst_pub",
+    "url": "https://balticlogistics.example.org/wire/2026/notice-0019",
+    "published_at": "2026-05-03T17:56:00+00:00",
+    "metadata": {
+      "content_type": "hydrographic_data",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 19
+    }
+  },
+  {
+    "source_name": "Hamburg Port Operations Public Log",
+    "platform": "agency_portal",
+    "title": "Inland Barge Traffic Coordination Advisory 20",
+    "text": "Rhine river water gauge at Kaub recorded 65 cm depth; recommended draft loading guidelines issued for inland freight convoys.",
+    "author": "terminal_ops_public",
+    "url": "https://hamburgport.example.org/ops-log/2026/notice-0020",
+    "published_at": "2026-05-03T21:03:00+00:00",
+    "metadata": {
+      "content_type": "traffic_coordination",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 20
+    }
+  },
+  {
+    "source_name": "Rotterdam Port Authority Public Bulletin",
+    "platform": "agency_portal",
+    "title": "Berth Waiting Times Report - Sector 21",
+    "text": "Container vessel queue at Maasvlakte terminal sector 21 reached 72 hours awaiting tug assistance during scheduled channel soundings.",
+    "author": "harbor_master_open",
+    "url": "https://portofrotterdam.example.org/bulletins/2026/notice-0021",
+    "published_at": "2026-05-03T23:00:00+00:00",
+    "metadata": {
+      "content_type": "operational_notice",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 21
+    }
+  },
+  {
+    "source_name": "North Sea Maritime Safety Service",
+    "platform": "rss_public",
+    "title": "Navigational Hazard Warning #22",
+    "text": "Temporary navigation aid outage reported at buoy 22 north of light vessel following standard maintenance inspection.",
+    "author": "nav_safety_desk",
+    "url": "https://northseanav.example.org/safety-notices/2026/notice-0022",
+    "published_at": "2026-05-04T02:07:00+00:00",
+    "metadata": {
+      "content_type": "safety_warning",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 22
+    }
+  },
+  {
+    "source_name": "Baltic Logistics Open Wire",
+    "platform": "news_wire",
+    "title": "Intermodal Rail Capacity Bulletin 23",
+    "text": "Rotterdam-Ruhr rail freight corridor operating at 86% nominal capacity due to planned weekend track replacement.",
+    "author": "freight_analyst_pub",
+    "url": "https://balticlogistics.example.org/wire/2026/notice-0023",
+    "published_at": "2026-05-04T05:14:00+00:00",
+    "metadata": {
+      "content_type": "infrastructure_bulletin",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 23
+    }
+  },
+  {
+    "source_name": "Hamburg Port Operations Public Log",
+    "platform": "agency_portal",
+    "title": "Bunker Fuel Availability Index 24",
+    "text": "Very Low Sulfur Fuel Oil (VLSFO) replenishment pricing posted at 93 USD/MT at western anchorage fueling berths.",
+    "author": "terminal_ops_public",
+    "url": "https://hamburgport.example.org/ops-log/2026/notice-0024",
+    "published_at": "2026-05-04T08:21:00+00:00",
+    "metadata": {
+      "content_type": "commercial_market",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 24
+    }
+  },
+  {
+    "source_name": "English Channel Open AIS Advisory",
+    "platform": "forum_public",
+    "title": "Customs Electronic Clearance Processing Update 25",
+    "text": "Automated import cargo manifest submission system recorded median processing throughput of 15 seconds per bill of lading.",
+    "author": "maritime_observer_01",
+    "url": "https://channelwatch.example.org/advisories/2026/notice-0025",
+    "published_at": "2026-05-04T11:28:00+00:00",
+    "metadata": {
+      "content_type": "regulatory_notice",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 25
+    }
+  },
+  {
+    "source_name": "European Rail Freight Coordination Forum",
+    "platform": "forum_public",
+    "title": "Meteorological Coastal Advisory 26",
+    "text": "Wind velocity recorded at 22 knots from northwest along coastal fairway; pilotage services operating under standard adverse weather procedures.",
+    "author": "intermodal_monitor",
+    "url": "https://railfreight-forum.example.org/discussions/2026/notice-0026",
+    "published_at": "2026-05-04T14:35:00+00:00",
+    "metadata": {
+      "content_type": "weather_advisory",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 26
+    }
+  },
+  {
+    "source_name": "Rotterdam Port Authority Public Bulletin",
+    "platform": "agency_portal",
+    "title": "Lock Chamber Dredging Schedule 27",
+    "text": "Northern lock chamber at Terneuzen scheduled for hydrographic maintenance survey commencing at 29:00 UTC.",
+    "author": "harbor_master_open",
+    "url": "https://portofrotterdam.example.org/bulletins/2026/notice-0027",
+    "published_at": "2026-05-04T17:42:00+00:00",
+    "metadata": {
+      "content_type": "maintenance_log",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 27
+    }
+  },
+  {
+    "source_name": "North Sea Maritime Safety Service",
+    "platform": "rss_public",
+    "title": "Automated Crane Diagnostics Summary 28",
+    "text": "Automated stacking crane system batch 28 completed preventive telemetry diagnostic with 36 units available for container handling.",
+    "author": "nav_safety_desk",
+    "url": "https://northseanav.example.org/safety-notices/2026/notice-0028",
+    "published_at": "2026-05-04T20:49:00+00:00",
+    "metadata": {
+      "content_type": "equipment_status",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 28
+    }
+  },
+  {
+    "source_name": "Baltic Logistics Open Wire",
+    "platform": "news_wire",
+    "title": "Tide and Hydrographic Soundings Log 29",
+    "text": "High water level measured at +43 cm above mean sea level during spring tide cycle across outer sea channel.",
+    "author": "freight_analyst_pub",
+    "url": "https://balticlogistics.example.org/wire/2026/notice-0029",
+    "published_at": "2026-05-04T23:56:00+00:00",
+    "metadata": {
+      "content_type": "hydrographic_data",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 29
+    }
+  },
+  {
+    "source_name": "Hamburg Port Operations Public Log",
+    "platform": "agency_portal",
+    "title": "Inland Barge Traffic Coordination Advisory 30",
+    "text": "Rhine river water gauge at Kaub recorded 50 cm depth; recommended draft loading guidelines issued for inland freight convoys.",
+    "author": "terminal_ops_public",
+    "url": "https://hamburgport.example.org/ops-log/2026/notice-0030",
+    "published_at": "2026-05-05T03:03:00+00:00",
+    "metadata": {
+      "content_type": "traffic_coordination",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 30
+    }
+  },
+  {
+    "source_name": "Rotterdam Port Authority Public Bulletin",
+    "platform": "agency_portal",
+    "title": "Berth Waiting Times Report - Sector 31",
+    "text": "Container vessel queue at Maasvlakte terminal sector 31 reached 57 hours awaiting tug assistance during scheduled channel soundings.",
+    "author": "harbor_master_open",
+    "url": "https://portofrotterdam.example.org/bulletins/2026/notice-0031",
+    "published_at": "2026-05-05T05:00:00+00:00",
+    "metadata": {
+      "content_type": "operational_notice",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 31
+    }
+  },
+  {
+    "source_name": "North Sea Maritime Safety Service",
+    "platform": "rss_public",
+    "title": "Navigational Hazard Warning #32",
+    "text": "Temporary navigation aid outage reported at buoy 32 north of light vessel following standard maintenance inspection.",
+    "author": "nav_safety_desk",
+    "url": "https://northseanav.example.org/safety-notices/2026/notice-0032",
+    "published_at": "2026-05-05T08:07:00+00:00",
+    "metadata": {
+      "content_type": "safety_warning",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 32
+    }
+  },
+  {
+    "source_name": "Baltic Logistics Open Wire",
+    "platform": "news_wire",
+    "title": "Intermodal Rail Capacity Bulletin 33",
+    "text": "Rotterdam-Ruhr rail freight corridor operating at 71% nominal capacity due to planned weekend track replacement.",
+    "author": "freight_analyst_pub",
+    "url": "https://balticlogistics.example.org/wire/2026/notice-0033",
+    "published_at": "2026-05-05T11:14:00+00:00",
+    "metadata": {
+      "content_type": "infrastructure_bulletin",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 33
+    }
+  },
+  {
+    "source_name": "Hamburg Port Operations Public Log",
+    "platform": "agency_portal",
+    "title": "Bunker Fuel Availability Index 34",
+    "text": "Very Low Sulfur Fuel Oil (VLSFO) replenishment pricing posted at 78 USD/MT at western anchorage fueling berths.",
+    "author": "terminal_ops_public",
+    "url": "https://hamburgport.example.org/ops-log/2026/notice-0034",
+    "published_at": "2026-05-05T14:21:00+00:00",
+    "metadata": {
+      "content_type": "commercial_market",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 34
+    }
+  },
+  {
+    "source_name": "English Channel Open AIS Advisory",
+    "platform": "forum_public",
+    "title": "Customs Electronic Clearance Processing Update 35",
+    "text": "Automated import cargo manifest submission system recorded median processing throughput of 85 seconds per bill of lading.",
+    "author": "maritime_observer_01",
+    "url": "https://channelwatch.example.org/advisories/2026/notice-0035",
+    "published_at": "2026-05-05T17:28:00+00:00",
+    "metadata": {
+      "content_type": "regulatory_notice",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 35
+    }
+  },
+  {
+    "source_name": "European Rail Freight Coordination Forum",
+    "platform": "forum_public",
+    "title": "Meteorological Coastal Advisory 36",
+    "text": "Wind velocity recorded at 92 knots from northwest along coastal fairway; pilotage services operating under standard adverse weather procedures.",
+    "author": "intermodal_monitor",
+    "url": "https://railfreight-forum.example.org/discussions/2026/notice-0036",
+    "published_at": "2026-05-05T20:35:00+00:00",
+    "metadata": {
+      "content_type": "weather_advisory",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 36
+    }
+  },
+  {
+    "source_name": "Rotterdam Port Authority Public Bulletin",
+    "platform": "agency_portal",
+    "title": "Lock Chamber Dredging Schedule 37",
+    "text": "Northern lock chamber at Terneuzen scheduled for hydrographic maintenance survey commencing at 14:00 UTC.",
+    "author": "harbor_master_open",
+    "url": "https://portofrotterdam.example.org/bulletins/2026/notice-0037",
+    "published_at": "2026-05-05T23:42:00+00:00",
+    "metadata": {
+      "content_type": "maintenance_log",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 37
+    }
+  },
+  {
+    "source_name": "North Sea Maritime Safety Service",
+    "platform": "rss_public",
+    "title": "Automated Crane Diagnostics Summary 38",
+    "text": "Automated stacking crane system batch 38 completed preventive telemetry diagnostic with 21 units available for container handling.",
+    "author": "nav_safety_desk",
+    "url": "https://northseanav.example.org/safety-notices/2026/notice-0038",
+    "published_at": "2026-05-06T02:49:00+00:00",
+    "metadata": {
+      "content_type": "equipment_status",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 38
+    }
+  },
+  {
+    "source_name": "Baltic Logistics Open Wire",
+    "platform": "news_wire",
+    "title": "Tide and Hydrographic Soundings Log 39",
+    "text": "High water level measured at +28 cm above mean sea level during spring tide cycle across outer sea channel.",
+    "author": "freight_analyst_pub",
+    "url": "https://balticlogistics.example.org/wire/2026/notice-0039",
+    "published_at": "2026-05-06T05:56:00+00:00",
+    "metadata": {
+      "content_type": "hydrographic_data",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 39
+    }
+  },
+  {
+    "source_name": "Hamburg Port Operations Public Log",
+    "platform": "agency_portal",
+    "title": "Inland Barge Traffic Coordination Advisory 40",
+    "text": "Rhine river water gauge at Kaub recorded 35 cm depth; recommended draft loading guidelines issued for inland freight convoys.",
+    "author": "terminal_ops_public",
+    "url": "https://hamburgport.example.org/ops-log/2026/notice-0040",
+    "published_at": "2026-05-06T09:03:00+00:00",
+    "metadata": {
+      "content_type": "traffic_coordination",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 40
+    }
+  },
+  {
+    "source_name": "Rotterdam Port Authority Public Bulletin",
+    "platform": "agency_portal",
+    "title": "Berth Waiting Times Report - Sector 41",
+    "text": "Container vessel queue at Maasvlakte terminal sector 41 reached 42 hours awaiting tug assistance during scheduled channel soundings.",
+    "author": "harbor_master_open",
+    "url": "https://portofrotterdam.example.org/bulletins/2026/notice-0041",
+    "published_at": "2026-05-06T11:00:00+00:00",
+    "metadata": {
+      "content_type": "operational_notice",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 41
+    }
+  },
+  {
+    "source_name": "North Sea Maritime Safety Service",
+    "platform": "rss_public",
+    "title": "Navigational Hazard Warning #42",
+    "text": "Temporary navigation aid outage reported at buoy 42 north of light vessel following standard maintenance inspection.",
+    "author": "nav_safety_desk",
+    "url": "https://northseanav.example.org/safety-notices/2026/notice-0042",
+    "published_at": "2026-05-06T14:07:00+00:00",
+    "metadata": {
+      "content_type": "safety_warning",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 42
+    }
+  },
+  {
+    "source_name": "Baltic Logistics Open Wire",
+    "platform": "news_wire",
+    "title": "Intermodal Rail Capacity Bulletin 43",
+    "text": "Rotterdam-Ruhr rail freight corridor operating at 56% nominal capacity due to planned weekend track replacement.",
+    "author": "freight_analyst_pub",
+    "url": "https://balticlogistics.example.org/wire/2026/notice-0043",
+    "published_at": "2026-05-06T17:14:00+00:00",
+    "metadata": {
+      "content_type": "infrastructure_bulletin",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 43
+    }
+  },
+  {
+    "source_name": "Hamburg Port Operations Public Log",
+    "platform": "agency_portal",
+    "title": "Bunker Fuel Availability Index 44",
+    "text": "Very Low Sulfur Fuel Oil (VLSFO) replenishment pricing posted at 63 USD/MT at western anchorage fueling berths.",
+    "author": "terminal_ops_public",
+    "url": "https://hamburgport.example.org/ops-log/2026/notice-0044",
+    "published_at": "2026-05-06T20:21:00+00:00",
+    "metadata": {
+      "content_type": "commercial_market",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 44
+    }
+  },
+  {
+    "source_name": "English Channel Open AIS Advisory",
+    "platform": "forum_public",
+    "title": "Customs Electronic Clearance Processing Update 45",
+    "text": "Automated import cargo manifest submission system recorded median processing throughput of 70 seconds per bill of lading.",
+    "author": "maritime_observer_01",
+    "url": "https://channelwatch.example.org/advisories/2026/notice-0045",
+    "published_at": "2026-05-06T23:28:00+00:00",
+    "metadata": {
+      "content_type": "regulatory_notice",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 45
+    }
+  },
+  {
+    "source_name": "European Rail Freight Coordination Forum",
+    "platform": "forum_public",
+    "title": "Meteorological Coastal Advisory 46",
+    "text": "Wind velocity recorded at 77 knots from northwest along coastal fairway; pilotage services operating under standard adverse weather procedures.",
+    "author": "intermodal_monitor",
+    "url": "https://railfreight-forum.example.org/discussions/2026/notice-0046",
+    "published_at": "2026-05-07T02:35:00+00:00",
+    "metadata": {
+      "content_type": "weather_advisory",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 46
+    }
+  },
+  {
+    "source_name": "Rotterdam Port Authority Public Bulletin",
+    "platform": "agency_portal",
+    "title": "Lock Chamber Dredging Schedule 47",
+    "text": "Northern lock chamber at Terneuzen scheduled for hydrographic maintenance survey commencing at 84:00 UTC.",
+    "author": "harbor_master_open",
+    "url": "https://portofrotterdam.example.org/bulletins/2026/notice-0047",
+    "published_at": "2026-05-07T05:42:00+00:00",
+    "metadata": {
+      "content_type": "maintenance_log",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 47
+    }
+  },
+  {
+    "source_name": "North Sea Maritime Safety Service",
+    "platform": "rss_public",
+    "title": "Automated Crane Diagnostics Summary 48",
+    "text": "Automated stacking crane system batch 48 completed preventive telemetry diagnostic with 91 units available for container handling.",
+    "author": "nav_safety_desk",
+    "url": "https://northseanav.example.org/safety-notices/2026/notice-0048",
+    "published_at": "2026-05-07T08:49:00+00:00",
+    "metadata": {
+      "content_type": "equipment_status",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 48
+    }
+  },
+  {
+    "source_name": "Baltic Logistics Open Wire",
+    "platform": "news_wire",
+    "title": "Tide and Hydrographic Soundings Log 49",
+    "text": "High water level measured at +13 cm above mean sea level during spring tide cycle across outer sea channel.",
+    "author": "freight_analyst_pub",
+    "url": "https://balticlogistics.example.org/wire/2026/notice-0049",
+    "published_at": "2026-05-07T11:56:00+00:00",
+    "metadata": {
+      "content_type": "hydrographic_data",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 49
+    }
+  },
+  {
+    "source_name": "Hamburg Port Operations Public Log",
+    "platform": "agency_portal",
+    "title": "Inland Barge Traffic Coordination Advisory 50",
+    "text": "Rhine river water gauge at Kaub recorded 20 cm depth; recommended draft loading guidelines issued for inland freight convoys.",
+    "author": "terminal_ops_public",
+    "url": "https://hamburgport.example.org/ops-log/2026/notice-0050",
+    "published_at": "2026-05-07T15:03:00+00:00",
+    "metadata": {
+      "content_type": "traffic_coordination",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 50
+    }
+  },
+  {
+    "source_name": "Rotterdam Port Authority Public Bulletin",
+    "platform": "agency_portal",
+    "title": "Berth Waiting Times Report - Sector 51",
+    "text": "Container vessel queue at Maasvlakte terminal sector 51 reached 27 hours awaiting tug assistance during scheduled channel soundings.",
+    "author": "harbor_master_open",
+    "url": "https://portofrotterdam.example.org/bulletins/2026/notice-0051",
+    "published_at": "2026-05-07T17:00:00+00:00",
+    "metadata": {
+      "content_type": "operational_notice",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 51
+    }
+  },
+  {
+    "source_name": "North Sea Maritime Safety Service",
+    "platform": "rss_public",
+    "title": "Navigational Hazard Warning #52",
+    "text": "Temporary navigation aid outage reported at buoy 52 north of light vessel following standard maintenance inspection.",
+    "author": "nav_safety_desk",
+    "url": "https://northseanav.example.org/safety-notices/2026/notice-0052",
+    "published_at": "2026-05-07T20:07:00+00:00",
+    "metadata": {
+      "content_type": "safety_warning",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 52
+    }
+  },
+  {
+    "source_name": "Baltic Logistics Open Wire",
+    "platform": "news_wire",
+    "title": "Intermodal Rail Capacity Bulletin 53",
+    "text": "Rotterdam-Ruhr rail freight corridor operating at 41% nominal capacity due to planned weekend track replacement.",
+    "author": "freight_analyst_pub",
+    "url": "https://balticlogistics.example.org/wire/2026/notice-0053",
+    "published_at": "2026-05-07T23:14:00+00:00",
+    "metadata": {
+      "content_type": "infrastructure_bulletin",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 53
+    }
+  },
+  {
+    "source_name": "Hamburg Port Operations Public Log",
+    "platform": "agency_portal",
+    "title": "Bunker Fuel Availability Index 54",
+    "text": "Very Low Sulfur Fuel Oil (VLSFO) replenishment pricing posted at 48 USD/MT at western anchorage fueling berths.",
+    "author": "terminal_ops_public",
+    "url": "https://hamburgport.example.org/ops-log/2026/notice-0054",
+    "published_at": "2026-05-08T02:21:00+00:00",
+    "metadata": {
+      "content_type": "commercial_market",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 54
+    }
+  },
+  {
+    "source_name": "English Channel Open AIS Advisory",
+    "platform": "forum_public",
+    "title": "Customs Electronic Clearance Processing Update 55",
+    "text": "Automated import cargo manifest submission system recorded median processing throughput of 55 seconds per bill of lading.",
+    "author": "maritime_observer_01",
+    "url": "https://channelwatch.example.org/advisories/2026/notice-0055",
+    "published_at": "2026-05-08T05:28:00+00:00",
+    "metadata": {
+      "content_type": "regulatory_notice",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 55
+    }
+  },
+  {
+    "source_name": "European Rail Freight Coordination Forum",
+    "platform": "forum_public",
+    "title": "Meteorological Coastal Advisory 56",
+    "text": "Wind velocity recorded at 62 knots from northwest along coastal fairway; pilotage services operating under standard adverse weather procedures.",
+    "author": "intermodal_monitor",
+    "url": "https://railfreight-forum.example.org/discussions/2026/notice-0056",
+    "published_at": "2026-05-08T08:35:00+00:00",
+    "metadata": {
+      "content_type": "weather_advisory",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 56
+    }
+  },
+  {
+    "source_name": "Rotterdam Port Authority Public Bulletin",
+    "platform": "agency_portal",
+    "title": "Lock Chamber Dredging Schedule 57",
+    "text": "Northern lock chamber at Terneuzen scheduled for hydrographic maintenance survey commencing at 69:00 UTC.",
+    "author": "harbor_master_open",
+    "url": "https://portofrotterdam.example.org/bulletins/2026/notice-0057",
+    "published_at": "2026-05-08T11:42:00+00:00",
+    "metadata": {
+      "content_type": "maintenance_log",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 57
+    }
+  },
+  {
+    "source_name": "North Sea Maritime Safety Service",
+    "platform": "rss_public",
+    "title": "Automated Crane Diagnostics Summary 58",
+    "text": "Automated stacking crane system batch 58 completed preventive telemetry diagnostic with 76 units available for container handling.",
+    "author": "nav_safety_desk",
+    "url": "https://northseanav.example.org/safety-notices/2026/notice-0058",
+    "published_at": "2026-05-08T14:49:00+00:00",
+    "metadata": {
+      "content_type": "equipment_status",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 58
+    }
+  },
+  {
+    "source_name": "Baltic Logistics Open Wire",
+    "platform": "news_wire",
+    "title": "Tide and Hydrographic Soundings Log 59",
+    "text": "High water level measured at +83 cm above mean sea level during spring tide cycle across outer sea channel.",
+    "author": "freight_analyst_pub",
+    "url": "https://balticlogistics.example.org/wire/2026/notice-0059",
+    "published_at": "2026-05-08T17:56:00+00:00",
+    "metadata": {
+      "content_type": "hydrographic_data",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 59
+    }
+  },
+  {
+    "source_name": "Hamburg Port Operations Public Log",
+    "platform": "agency_portal",
+    "title": "Inland Barge Traffic Coordination Advisory 60",
+    "text": "Rhine river water gauge at Kaub recorded 90 cm depth; recommended draft loading guidelines issued for inland freight convoys.",
+    "author": "terminal_ops_public",
+    "url": "https://hamburgport.example.org/ops-log/2026/notice-0060",
+    "published_at": "2026-05-08T21:03:00+00:00",
+    "metadata": {
+      "content_type": "traffic_coordination",
+      "experiment": "experiment_1_public_ingestion",
+      "provenance_class": "synthetic_public_osint",
+      "source_scope": "PUBLIC SOURCE",
+      "record_index": 60
+    }
+  }
+]

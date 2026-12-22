@@ -1,0 +1,6515 @@
+{
+  "spec_version": "analytical-validation-beta-v2.0",
+  "thresholds_declared_at": "2026-10-10 (before first held-out execution)",
+  "generated_at_utc": "2026-10-10T17:57:18.973717+00:00",
+  "disclaimer": "Synthetic-benchmark results. They characterise detector behaviour on generated data with known ground truth and are NOT estimates of real-world operational performance.",
+  "database_isolation": "fresh sqlite:///:memory: engine per synthetic world; no persistent database is opened",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.4.3",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.9.1",
+    "networkx": "3.6.1",
+    "scipy": "1.17.1"
+  },
+  "splits": {
+    "development": {
+      "master_seed": 20261010,
+      "purpose": "Harness development and output inspection only. Never used for pass/fail.",
+      "suite_seeds": {
+        "coordination": 20261010001,
+        "syndication": 20261010002,
+        "scoping": 20261010003,
+        "citations": 20261010004,
+        "temporal": 20261010005,
+        "lifecycle": 20261010006,
+        "themes": 20261010007,
+        "network": 20261010008,
+        "propagation": 20261010009,
+        "robustness": 20261010010
+      },
+      "generator_parameters": {
+        "coordination": {
+          "n_worlds": 12,
+          "p_world_has_positive": 0.75,
+          "background_accounts": [
+            30,
+            50
+          ],
+          "background_posts_per_account": [
+            1,
+            3
+          ],
+          "world_span_hours": [
+            24,
+            36
+          ],
+          "group_size": [
+            4,
+            9
+          ],
+          "posts_per_member": [
+            1,
+            3
+          ],
+          "tight_jitter_s": [
+            5,
+            120
+          ],
+          "loose_jitter_s": [
+            400,
+            1500
+          ],
+          "light_edit_rate": [
+            0.03,
+            0.1
+          ],
+          "heavy_edit_rate": [
+            0.25,
+            0.4
+          ],
+          "p_share_campaign_url": 0.7,
+          "wire_outlets": [
+            3,
+            6
+          ],
+          "wire_stagger_min": [
+            2,
+            240
+          ],
+          "burst_accounts": [
+            8,
+            15
+          ],
+          "burst_window_s": [
+            300,
+            1200
+          ],
+          "quote_accounts": [
+            4,
+            8
+          ],
+          "quote_commentary_words": [
+            6,
+            12
+          ]
+        },
+        "syndication": {
+          "n_worlds": 4,
+          "stories": [
+            15,
+            25
+          ],
+          "wire_copies": [
+            2,
+            5
+          ],
+          "format_variant_prob": 0.4,
+          "near_dup_prob": 0.4,
+          "near_dup_edit_rate": [
+            0.03,
+            0.12
+          ],
+          "replay_prob": 0.2,
+          "independent_same_topic": [
+            5,
+            10
+          ]
+        },
+        "scoping": {
+          "n_worlds": 3,
+          "docs_per_investigation": [
+            15,
+            30
+          ],
+          "collision_docs": [
+            4,
+            8
+          ],
+          "shared_docs": [
+            2,
+            4
+          ],
+          "synthetic_docs": [
+            2,
+            5
+          ]
+        },
+        "citations": {
+          "n_worlds": 3,
+          "evidence_per_investigation": [
+            8,
+            15
+          ],
+          "syntheses": [
+            15,
+            25
+          ]
+        },
+        "temporal": {
+          "n_cases": 30,
+          "window_hours": [
+            24,
+            96
+          ],
+          "max_count": 12,
+          "p_missing_ts": 0.1,
+          "p_boundary_docs": 0.3
+        },
+        "lifecycle": {
+          "n_cases": 20,
+          "days": [
+            12,
+            25
+          ],
+          "peak_volume": [
+            12,
+            40
+          ]
+        },
+        "themes": {
+          "n_worlds": 6,
+          "families": [
+            "chip",
+            "port",
+            "virus"
+          ],
+          "families_per_world": 2,
+          "docs_per_narrative": [
+            8,
+            20
+          ],
+          "domain_word_fraction": [
+            0.45,
+            0.7
+          ]
+        },
+        "network": {
+          "n_graphs": 6,
+          "components": [
+            3,
+            5
+          ],
+          "component_size": [
+            4,
+            10
+          ],
+          "intra_edge_prob": [
+            0.35,
+            0.6
+          ],
+          "isolates": [
+            0,
+            3
+          ],
+          "max_mentions": 3
+        },
+        "propagation": {
+          "n_cascades": 30,
+          "platforms": [
+            2,
+            5
+          ],
+          "lag_hours": [
+            0.5,
+            24.0
+          ],
+          "p_origin_missed": 0.2,
+          "posts_per_platform": [
+            1,
+            6
+          ]
+        }
+      }
+    },
+    "heldout": {
+      "master_seed": 7340021,
+      "purpose": "Single-pass evaluation with declared thresholds. Not inspected for tuning.",
+      "suite_seeds": {
+        "coordination": 7340021001,
+        "syndication": 7340021002,
+        "scoping": 7340021003,
+        "citations": 7340021004,
+        "temporal": 7340021005,
+        "lifecycle": 7340021006,
+        "themes": 7340021007,
+        "network": 7340021008,
+        "propagation": 7340021009,
+        "robustness": 7340021010
+      },
+      "generator_parameters": {
+        "coordination": {
+          "n_worlds": 40,
+          "p_world_has_positive": 0.7,
+          "background_accounts": [
+            40,
+            80
+          ],
+          "background_posts_per_account": [
+            1,
+            4
+          ],
+          "world_span_hours": [
+            30,
+            48
+          ],
+          "group_size": [
+            3,
+            12
+          ],
+          "posts_per_member": [
+            1,
+            4
+          ],
+          "tight_jitter_s": [
+            1,
+            200
+          ],
+          "loose_jitter_s": [
+            350,
+            3600
+          ],
+          "light_edit_rate": [
+            0.05,
+            0.15
+          ],
+          "heavy_edit_rate": [
+            0.2,
+            0.45
+          ],
+          "p_share_campaign_url": 0.5,
+          "wire_outlets": [
+            3,
+            8
+          ],
+          "wire_stagger_min": [
+            1,
+            480
+          ],
+          "burst_accounts": [
+            10,
+            25
+          ],
+          "burst_window_s": [
+            180,
+            900
+          ],
+          "quote_accounts": [
+            5,
+            12
+          ],
+          "quote_commentary_words": [
+            4,
+            10
+          ]
+        },
+        "syndication": {
+          "n_worlds": 15,
+          "stories": [
+            20,
+            35
+          ],
+          "wire_copies": [
+            2,
+            7
+          ],
+          "format_variant_prob": 0.5,
+          "near_dup_prob": 0.5,
+          "near_dup_edit_rate": [
+            0.05,
+            0.18
+          ],
+          "replay_prob": 0.25,
+          "independent_same_topic": [
+            6,
+            14
+          ]
+        },
+        "scoping": {
+          "n_worlds": 10,
+          "docs_per_investigation": [
+            20,
+            45
+          ],
+          "collision_docs": [
+            5,
+            12
+          ],
+          "shared_docs": [
+            2,
+            6
+          ],
+          "synthetic_docs": [
+            3,
+            8
+          ]
+        },
+        "citations": {
+          "n_worlds": 10,
+          "evidence_per_investigation": [
+            10,
+            25
+          ],
+          "syntheses": [
+            25,
+            40
+          ]
+        },
+        "temporal": {
+          "n_cases": 120,
+          "window_hours": [
+            12,
+            168
+          ],
+          "max_count": 20,
+          "p_missing_ts": 0.15,
+          "p_boundary_docs": 0.4
+        },
+        "lifecycle": {
+          "n_cases": 80,
+          "days": [
+            10,
+            40
+          ],
+          "peak_volume": [
+            10,
+            80
+          ]
+        },
+        "themes": {
+          "n_worlds": 20,
+          "families": [
+            "bank",
+            "strike",
+            "crane",
+            "chip"
+          ],
+          "families_per_world": 2,
+          "docs_per_narrative": [
+            6,
+            30
+          ],
+          "domain_word_fraction": [
+            0.3,
+            0.65
+          ]
+        },
+        "network": {
+          "n_graphs": 25,
+          "components": [
+            2,
+            7
+          ],
+          "component_size": [
+            3,
+            15
+          ],
+          "intra_edge_prob": [
+            0.25,
+            0.7
+          ],
+          "isolates": [
+            0,
+            5
+          ],
+          "max_mentions": 4
+        },
+        "propagation": {
+          "n_cascades": 150,
+          "platforms": [
+            2,
+            6
+          ],
+          "lag_hours": [
+            0.1,
+            48.0
+          ],
+          "p_origin_missed": 0.25,
+          "posts_per_platform": [
+            1,
+            8
+          ]
+        }
+      }
+    }
+  },
+  "results": {
+    "development": {
+      "citations": {
+        "confusion_matrix": {
+          "fn_accepted_or_missed_invalid": 0,
+          "fp_rejected_valid": 0,
+          "positive_class": "citation that must be rejected",
+          "tn_accepted_valid": 39,
+          "tp_rejected_invalid": 144
+        },
+        "definitions": {
+          "lookalikes": "non-canonical strings such as 'evid-123456', 'EVID 123456', 'EVID-12345', non-ASCII dash; not extracted by CITATION_REGEX so never sanitized (report-only)",
+          "policy (from validate_citations docstring)": "valid iff in authorized_tokens AND present in Evidence registry AND not attached to a different investigation (unassigned catalog evidence allowed)"
+        },
+        "detector": "app.evidence.citations.validate_citations(authorized_tokens=..., investigation_id=3) + sanitize_citations",
+        "examples": {
+          "mislabelled_citations": []
+        },
+        "headline": {
+          "citations.invalid_rejection_recall": {
+            "ci95": [
+              0.974,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 144,
+            "numerator": 144,
+            "value": 1.0
+          },
+          "citations.sanitization_correct_rate": {
+            "ci95": [
+              0.9379,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 58,
+            "numerator": 58,
+            "value": 1.0
+          },
+          "citations.valid_acceptance_rate": {
+            "ci95": [
+              0.9103,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 39,
+            "numerator": 39,
+            "value": 1.0
+          }
+        },
+        "lookalike_tokens_surviving_sanitization": {
+          "ci95": [
+            0.8157,
+            1.0
+          ],
+          "ci_method": "wilson",
+          "denominator": 17,
+          "numerator": 17,
+          "value": 1.0
+        },
+        "per_type_correct": {
+          "cross_case_authorized": {
+            "ci95": [
+              0.8865,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 30,
+            "numerator": 30,
+            "value": 1.0
+          },
+          "cross_case_unauthorized": {
+            "ci95": [
+              0.9036,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 36,
+            "numerator": 36,
+            "value": 1.0
+          },
+          "fabricated_authorized": {
+            "ci95": [
+              0.7719,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 13,
+            "numerator": 13,
+            "value": 1.0
+          },
+          "fabricated_unauthorized": {
+            "ci95": [
+              0.8569,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 23,
+            "numerator": 23,
+            "value": 1.0
+          },
+          "unassigned_authorized": {
+            "ci95": [
+              0.8241,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 18,
+            "numerator": 18,
+            "value": 1.0
+          },
+          "unassigned_unauthorized": {
+            "ci95": [
+              0.8389,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 20,
+            "numerator": 20,
+            "value": 1.0
+          },
+          "unauthorized_same_case": {
+            "ci95": [
+              0.8513,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 22,
+            "numerator": 22,
+            "value": 1.0
+          },
+          "valid_authorized": {
+            "ci95": [
+              0.8454,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 21,
+            "numerator": 21,
+            "value": 1.0
+          }
+        },
+        "precision_of_rejections": {
+          "ci95": [
+            0.974,
+            1.0
+          ],
+          "ci_method": "wilson",
+          "denominator": 144,
+          "numerator": 144,
+          "value": 1.0
+        },
+        "rejection_reason_label_accuracy": {
+          "ci95": [
+            0.974,
+            1.0
+          ],
+          "ci_method": "wilson",
+          "denominator": 144,
+          "numerator": 144,
+          "value": 1.0
+        },
+        "suite": "citations",
+        "units": {
+          "citations": 183,
+          "syntheses": 58,
+          "worlds": 3
+        }
+      },
+      "coordination": {
+        "account_confusion": {
+          "fn": 38,
+          "fp": 30,
+          "tn": 616,
+          "tp": 64
+        },
+        "definitions": {
+          "account level": "unit = account in a world; positive = member of a generated coordinated group; predicted positive = in participating_accounts",
+          "group level": "group flagged if >= 50% of members are in participating_accounts",
+          "world alarm": "overall_status in ['Coordination indicators detected', 'Potential coordination pattern']"
+        },
+        "detector": "app.network.coordination.detect_coordination_patterns (defaults: 300 s window, Jaccard >= 0.80)",
+        "examples": {
+          "false_negative_groups": [
+            {
+              "first_posts": [
+                {
+                  "author": "acct00_8398",
+                  "t": "2026-09-01T06:50:47.796438+00:00",
+                  "text": "screening city second symptoms region claims several clinic treatment new region screening major vaccine vacci"
+                },
+                {
+                  "author": "acct00_4804",
+                  "t": "2026-09-01T06:51:20.817594+00:00",
+                  "text": "vaccine second comment symptoms region sources claims across morning infection treatment minor treatment scree"
+                },
+                {
+                  "author": "acct00_3994",
+                  "t": "2026-09-01T06:51:35.554792+00:00",
+                  "text": "screening vaccine second comment source claims latest clinic treatment new treatment screening source vaccine "
+                }
+              ],
+              "group": "W00-G3-heavy_edit",
+              "kind": "heavy_edit",
+              "members_flagged": "0/7",
+              "params": {
+                "bursts": 2,
+                "edit_rate": 0.2837,
+                "max_jitter_s": 102.0,
+                "mean_jaccard_to_template": 0.536
+              },
+              "world": "W00"
+            },
+            {
+              "first_posts": [
+                {
+                  "author": "acct05_8900",
+                  "t": "2026-09-16T06:19:18.636352+00:00",
+                  "text": "after country convoy crane details shipment second vessel new evening statement harbor people container commen"
+                },
+                {
+                  "author": "acct05_2838",
+                  "t": "2026-09-16T06:19:20.668781+00:00",
+                  "text": "evening crane details shipment early shipment new many harbor amid sources container comment source claims ves"
+                },
+                {
+                  "author": "acct05_2350",
+                  "t": "2026-09-16T06:19:25.821674+00:00",
+                  "text": "after before crane details shipment early shipment source second response harbor freight container comment bef"
+                }
+              ],
+              "group": "W05-G1-heavy_edit",
+              "kind": "heavy_edit",
+              "members_flagged": "0/9",
+              "params": {
+                "bursts": 1,
+                "edit_rate": 0.2787,
+                "max_jitter_s": 32.4,
+                "mean_jaccard_to_template": 0.542
+              },
+              "world": "W05"
+            },
+            {
+              "first_posts": [
+                {
+                  "author": "acct07_7592",
+                  "t": "2026-09-22T13:03:56.385155+00:00",
+                  "text": "vaccine across country concerns response major new screening hospital ward symptoms dosage during new week man"
+                },
+                {
+                  "author": "acct07_7049",
+                  "t": "2026-09-22T13:04:01.934794+00:00",
+                  "text": "vaccine outbreak today dosage screening people hospital ward symptoms across vaccine concerns many officials p"
+                },
+                {
+                  "author": "acct07_6058",
+                  "t": "2026-09-22T13:04:03.757106+00:00",
+                  "text": "vaccine plans symptoms plans infection amid new sources hospital ward across country many new officials vaccin"
+                }
+              ],
+              "group": "W07-G1-heavy_edit",
+              "kind": "heavy_edit",
+              "members_flagged": "0/5",
+              "params": {
+                "bursts": 2,
+                "edit_rate": 0.2523,
+                "max_jitter_s": 53.8,
+                "mean_jaccard_to_template": 0.572
+              },
+              "world": "W07"
+            },
+            {
+              "first_posts": [
+                {
+                  "author": "acct08_4328",
+                  "t": "2026-09-25T01:42:49.218155+00:00",
+                  "text": "server officials morning botnet breach patch credential later morning response amid first during morning explo"
+                },
+                {
+                  "author": "acct08_9098",
+                  "t": "2026-09-25T01:43:09.787022+00:00",
+                  "text": "server firewall evening statement botnet exploit botnet credential week latest claims during group exploit #cr"
+                },
+                {
+                  "author": "acct08_9071",
+                  "t": "2026-09-25T01:43:11.365723+00:00",
+                  "text": "public morning sources after regional later patch malware botnet week intrusion minor after malware during exp"
+                }
+              ],
+              "group": "W08-G1-heavy_edit",
+              "kind": "heavy_edit",
+              "members_flagged": "0/4",
+              "params": {
+                "bursts": 2,
+                "edit_rate": 0.3759,
+                "max_jitter_s": 102.3,
+                "mean_jaccard_to_template": 0.425
+              },
+              "world": "W08"
+            },
+            {
+              "first_posts": [
+                {
+                  "author": "acct09_3295",
+                  "t": "2026-09-28T20:44:15.112506+00:00",
+                  "text": "pipeline transformer grid turbine country third week later turbine substation people third statement substatio"
+                },
+                {
+                  "author": "acct09_0037",
+                  "t": "2026-09-28T20:44:21.825423+00:00",
+                  "text": "pipeline transformer refinery outage while turbine country outage week regional evening utility later substati"
+                },
+                {
+                  "author": "acct09_2091",
+                  "t": "2026-09-28T20:44:25.457027+00:00",
+                  "text": "second transformer group pipeline turbine country outage utility substation according later substation across "
+                }
+              ],
+              "group": "W09-G1-heavy_edit",
+              "kind": "heavy_edit",
+              "members_flagged": "0/4",
+              "params": {
+                "bursts": 2,
+                "edit_rate": 0.3479,
+                "max_jitter_s": 15.5,
+                "mean_jaccard_to_template": 0.496
+              },
+              "world": "W09"
+            }
+          ],
+          "false_positive_groups": [
+            {
+              "first_posts": [
+                {
+                  "author": "summitnews_w00",
+                  "t": "2026-09-01T15:18:22.529743+00:00",
+                  "text": "WIRE: pharmacy hospital infection new clinic clinic screening evening screening screening outbreak outbreak lo"
+                },
+                {
+                  "author": "metroledger_w00",
+                  "t": "2026-09-01T17:03:03.704032+00:00",
+                  "text": "WIRE: pharmacy hospital infection new clinic clinic screening evening screening screening outbreak outbreak lo"
+                },
+                {
+                  "author": "capitalbulletin_w00",
+                  "t": "2026-09-01T17:35:32.891335+00:00",
+                  "text": "WIRE: pharmacy hospital infection new clinic clinic screening evening screening screening outbreak outbreak lo"
+                }
+              ],
+              "group": "W00-N4-wire_syndication",
+              "kind": "wire_syndication",
+              "members_flagged": "3/3",
+              "world": "W00"
+            },
+            {
+              "first_posts": [
+                {
+                  "author": "bayobserver_w03",
+                  "t": "2026-09-10T18:17:38.094508+00:00",
+                  "text": "WIRE: screening clinic early later statement hospital screening screening source treatment minor major public "
+                },
+                {
+                  "author": "metroledger_w03",
+                  "t": "2026-09-10T18:48:38.115881+00:00",
+                  "text": "WIRE: screening clinic early later statement hospital screening screening source treatment minor major public "
+                },
+                {
+                  "author": "harborwire_w03",
+                  "t": "2026-09-10T19:53:04.725016+00:00",
+                  "text": "WIRE: screening clinic early later statement hospital screening screening source treatment minor major public "
+                }
+              ],
+              "group": "W03-N1-wire_syndication",
+              "kind": "wire_syndication",
+              "members_flagged": "4/4",
+              "world": "W03"
+            },
+            {
+              "first_posts": [
+                {
+                  "author": "harborwire_w04",
+                  "t": "2026-09-13T11:53:58.713687+00:00",
+                  "text": "WIRE: latest symptoms clinic reports ward vaccine treatment ward dosage across several local treatment clinic "
+                },
+                {
+                  "author": "northgazette_w04",
+                  "t": "2026-09-13T12:07:39.982792+00:00",
+                  "text": "WIRE: latest symptoms clinic reports ward vaccine treatment ward dosage across several local treatment clinic "
+                },
+                {
+                  "author": "plainsherald_w04",
+                  "t": "2026-09-13T12:54:53.721146+00:00",
+                  "text": "WIRE: latest symptoms clinic reports ward vaccine treatment ward dosage across several local treatment clinic "
+                }
+              ],
+              "group": "W04-N1-wire_syndication",
+              "kind": "wire_syndication",
+              "members_flagged": "5/5",
+              "world": "W04"
+            },
+            {
+              "first_posts": [
+                {
+                  "author": "harborwire_w06",
+                  "t": "2026-09-19T01:21:02.286582+00:00",
+                  "text": "WIRE: country response early refinery outage after blackout pipeline week minor plans minor voltage comment tu"
+                },
+                {
+                  "author": "northgazette_w06",
+                  "t": "2026-09-19T02:52:45.365279+00:00",
+                  "text": "WIRE: country response early refinery outage after blackout pipeline week minor plans minor voltage comment tu"
+                },
+                {
+                  "author": "coastalpost_w06",
+                  "t": "2026-09-19T03:20:36.701586+00:00",
+                  "text": "WIRE: country response early refinery outage after blackout pipeline week minor plans minor voltage comment tu"
+                }
+              ],
+              "group": "W06-N2-wire_syndication",
+              "kind": "wire_syndication",
+              "members_flagged": "3/3",
+              "world": "W06"
+            },
+            {
+              "first_posts": [
+                {
+                  "author": "capitalbulletin_w08",
+                  "t": "2026-09-25T10:54:36.874325+00:00",
+                  "text": "WIRE: ransomware evening server group botnet region new after phishing patch week exploit firewall after patch"
+                },
+                {
+                  "author": "bayobserver_w08",
+                  "t": "2026-09-25T11:11:10.309056+00:00",
+                  "text": "WIRE: ransomware evening server group botnet region new after phishing patch week exploit firewall after patch"
+                },
+                {
+                  "author": "summitnews_w08",
+                  "t": "2026-09-25T12:04:28.907601+00:00",
+                  "text": "WIRE: ransomware evening server group botnet region new after phishing patch week exploit firewall after patch"
+                }
+              ],
+              "group": "W08-N2-wire_syndication",
+              "kind": "wire_syndication",
+              "members_flagged": "6/6",
+              "world": "W08"
+            }
+          ]
+        },
+        "false_positive_accounts_by_role": {
+          "background": {
+            "flagged": 0,
+            "of": 516
+          },
+          "organic_burst": {
+            "flagged": 0,
+            "of": 78
+          },
+          "organic_quote": {
+            "flagged": 0,
+            "of": 22
+          },
+          "wire_syndication": {
+            "flagged": 30,
+            "of": 30
+          }
+        },
+        "group_recall_tight_exact": {
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "ci_method": "wilson",
+          "denominator": 4,
+          "numerator": 4,
+          "value": 1.0
+        },
+        "headline": {
+          "coordination.account.f1": {
+            "ci95": [
+              0.4277,
+              0.781
+            ],
+            "ci_method": "world-level cluster bootstrap (1000 resamples, percentile)",
+            "value": 0.6531
+          },
+          "coordination.account.fpr": {
+            "ci95": [
+              0.0327,
+              0.0655
+            ],
+            "ci_method": "wilson",
+            "denominator": 646,
+            "numerator": 30,
+            "value": 0.0464
+          },
+          "coordination.account.precision": {
+            "ci95": [
+              0.5811,
+              0.7664
+            ],
+            "ci_method": "wilson",
+            "denominator": 94,
+            "numerator": 64,
+            "value": 0.6809
+          },
+          "coordination.account.recall": {
+            "ci95": [
+              0.5306,
+              0.7151
+            ],
+            "ci_method": "wilson",
+            "denominator": 102,
+            "numerator": 64,
+            "value": 0.6275
+          },
+          "coordination.group.fpr.organic_burst": {
+            "ci95": [
+              0.0,
+              0.3543
+            ],
+            "ci_method": "wilson",
+            "denominator": 7,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "coordination.group.fpr.organic_quote": {
+            "ci95": [
+              0.0,
+              0.4899
+            ],
+            "ci_method": "wilson",
+            "denominator": 4,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "coordination.group.fpr.wire_syndication": {
+            "ci95": [
+              0.6457,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 7,
+            "numerator": 7,
+            "value": 1.0
+          },
+          "coordination.group.negative_control_fpr": {
+            "ci95": [
+              0.2031,
+              0.6138
+            ],
+            "ci_method": "wilson",
+            "denominator": 18,
+            "numerator": 7,
+            "value": 0.3889
+          },
+          "coordination.group.positive_recall": {
+            "ci95": [
+              0.413,
+              0.8269
+            ],
+            "ci_method": "wilson",
+            "denominator": 17,
+            "numerator": 11,
+            "value": 0.6471
+          },
+          "coordination.group.recall.heavy_edit": {
+            "ci95": [
+              0.0,
+              0.3903
+            ],
+            "ci_method": "wilson",
+            "denominator": 6,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "coordination.group.recall.light_edit": {
+            "ci95": [
+              0.4385,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 3,
+            "numerator": 3,
+            "value": 1.0
+          },
+          "coordination.group.recall.loose_jitter": {
+            "ci95": [
+              0.5101,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 4,
+            "numerator": 4,
+            "value": 1.0
+          },
+          "coordination.world.alarm_fpr": {
+            "ci95": [
+              0.4385,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 3,
+            "numerator": 3,
+            "value": 1.0
+          },
+          "coordination.world.alarm_recall": {
+            "ci95": [
+              0.7009,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 9,
+            "numerator": 9,
+            "value": 1.0
+          }
+        },
+        "suite": "coordination",
+        "units": {
+          "accounts": 748,
+          "groups": 35,
+          "worlds": 12
+        }
+      },
+      "lifecycle": {
+        "definitions": {
+          "formula fields": "total, first/latest observed (UTC), duration_days, acceleration=diff[-1]-diff[-2] of the daily series",
+          "peak day": "UTC calendar day with the maximum generated count (first occurrence on ties)",
+          "phase validity": "label agrees with the generative trajectory class (growing->Growth/Amplification, peaking->Peak, declining->Decline, emerging(<10 docs)->Emergence)",
+          "publication vs ingestion": "collection timestamps are all ~3 days after the last publication day; a detector using them would report a different peak day"
+        },
+        "detector": "app.nlp.narratives.calculate_narrative_lifecycle (daily UTC bins)",
+        "examples": {
+          "mismatches": []
+        },
+        "headline": {
+          "lifecycle.formula_fields.accuracy": {
+            "ci95": [
+              0.8389,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 20,
+            "numerator": 20,
+            "value": 1.0
+          },
+          "lifecycle.peak_day.accuracy": {
+            "ci95": [
+              0.8389,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 20,
+            "numerator": 20,
+            "value": 1.0
+          },
+          "lifecycle.peak_volume.accuracy": {
+            "ci95": [
+              0.8389,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 20,
+            "numerator": 20,
+            "value": 1.0
+          },
+          "lifecycle.phase_vs_generative.accuracy": {
+            "ci95": [
+              0.8389,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 20,
+            "numerator": 20,
+            "value": 1.0
+          }
+        },
+        "phase_confusion": {
+          "declining": {
+            "Decline": 5
+          },
+          "emerging": {
+            "Emergence": 5
+          },
+          "growing": {
+            "Growth": 5
+          },
+          "peaking": {
+            "Peak": 5
+          }
+        },
+        "suite": "lifecycle",
+        "units": {
+          "cases": 20
+        }
+      },
+      "network": {
+        "betweenness_alternatives": {
+          "unweighted": {
+            "ci95": null,
+            "denominator": 6,
+            "note": "max over graphs of max |app - reference| over nodes",
+            "value": 0.02336
+          },
+          "weight_as_distance": {
+            "ci95": null,
+            "denominator": 6,
+            "note": "max over graphs of max |app - reference| over nodes",
+            "value": 0.035539
+          }
+        },
+        "definitions": {
+          "component purity": "share of detected communities whose members all lie in one connected component",
+          "references": "networkx computed independently on the same graph: degree/closeness direct; PageRank via principal eigenvector of the Google matrix; betweenness with distance=1/weight (edge weight = interaction count, i.e. tie STRENGTH); eigenvector via eigenvector_centrality_numpy"
+        },
+        "detector": "app.network.graph_builder + centrality.calculate_centralities + communities.detect_communities",
+        "eigenvector_power_iteration_fallbacks": {
+          "ci95": [
+            0.0301,
+            0.5635
+          ],
+          "ci_method": "wilson",
+          "denominator": 6,
+          "numerator": 1,
+          "value": 0.1667
+        },
+        "eigenvector_reference_note": "networkx eigenvector_centrality_numpy raises AmbiguousSolution on disconnected graphs, so the declared reference is not computable; the supplementary rows show (a) how often power iteration fails and the app silently substitutes degree centrality and (b) how often connected nodes outside the dominant component receive ~0 eigenvector centrality",
+        "eigenvector_zero_outside_dominant_component": {
+          "ci95": [
+            0.4746,
+            0.6746
+          ],
+          "ci_method": "wilson",
+          "denominator": 90,
+          "numerator": 52,
+          "value": 0.5778
+        },
+        "examples": {
+          "eigenvector_divergence": []
+        },
+        "headline": {
+          "network.betweenness.max_abs_error_vs_strength_semantics": {
+            "ci95": null,
+            "denominator": 6,
+            "note": "max over graphs of max |app - reference| over nodes",
+            "value": 4.9e-05
+          },
+          "network.closeness.max_abs_error": {
+            "ci95": null,
+            "denominator": 6,
+            "note": "max over graphs of max |app - reference| over nodes",
+            "value": 4.9e-05
+          },
+          "network.communities.component_purity": {
+            "ci95": [
+              0.8897,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 31,
+            "numerator": 31,
+            "value": 1.0
+          },
+          "network.communities.nmi_vs_planted": {
+            "ci95": [
+              0.9528,
+              1.0
+            ],
+            "ci_method": "graph-level bootstrap of the mean",
+            "denominator": 6,
+            "unit": "mean over graphs",
+            "value": 0.9769
+          },
+          "network.degree.max_abs_error": {
+            "ci95": null,
+            "denominator": 6,
+            "note": "max over graphs of max |app - reference| over nodes",
+            "value": 4.7e-05
+          },
+          "network.eigenvector.max_abs_error_vs_numpy_reference": {
+            "ci95": null,
+            "denominator": 0,
+            "note": "max over graphs of max |app - reference| over nodes",
+            "value": null
+          },
+          "network.pagerank.max_abs_error": {
+            "ci95": null,
+            "denominator": 6,
+            "note": "max over graphs of max |app - reference| over nodes",
+            "value": 5e-05
+          }
+        },
+        "suite": "network",
+        "units": {
+          "graphs": 6
+        }
+      },
+      "propagation": {
+        "definitions": {
+          "inferred propagation": "whether the first observed platform equals the TRUE origin; degraded by collection gaps, which the platform cannot see",
+          "observed ordering": "platform order by earliest COLLECTED record with a parseable timestamp - what the detector can know"
+        },
+        "detector": "app.network.propagation.analyze_cross_platform_propagation",
+        "examples": {
+          "ordering_mismatches": []
+        },
+        "headline": {
+          "propagation.epistemic_caveat_present.rate": {
+            "ci95": [
+              0.8865,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 30,
+            "numerator": 30,
+            "value": 1.0
+          },
+          "propagation.inferred_true_origin.accuracy": {
+            "ci95": [
+              0.7032,
+              0.9469
+            ],
+            "ci_method": "wilson",
+            "denominator": 30,
+            "numerator": 26,
+            "value": 0.8667
+          },
+          "propagation.observed_first_platform.accuracy": {
+            "ci95": [
+              0.8865,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 30,
+            "numerator": 30,
+            "value": 1.0
+          },
+          "propagation.observed_lag.max_abs_error_hours": {
+            "ci95": null,
+            "denominator": 30,
+            "note": "max over cascades and platforms; outputs rounded to 0.1 h",
+            "value": 0.0496
+          },
+          "propagation.observed_sequence.accuracy": {
+            "ci95": [
+              0.8865,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 30,
+            "numerator": 30,
+            "value": 1.0
+          }
+        },
+        "inferred_true_origin_when_origin_collected": {
+          "ci95": [
+            0.8172,
+            0.9934
+          ],
+          "ci_method": "wilson",
+          "denominator": 27,
+          "numerator": 26,
+          "value": 0.963
+        },
+        "inferred_true_origin_when_origin_missed": {
+          "ci95": [
+            0.0,
+            0.5615
+          ],
+          "ci_method": "wilson",
+          "denominator": 3,
+          "numerator": 0,
+          "value": 0.0
+        },
+        "suite": "propagation",
+        "units": {
+          "cascades": 30
+        }
+      },
+      "robustness": {
+        "definitions": {
+          "graceful": "function returns without raising (output correctness for corrupted rows is not asserted)"
+        },
+        "detector": "public analytics functions x malformed-record matrix",
+        "failures": [
+          {
+            "case": "citations_text_int",
+            "error": "TypeError: expected string or bytes-like object, got 'int'",
+            "function": "validate_citations",
+            "graceful": false
+          }
+        ],
+        "headline": {
+          "robustness.graceful_rate": {
+            "ci95": [
+              0.9494,
+              0.9984
+            ],
+            "ci_method": "wilson",
+            "denominator": 108,
+            "numerator": 107,
+            "value": 0.9907
+          },
+          "robustness.timestamp_cases.graceful_rate": {
+            "ci95": [
+              0.9011,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 35,
+            "numerator": 35,
+            "value": 1.0
+          }
+        },
+        "suite": "robustness",
+        "units": {
+          "checks": 108
+        }
+      },
+      "scoping": {
+        "definitions": {
+          "note": "provenance scoping is a plumbing check (metadata parsing, LIKE prefilter, merges, synthetic filtering); relevance is the analytically meaningful property",
+          "provenance ground truth": "which investigation(s) the generator ingested the record for (collection metadata, multi-investigation merges, evidence attachment); synthetic and malformed-metadata records are out of operational scope",
+          "relevance ground truth": "generator topic label: keyword-collision records (potato/casino chips collected by the query 'chip export controls') are IRRELEVANT"
+        },
+        "detector": "app.investigations.scoping.get_investigation_documents / get_operational_catalog_documents via real ingestion (app.ingestion.reconciler)",
+        "examples": {
+          "provenance_errors": [],
+          "scoped_but_irrelevant": [
+            {
+              "kind": "a_collision",
+              "text": "poker export gaming gaming chip seasoning people export casino casino export potato according contro",
+              "world": "W00"
+            },
+            {
+              "kind": "a_collision",
+              "text": "update city chip chip export potato plans tariff chip export statement tariff later noted today resp",
+              "world": "W00"
+            },
+            {
+              "kind": "a_collision",
+              "text": "report seasoning tariff details poker snack many minor claims export chip public country major potat",
+              "world": "W00"
+            },
+            {
+              "kind": "a_collision",
+              "text": "gaming tariff tariff casino new snack potato people reports poker export poker poker chip chip seaso",
+              "world": "W00"
+            },
+            {
+              "kind": "a_collision",
+              "text": "during public export chip casino gaming potato regional chip controls chip casino week chip export g",
+              "world": "W00"
+            }
+          ]
+        },
+        "headline": {
+          "scoping.cross_investigation_leaks": {
+            "ci95": null,
+            "denominator": null,
+            "note": "count of documents leaking B->A plus A->B (ids chosen so B's id textually contains A's)",
+            "value": 0
+          },
+          "scoping.provenance.precision": {
+            "ci95": [
+              0.964,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 103,
+            "numerator": 103,
+            "value": 1.0
+          },
+          "scoping.provenance.recall": {
+            "ci95": [
+              0.964,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 103,
+            "numerator": 103,
+            "value": 1.0
+          },
+          "scoping.relevance.precision": {
+            "ci95": [
+              0.7083,
+              0.8626
+            ],
+            "ci_method": "wilson",
+            "denominator": 103,
+            "numerator": 82,
+            "value": 0.7961
+          },
+          "scoping.synthetic_leaks": {
+            "ci95": null,
+            "denominator": null,
+            "note": "synthetic docs in operational scopes or operational catalog",
+            "value": 0
+          }
+        },
+        "investigation_B_precision": {
+          "ci95": [
+            0.9507,
+            1.0
+          ],
+          "ci_method": "wilson",
+          "denominator": 74,
+          "numerator": 74,
+          "value": 1.0
+        },
+        "investigation_B_recall": {
+          "ci95": [
+            0.9507,
+            1.0
+          ],
+          "ci_method": "wilson",
+          "denominator": 74,
+          "numerator": 74,
+          "value": 1.0
+        },
+        "suite": "scoping",
+        "synthetic_investigation_exact_scope": {
+          "ci95": [
+            0.4385,
+            1.0
+          ],
+          "ci_method": "wilson",
+          "denominator": 3,
+          "numerator": 3,
+          "value": 1.0
+        },
+        "units": {
+          "documents_scoped_A": 103,
+          "worlds": 3
+        }
+      },
+      "syndication": {
+        "appearance_preservation": {
+          "ci95": [
+            0.9907,
+            1.0
+          ],
+          "ci_method": "wilson",
+          "denominator": 411,
+          "numerator": 411,
+          "value": 1.0
+        },
+        "definitions": {
+          "cluster pairwise": "pair positive iff both appearances derive from the same generated story",
+          "exact copy recall": "byte-identical pairs mapped to the same Document / byte-identical pairs",
+          "format variant recall": "same-story pairs differing only by case/whitespace/punctuation/HTML mapped to the same Document / such pairs",
+          "ingest pairwise precision": "pairs mapped to the same Document whose raw texts are byte-identical / pairs mapped to the same Document"
+        },
+        "detector": "app.ingestion.reconciler.ingest_or_reconcile_record (raw SHA-256 dedup) + app.nlp.syndication.analyze_cross_source_syndication (defaults)",
+        "examples": {
+          "category_errors": [
+            {
+              "expected": "NEAR_DUPLICATE_SYNDICATION",
+              "predicted": "EXACT_CROSS_SOURCE_SYNDICATION",
+              "story": "W00-S013",
+              "variants": [
+                "near",
+                "exact",
+                "exact",
+                "original"
+              ],
+              "world": "W00"
+            },
+            {
+              "expected": "NEAR_DUPLICATE_SYNDICATION",
+              "predicted": "EXACT_CROSS_SOURCE_SYNDICATION",
+              "story": "W00-S004",
+              "variants": [
+                "exact",
+                "replay",
+                "near",
+                "original",
+                "format"
+              ],
+              "world": "W00"
+            },
+            {
+              "expected": "NEAR_DUPLICATE_SYNDICATION",
+              "predicted": "EXACT_CROSS_SOURCE_SYNDICATION",
+              "story": "W00-S009",
+              "variants": [
+                "format",
+                "original",
+                "replay",
+                "format",
+                "format",
+                "exact",
+                "near"
+              ],
+              "world": "W00"
+            },
+            {
+              "expected": "NEAR_DUPLICATE_SYNDICATION",
+              "predicted": "EXACT_CROSS_SOURCE_SYNDICATION",
+              "story": "W01-S005",
+              "variants": [
+                "format",
+                "near",
+                "original",
+                "replay",
+                "near"
+              ],
+              "world": "W01"
+            },
+            {
+              "expected": "NEAR_DUPLICATE_SYNDICATION",
+              "predicted": "EXACT_CROSS_SOURCE_SYNDICATION",
+              "story": "W01-S011",
+              "variants": [
+                "exact",
+                "original",
+                "near"
+              ],
+              "world": "W01"
+            }
+          ],
+          "split_copies": [
+            {
+              "copy": "pipeline substation second source substation before substation morning second details grid",
+              "jaccard_to_original": 0.778,
+              "original": "pipeline substation reactor major substation substation substation morning second details ",
+              "story": "W00-S014",
+              "variant": "near",
+              "world": "W00"
+            },
+            {
+              "copy": "third fuel across turbine latest concerns according voltage substation grid pipeline count",
+              "jaccard_to_original": 0.682,
+              "original": "third fuel across turbine plans latest according voltage substation pipeline later country",
+              "story": "W00-S013",
+              "variant": "near",
+              "world": "W00"
+            },
+            {
+              "copy": "during voltage across comment transformer grid second pipeline early latest people details",
+              "jaccard_to_original": 0.636,
+              "original": "during voltage after comment transformer grid second pipeline early pipeline blackout pipe",
+              "story": "W00-S004",
+              "variant": "near",
+              "world": "W00"
+            },
+            {
+              "copy": "several blackout noted public outage voltage second plans latest region blackout minor pip",
+              "jaccard_to_original": 0.769,
+              "original": "several blackout noted substation outage voltage second plans latest region blackout sourc",
+              "story": "W00-S006",
+              "variant": "near",
+              "world": "W00"
+            },
+            {
+              "copy": "reactor transformer claims reactor city utility refinery fuel refinery reactor noted claim",
+              "jaccard_to_original": 0.714,
+              "original": "reactor transformer new reactor city utility refinery fuel refinery reactor noted claims b",
+              "story": "W00-S015",
+              "variant": "near",
+              "world": "W00"
+            }
+          ],
+          "wrongly_merged_clusters": []
+        },
+        "headline": {
+          "syndication.category.accuracy": {
+            "ci95": [
+              0.7748,
+              0.9076
+            ],
+            "ci_method": "wilson",
+            "denominator": 109,
+            "numerator": 93,
+            "value": 0.8532
+          },
+          "syndication.cluster.pairwise_f1": {
+            "ci95": [
+              0.8802,
+              0.8943
+            ],
+            "ci_method": "world-level cluster bootstrap (1000 resamples, percentile)",
+            "value": 0.8859
+          },
+          "syndication.cluster.pairwise_precision": {
+            "ci95": [
+              0.994,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 633,
+            "numerator": 633,
+            "value": 1.0
+          },
+          "syndication.cluster.pairwise_recall": {
+            "ci95": [
+              0.7658,
+              0.8218
+            ],
+            "ci_method": "wilson",
+            "denominator": 796,
+            "numerator": 633,
+            "value": 0.7952
+          },
+          "syndication.corroboration.mean_abs_relative_error": {
+            "ci95": null,
+            "denominator": 4,
+            "note": "mean over worlds of |predicted clusters - true stories| / true stories",
+            "value": 0.3517
+          },
+          "syndication.ingest_hash.exact_copy_recall": {
+            "ci95": [
+              0.9821,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 211,
+            "numerator": 211,
+            "value": 1.0
+          },
+          "syndication.ingest_hash.format_variant_recall": {
+            "ci95": [
+              0.0,
+              0.0203
+            ],
+            "ci_method": "wilson",
+            "denominator": 185,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "syndication.ingest_hash.pairwise_precision": {
+            "ci95": [
+              0.9821,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 211,
+            "numerator": 211,
+            "value": 1.0
+          }
+        },
+        "story_exact_recovery": {
+          "ci95": [
+            0.6247,
+            0.7918
+          ],
+          "ci_method": "wilson",
+          "denominator": 109,
+          "numerator": 78,
+          "value": 0.7156
+        },
+        "suite": "syndication",
+        "units": {
+          "appearances": 411,
+          "stories": 109,
+          "worlds": 4
+        }
+      },
+      "temporal": {
+        "definitions": {
+          "publication_not_ingestion": "among cases where collection-time windows differ from publication-time windows, share where the detector matched publication-time ground truth",
+          "timestamps": "aware datetimes converted to UTC; naive datetimes and offset-less ISO strings assumed UTC; None/''/unparseable are missing (count toward total_volume only)",
+          "windows": "recent=[now-w, +inf), prior=[now-2w, now-w), baseline=[now-3w, now-2w) counted only if the corpus has a record at or before now-3w (documented coverage guard)"
+        },
+        "detector": "app.nlp.themes.detect_emerging_themes(n_themes=1, reference_time=...) - single cluster isolates window arithmetic from clustering",
+        "examples": {
+          "mismatches": []
+        },
+        "future_dated_probe": {
+          "docs_after_reference_time": 3,
+          "docs_in_last_24h": 5,
+          "note": "recent window has no upper bound at reference_time; future-dated records count as recent",
+          "reported_recent_volume": 8
+        },
+        "headline": {
+          "temporal.acceleration.exact_match_rate": {
+            "ci95": [
+              0.8865,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 30,
+            "numerator": 30,
+            "value": 1.0
+          },
+          "temporal.publication_not_ingestion.rate": {
+            "ci95": [
+              0.8865,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 30,
+            "numerator": 30,
+            "value": 1.0
+          },
+          "temporal.status.exact_match_rate": {
+            "ci95": [
+              0.8865,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 30,
+            "numerator": 30,
+            "value": 1.0
+          },
+          "temporal.velocity.exact_match_rate": {
+            "ci95": [
+              0.8865,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 30,
+            "numerator": 30,
+            "value": 1.0
+          },
+          "temporal.window_counts.exact_match_rate": {
+            "ci95": [
+              0.8865,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 30,
+            "numerator": 30,
+            "value": 1.0
+          }
+        },
+        "suite": "temporal",
+        "units": {
+          "cases": 30
+        }
+      },
+      "themes": {
+        "definitions": {
+          "collision merge rate": "share of same-family narrative pairs (sharing surface keywords) whose majority predicted clusters coincide",
+          "default_k": "n_themes=5 as used by the API/dashboard",
+          "oracle_k": "n_themes set to the true number of narratives (an advantage the analyst does not have)"
+        },
+        "detector": "app.nlp.themes.detect_emerging_themes (TF-IDF+SVD embeddings, MiniBatchKMeans) - cluster membership from additive document_ids field",
+        "examples": {
+          "worst_world": {
+            "cluster_keywords": {
+              "0": [
+                "seasoning",
+                "chip",
+                "flavor",
+                "frying",
+                "chips"
+              ],
+              "1": [
+                "controls",
+                "export",
+                "packaging",
+                "flavor",
+                "chip"
+              ],
+              "2": [
+                "ports",
+                "port",
+                "berth",
+                "shipping",
+                "harbor"
+              ],
+              "3": [
+                "port",
+                "ports",
+                "berth",
+                "tanker",
+                "harbor"
+              ],
+              "4": [
+                "semiconductor",
+                "wafer",
+                "equipment",
+                "transistor",
+                "licensing"
+              ],
+              "5": [
+                "port",
+                "ports",
+                "bottle",
+                "sommelier",
+                "vintage"
+              ]
+            },
+            "nmi": 0.6975,
+            "true_x_predicted": {
+              "chip/casino": {
+                "1": 11
+              },
+              "chip/potato_snack": {
+                "0": 5,
+                "1": 15
+              },
+              "chip/semiconductor": {
+                "4": 14
+              },
+              "port/maritime": {
+                "2": 9,
+                "3": 3,
+                "5": 1
+              },
+              "port/software": {
+                "2": 4,
+                "4": 3,
+                "5": 1
+              },
+              "port/wine": {
+                "2": 1,
+                "3": 2,
+                "5": 17
+              }
+            },
+            "world": "W04"
+          }
+        },
+        "headline": {
+          "themes.default_k.nmi": {
+            "ci95": [
+              0.7582,
+              0.9175
+            ],
+            "ci_method": "world-level bootstrap of the mean",
+            "denominator": 6,
+            "unit": "mean over worlds",
+            "value": 0.8383
+          },
+          "themes.oracle_k.collision_merge_rate": {
+            "ci95": [
+              0.0788,
+              0.3559
+            ],
+            "ci_method": "wilson",
+            "denominator": 28,
+            "numerator": 5,
+            "value": 0.1786
+          },
+          "themes.oracle_k.nmi": {
+            "ci95": [
+              0.7712,
+              0.9249
+            ],
+            "ci_method": "world-level bootstrap of the mean",
+            "denominator": 6,
+            "unit": "mean over worlds",
+            "value": 0.8504
+          },
+          "themes.oracle_k.purity": {
+            "ci95": [
+              0.7986,
+              0.9292
+            ],
+            "ci_method": "world-level bootstrap of the mean",
+            "denominator": 6,
+            "unit": "mean over worlds",
+            "value": 0.8638
+          }
+        },
+        "oracle_k_ari": {
+          "ci95": [
+            0.6281,
+            0.8688
+          ],
+          "ci_method": "world-level bootstrap of the mean",
+          "denominator": 6,
+          "unit": "mean over worlds",
+          "value": 0.7473
+        },
+        "per_world": [
+          {
+            "default_k": {
+              "ari": 0.7982,
+              "nmi": 0.8987,
+              "purity": 0.8485
+            },
+            "domain_word_fraction": 0.563,
+            "families": [
+              "virus",
+              "port"
+            ],
+            "k": 5,
+            "n_docs": 66,
+            "oracle_k": {
+              "ari": 0.7982,
+              "nmi": 0.8987,
+              "purity": 0.8485
+            },
+            "world": "W00"
+          },
+          {
+            "default_k": {
+              "ari": 0.6218,
+              "nmi": 0.8211,
+              "purity": 0.7632
+            },
+            "domain_word_fraction": 0.693,
+            "families": [
+              "port",
+              "chip"
+            ],
+            "k": 6,
+            "n_docs": 76,
+            "oracle_k": {
+              "ari": 0.7104,
+              "nmi": 0.8654,
+              "purity": 0.8684
+            },
+            "world": "W01"
+          },
+          {
+            "default_k": {
+              "ari": 0.8826,
+              "nmi": 0.9211,
+              "purity": 0.939
+            },
+            "domain_word_fraction": 0.491,
+            "families": [
+              "chip",
+              "virus"
+            ],
+            "k": 5,
+            "n_docs": 82,
+            "oracle_k": {
+              "ari": 0.8826,
+              "nmi": 0.9211,
+              "purity": 0.939
+            },
+            "world": "W02"
+          },
+          {
+            "default_k": {
+              "ari": 0.9687,
+              "nmi": 0.9714,
+              "purity": 0.9882
+            },
+            "domain_word_fraction": 0.502,
+            "families": [
+              "virus",
+              "port"
+            ],
+            "k": 5,
+            "n_docs": 85,
+            "oracle_k": {
+              "ari": 0.9687,
+              "nmi": 0.9714,
+              "purity": 0.9882
+            },
+            "world": "W03"
+          },
+          {
+            "default_k": {
+              "ari": 0.4645,
+              "nmi": 0.6695,
+              "purity": 0.6395
+            },
+            "domain_word_fraction": 0.482,
+            "families": [
+              "port",
+              "chip"
+            ],
+            "k": 6,
+            "n_docs": 86,
+            "oracle_k": {
+              "ari": 0.568,
+              "nmi": 0.6975,
+              "purity": 0.7326
+            },
+            "world": "W04"
+          },
+          {
+            "default_k": {
+              "ari": 0.5559,
+              "nmi": 0.7482,
+              "purity": 0.806
+            },
+            "domain_word_fraction": 0.536,
+            "families": [
+              "virus",
+              "port"
+            ],
+            "k": 5,
+            "n_docs": 67,
+            "oracle_k": {
+              "ari": 0.5559,
+              "nmi": 0.7482,
+              "purity": 0.806
+            },
+            "world": "W05"
+          }
+        ],
+        "suite": "themes",
+        "units": {
+          "documents": 462,
+          "worlds": 6
+        }
+      }
+    },
+    "heldout": {
+      "citations": {
+        "confusion_matrix": {
+          "fn_accepted_or_missed_invalid": 0,
+          "fp_rejected_valid": 0,
+          "positive_class": "citation that must be rejected",
+          "tn_accepted_valid": 288,
+          "tp_rejected_invalid": 861
+        },
+        "definitions": {
+          "lookalikes": "non-canonical strings such as 'evid-123456', 'EVID 123456', 'EVID-12345', non-ASCII dash; not extracted by CITATION_REGEX so never sanitized (report-only)",
+          "policy (from validate_citations docstring)": "valid iff in authorized_tokens AND present in Evidence registry AND not attached to a different investigation (unassigned catalog evidence allowed)"
+        },
+        "detector": "app.evidence.citations.validate_citations(authorized_tokens=..., investigation_id=3) + sanitize_citations",
+        "examples": {
+          "mislabelled_citations": []
+        },
+        "headline": {
+          "citations.invalid_rejection_recall": {
+            "ci95": [
+              0.9956,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 861,
+            "numerator": 861,
+            "value": 1.0
+          },
+          "citations.sanitization_correct_rate": {
+            "ci95": [
+              0.9887,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 336,
+            "numerator": 336,
+            "value": 1.0
+          },
+          "citations.valid_acceptance_rate": {
+            "ci95": [
+              0.9868,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 288,
+            "numerator": 288,
+            "value": 1.0
+          }
+        },
+        "lookalike_tokens_surviving_sanitization": {
+          "ci95": [
+            0.9657,
+            1.0
+          ],
+          "ci_method": "wilson",
+          "denominator": 108,
+          "numerator": 108,
+          "value": 1.0
+        },
+        "per_type_correct": {
+          "cross_case_authorized": {
+            "ci95": [
+              0.976,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 156,
+            "numerator": 156,
+            "value": 1.0
+          },
+          "cross_case_unauthorized": {
+            "ci95": [
+              0.9757,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 154,
+            "numerator": 154,
+            "value": 1.0
+          },
+          "fabricated_authorized": {
+            "ci95": [
+              0.9717,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 132,
+            "numerator": 132,
+            "value": 1.0
+          },
+          "fabricated_unauthorized": {
+            "ci95": [
+              0.9754,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 152,
+            "numerator": 152,
+            "value": 1.0
+          },
+          "unassigned_authorized": {
+            "ci95": [
+              0.9731,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 139,
+            "numerator": 139,
+            "value": 1.0
+          },
+          "unassigned_unauthorized": {
+            "ci95": [
+              0.9725,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 136,
+            "numerator": 136,
+            "value": 1.0
+          },
+          "unauthorized_same_case": {
+            "ci95": [
+              0.9715,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 131,
+            "numerator": 131,
+            "value": 1.0
+          },
+          "valid_authorized": {
+            "ci95": [
+              0.9749,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 149,
+            "numerator": 149,
+            "value": 1.0
+          }
+        },
+        "precision_of_rejections": {
+          "ci95": [
+            0.9956,
+            1.0
+          ],
+          "ci_method": "wilson",
+          "denominator": 861,
+          "numerator": 861,
+          "value": 1.0
+        },
+        "rejection_reason_label_accuracy": {
+          "ci95": [
+            0.9956,
+            1.0
+          ],
+          "ci_method": "wilson",
+          "denominator": 861,
+          "numerator": 861,
+          "value": 1.0
+        },
+        "suite": "citations",
+        "units": {
+          "citations": 1149,
+          "syntheses": 336,
+          "worlds": 10
+        }
+      },
+      "coordination": {
+        "account_confusion": {
+          "fn": 217,
+          "fp": 176,
+          "tn": 3196,
+          "tp": 264
+        },
+        "definitions": {
+          "account level": "unit = account in a world; positive = member of a generated coordinated group; predicted positive = in participating_accounts",
+          "group level": "group flagged if >= 50% of members are in participating_accounts",
+          "world alarm": "overall_status in ['Coordination indicators detected', 'Potential coordination pattern']"
+        },
+        "detector": "app.network.coordination.detect_coordination_patterns (defaults: 300 s window, Jaccard >= 0.80)",
+        "examples": {
+          "false_negative_groups": [
+            {
+              "first_posts": [
+                {
+                  "author": "acct03_7511",
+                  "t": "2026-09-10T22:01:26.943720+00:00",
+                  "text": "second several utility claims fuel first voltage blackout during outage fuel source power voltage grid country"
+                },
+                {
+                  "author": "acct03_7409",
+                  "t": "2026-09-10T22:01:34.118494+00:00",
+                  "text": "blackout turbine utility claims outage substation voltage noted many outage fuel source several power voltage "
+                },
+                {
+                  "author": "acct03_5251",
+                  "t": "2026-09-10T22:01:37.900696+00:00",
+                  "text": "fuel according turbine utility refinery fuel voltage region during outage fuel source power voltage grid secon"
+                }
+              ],
+              "group": "W03-G1-light_edit",
+              "kind": "light_edit",
+              "members_flagged": "2/7",
+              "params": {
+                "bursts": 2,
+                "edit_rate": 0.1499,
+                "max_jitter_s": 27.1,
+                "mean_jaccard_to_template": 0.694
+              },
+              "world": "W03"
+            },
+            {
+              "first_posts": [
+                {
+                  "author": "acct04_8650",
+                  "t": "2026-09-13T05:01:12.899235+00:00",
+                  "text": "liquidity report today today regional city liquidity concerns morning auditor margin comment update auditor ex"
+                },
+                {
+                  "author": "acct04_4389",
+                  "t": "2026-09-13T05:01:28.757188+00:00",
+                  "text": "liquidity concerns today inflation today exchange country liquidity amid treasury auditor concerns currency au"
+                },
+                {
+                  "author": "acct04_7285",
+                  "t": "2026-09-13T05:01:58.130589+00:00",
+                  "text": "third report plans exchange region liquidity treasury officials auditor update exchange noted bond #deposittru"
+                }
+              ],
+              "group": "W04-G1-heavy_edit",
+              "kind": "heavy_edit",
+              "members_flagged": "0/6",
+              "params": {
+                "bursts": 4,
+                "edit_rate": 0.2684,
+                "max_jitter_s": 107.8,
+                "mean_jaccard_to_template": 0.557
+              },
+              "world": "W04"
+            },
+            {
+              "first_posts": [
+                {
+                  "author": "acct05_8160",
+                  "t": "2026-09-17T13:50:19.800251+00:00",
+                  "text": "grid pipeline transformer grid first turbine after after pipeline week across noted first group grid blackout "
+                },
+                {
+                  "author": "acct05_9094",
+                  "t": "2026-09-17T13:50:19.828813+00:00",
+                  "text": "source new transformer first turbine major after country pipeline later turbine across noted concerns reports "
+                },
+                {
+                  "author": "acct05_2883",
+                  "t": "2026-09-17T13:50:20.470832+00:00",
+                  "text": "source new transformer first first region noted pipeline regional later turbine across evening power grid blac"
+                }
+              ],
+              "group": "W05-G1-light_edit",
+              "kind": "light_edit",
+              "members_flagged": "3/9",
+              "params": {
+                "bursts": 2,
+                "edit_rate": 0.1359,
+                "max_jitter_s": 18.5,
+                "mean_jaccard_to_template": 0.761
+              },
+              "world": "W05"
+            },
+            {
+              "first_posts": [
+                {
+                  "author": "acct08_9734",
+                  "t": "2026-09-25T01:18:15.358918+00:00",
+                  "text": "concerns source candidate source district during turnout many precinct comment according major district source"
+                },
+                {
+                  "author": "acct08_4977",
+                  "t": "2026-09-25T01:18:30.644826+00:00",
+                  "text": "concerns candidate constituency district across later turnout campaign precinct tally today district officials"
+                },
+                {
+                  "author": "acct08_2942",
+                  "t": "2026-09-25T01:18:57.202529+00:00",
+                  "text": "recount according constituency district candidate many comment response precinct constituency according after "
+                }
+              ],
+              "group": "W08-G3-heavy_edit",
+              "kind": "heavy_edit",
+              "members_flagged": "0/3",
+              "params": {
+                "bursts": 3,
+                "edit_rate": 0.4223,
+                "max_jitter_s": 122.8,
+                "mean_jaccard_to_template": 0.415
+              },
+              "world": "W08"
+            },
+            {
+              "first_posts": [
+                {
+                  "author": "acct09_9599",
+                  "t": "2026-09-28T20:07:47.952893+00:00",
+                  "text": "shipment container berth shipment sources officials several plans update customs across tanker #tankeralert ht"
+                },
+                {
+                  "author": "acct09_3830",
+                  "t": "2026-09-28T20:08:23.598196+00:00",
+                  "text": "latest container berth manifest people people sources officials customs crane shipment convoy container tanker"
+                },
+                {
+                  "author": "acct09_3031",
+                  "t": "2026-09-28T20:08:28.034583+00:00",
+                  "text": "group third manifest reports container second officials today crane convoy shipment convoy tanker today tanker"
+                }
+              ],
+              "group": "W09-G1-heavy_edit",
+              "kind": "heavy_edit",
+              "members_flagged": "0/10",
+              "params": {
+                "bursts": 2,
+                "edit_rate": 0.2502,
+                "max_jitter_s": 154.9,
+                "mean_jaccard_to_template": 0.596
+              },
+              "world": "W09"
+            }
+          ],
+          "false_positive_groups": [
+            {
+              "first_posts": [
+                {
+                  "author": "bayobserver_w00",
+                  "t": "2026-09-01T01:31:09.941629+00:00",
+                  "text": "WIRE: tally major registration while turnout polling sources turnout week first concerns details candidate rec"
+                },
+                {
+                  "author": "valleytimes_w00",
+                  "t": "2026-09-01T02:13:42.369194+00:00",
+                  "text": "WIRE: tally major registration while turnout polling sources turnout week first concerns details candidate rec"
+                },
+                {
+                  "author": "capitalbulletin_w00",
+                  "t": "2026-09-01T04:18:42.278710+00:00",
+                  "text": "WIRE: tally major registration while turnout polling sources turnout week first concerns details candidate rec"
+                }
+              ],
+              "group": "W00-N1-wire_syndication",
+              "kind": "wire_syndication",
+              "members_flagged": "6/6",
+              "world": "W00"
+            },
+            {
+              "first_posts": [
+                {
+                  "author": "eastreview_w01",
+                  "t": "2026-09-04T03:55:48.369274+00:00",
+                  "text": "WIRE: exchange margin deposit deposit first treasury officials lender week new liquidity today lender margin t"
+                },
+                {
+                  "author": "valleytimes_w01",
+                  "t": "2026-09-04T04:45:24.850670+00:00",
+                  "text": "WIRE: exchange margin deposit deposit first treasury officials lender week new liquidity today lender margin t"
+                },
+                {
+                  "author": "coastalpost_w01",
+                  "t": "2026-09-04T04:54:56.528791+00:00",
+                  "text": "WIRE: exchange margin deposit deposit first treasury officials lender week new liquidity today lender margin t"
+                }
+              ],
+              "group": "W01-N2-wire_syndication",
+              "kind": "wire_syndication",
+              "members_flagged": "5/5",
+              "world": "W01"
+            },
+            {
+              "first_posts": [
+                {
+                  "author": "metroledger_w02",
+                  "t": "2026-09-08T02:17:03.356962+00:00",
+                  "text": "WIRE: regional outage during reactor after fuel during power power power turbine utility outage refinery outag"
+                },
+                {
+                  "author": "valleytimes_w02",
+                  "t": "2026-09-08T02:39:58.578058+00:00",
+                  "text": "WIRE: regional outage during reactor after fuel during power power power turbine utility outage refinery outag"
+                },
+                {
+                  "author": "northgazette_w02",
+                  "t": "2026-09-08T03:32:49.749037+00:00",
+                  "text": "WIRE: regional outage during reactor after fuel during power power power turbine utility outage refinery outag"
+                }
+              ],
+              "group": "W02-N1-wire_syndication",
+              "kind": "wire_syndication",
+              "members_flagged": "5/5",
+              "world": "W02"
+            },
+            {
+              "first_posts": [
+                {
+                  "author": "riverdispatch_w03",
+                  "t": "2026-09-10T22:42:39.231788+00:00",
+                  "text": "WIRE: turbine according officials substation grid refinery substation reactor blackout latest outage across be"
+                },
+                {
+                  "author": "metroledger_w03",
+                  "t": "2026-09-11T01:47:41.119102+00:00",
+                  "text": "WIRE: turbine according officials substation grid refinery substation reactor blackout latest outage across be"
+                },
+                {
+                  "author": "eastreview_w03",
+                  "t": "2026-09-11T02:05:10.994735+00:00",
+                  "text": "WIRE: turbine according officials substation grid refinery substation reactor blackout latest outage across be"
+                }
+              ],
+              "group": "W03-N4-wire_syndication",
+              "kind": "wire_syndication",
+              "members_flagged": "5/5",
+              "world": "W03"
+            },
+            {
+              "first_posts": [
+                {
+                  "author": "eastreview_w04",
+                  "t": "2026-09-13T08:00:02.850356+00:00",
+                  "text": "WIRE: bankruptcy currency auditor region morning during details margin currency early currency auditor bankrup"
+                },
+                {
+                  "author": "metroledger_w04",
+                  "t": "2026-09-13T08:17:06.456066+00:00",
+                  "text": "WIRE: bankruptcy currency auditor region morning during details margin currency early currency auditor bankrup"
+                },
+                {
+                  "author": "harborwire_w04",
+                  "t": "2026-09-13T09:34:20.808653+00:00",
+                  "text": "WIRE: reports comment bond several reports yield bond across exchange after currency group currency before tre"
+                }
+              ],
+              "group": "W04-N4-wire_syndication",
+              "kind": "wire_syndication",
+              "members_flagged": "6/6",
+              "world": "W04"
+            }
+          ]
+        },
+        "false_positive_accounts_by_role": {
+          "background": {
+            "flagged": 0,
+            "of": 2405
+          },
+          "organic_burst": {
+            "flagged": 0,
+            "of": 590
+          },
+          "organic_quote": {
+            "flagged": 5,
+            "of": 206
+          },
+          "wire_syndication": {
+            "flagged": 171,
+            "of": 171
+          }
+        },
+        "group_recall_tight_exact": {
+          "ci95": [
+            0.7575,
+            1.0
+          ],
+          "ci_method": "wilson",
+          "denominator": 12,
+          "numerator": 12,
+          "value": 1.0
+        },
+        "headline": {
+          "coordination.account.f1": {
+            "ci95": [
+              0.4718,
+              0.6531
+            ],
+            "ci_method": "world-level cluster bootstrap (1000 resamples, percentile)",
+            "value": 0.5733
+          },
+          "coordination.account.fpr": {
+            "ci95": [
+              0.0452,
+              0.0602
+            ],
+            "ci_method": "wilson",
+            "denominator": 3372,
+            "numerator": 176,
+            "value": 0.0522
+          },
+          "coordination.account.precision": {
+            "ci95": [
+              0.5535,
+              0.6447
+            ],
+            "ci_method": "wilson",
+            "denominator": 440,
+            "numerator": 264,
+            "value": 0.6
+          },
+          "coordination.account.recall": {
+            "ci95": [
+              0.5042,
+              0.5928
+            ],
+            "ci_method": "wilson",
+            "denominator": 481,
+            "numerator": 264,
+            "value": 0.5489
+          },
+          "coordination.group.fpr.organic_burst": {
+            "ci95": [
+              0.0,
+              0.1072
+            ],
+            "ci_method": "wilson",
+            "denominator": 32,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "coordination.group.fpr.organic_quote": {
+            "ci95": [
+              0.0,
+              0.1431
+            ],
+            "ci_method": "wilson",
+            "denominator": 23,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "coordination.group.fpr.wire_syndication": {
+            "ci95": [
+              0.8865,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 30,
+            "numerator": 30,
+            "value": 1.0
+          },
+          "coordination.group.negative_control_fpr": {
+            "ci95": [
+              0.2597,
+              0.4589
+            ],
+            "ci_method": "wilson",
+            "denominator": 85,
+            "numerator": 30,
+            "value": 0.3529
+          },
+          "coordination.group.positive_recall": {
+            "ci95": [
+              0.4107,
+              0.6482
+            ],
+            "ci_method": "wilson",
+            "denominator": 64,
+            "numerator": 34,
+            "value": 0.5312
+          },
+          "coordination.group.recall.heavy_edit": {
+            "ci95": [
+              0.0,
+              0.1759
+            ],
+            "ci_method": "wilson",
+            "denominator": 18,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "coordination.group.recall.light_edit": {
+            "ci95": [
+              0.4913,
+              0.875
+            ],
+            "ci_method": "wilson",
+            "denominator": 18,
+            "numerator": 13,
+            "value": 0.7222
+          },
+          "coordination.group.recall.loose_jitter": {
+            "ci95": [
+              0.3318,
+              0.769
+            ],
+            "ci_method": "wilson",
+            "denominator": 16,
+            "numerator": 9,
+            "value": 0.5625
+          },
+          "coordination.world.alarm_fpr": {
+            "ci95": [
+              0.7009,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 9,
+            "numerator": 9,
+            "value": 1.0
+          },
+          "coordination.world.alarm_recall": {
+            "ci95": [
+              0.8897,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 31,
+            "numerator": 31,
+            "value": 1.0
+          }
+        },
+        "suite": "coordination",
+        "units": {
+          "accounts": 3853,
+          "groups": 149,
+          "worlds": 40
+        }
+      },
+      "lifecycle": {
+        "definitions": {
+          "formula fields": "total, first/latest observed (UTC), duration_days, acceleration=diff[-1]-diff[-2] of the daily series",
+          "peak day": "UTC calendar day with the maximum generated count (first occurrence on ties)",
+          "phase validity": "label agrees with the generative trajectory class (growing->Growth/Amplification, peaking->Peak, declining->Decline, emerging(<10 docs)->Emergence)",
+          "publication vs ingestion": "collection timestamps are all ~3 days after the last publication day; a detector using them would report a different peak day"
+        },
+        "detector": "app.nlp.narratives.calculate_narrative_lifecycle (daily UTC bins)",
+        "examples": {
+          "mismatches": []
+        },
+        "headline": {
+          "lifecycle.formula_fields.accuracy": {
+            "ci95": [
+              0.9542,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 80,
+            "numerator": 80,
+            "value": 1.0
+          },
+          "lifecycle.peak_day.accuracy": {
+            "ci95": [
+              0.9542,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 80,
+            "numerator": 80,
+            "value": 1.0
+          },
+          "lifecycle.peak_volume.accuracy": {
+            "ci95": [
+              0.9542,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 80,
+            "numerator": 80,
+            "value": 1.0
+          },
+          "lifecycle.phase_vs_generative.accuracy": {
+            "ci95": [
+              0.9542,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 80,
+            "numerator": 80,
+            "value": 1.0
+          }
+        },
+        "phase_confusion": {
+          "declining": {
+            "Decline": 15
+          },
+          "emerging": {
+            "Emergence": 23
+          },
+          "growing": {
+            "Amplification": 6,
+            "Growth": 12
+          },
+          "peaking": {
+            "Peak": 24
+          }
+        },
+        "suite": "lifecycle",
+        "units": {
+          "cases": 80
+        }
+      },
+      "network": {
+        "betweenness_alternatives": {
+          "unweighted": {
+            "ci95": null,
+            "denominator": 25,
+            "note": "max over graphs of max |app - reference| over nodes",
+            "value": 0.113259
+          },
+          "weight_as_distance": {
+            "ci95": null,
+            "denominator": 25,
+            "note": "max over graphs of max |app - reference| over nodes",
+            "value": 0.153781
+          }
+        },
+        "definitions": {
+          "component purity": "share of detected communities whose members all lie in one connected component",
+          "references": "networkx computed independently on the same graph: degree/closeness direct; PageRank via principal eigenvector of the Google matrix; betweenness with distance=1/weight (edge weight = interaction count, i.e. tie STRENGTH); eigenvector via eigenvector_centrality_numpy"
+        },
+        "detector": "app.network.graph_builder + centrality.calculate_centralities + communities.detect_communities",
+        "eigenvector_power_iteration_fallbacks": {
+          "ci95": [
+            0.0886,
+            0.3913
+          ],
+          "ci_method": "wilson",
+          "denominator": 25,
+          "numerator": 5,
+          "value": 0.2
+        },
+        "eigenvector_reference_note": "networkx eigenvector_centrality_numpy raises AmbiguousSolution on disconnected graphs, so the declared reference is not computable; the supplementary rows show (a) how often power iteration fails and the app silently substitutes degree centrality and (b) how often connected nodes outside the dominant component receive ~0 eigenvector centrality",
+        "eigenvector_zero_outside_dominant_component": {
+          "ci95": [
+            0.6154,
+            0.6921
+          ],
+          "ci_method": "wilson",
+          "denominator": 588,
+          "numerator": 385,
+          "value": 0.6548
+        },
+        "examples": {
+          "eigenvector_divergence": []
+        },
+        "headline": {
+          "network.betweenness.max_abs_error_vs_strength_semantics": {
+            "ci95": null,
+            "denominator": 25,
+            "note": "max over graphs of max |app - reference| over nodes",
+            "value": 5e-05
+          },
+          "network.closeness.max_abs_error": {
+            "ci95": null,
+            "denominator": 25,
+            "note": "max over graphs of max |app - reference| over nodes",
+            "value": 5e-05
+          },
+          "network.communities.component_purity": {
+            "ci95": [
+              0.9839,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 235,
+            "numerator": 235,
+            "value": 1.0
+          },
+          "network.communities.nmi_vs_planted": {
+            "ci95": [
+              0.9635,
+              0.9884
+            ],
+            "ci_method": "graph-level bootstrap of the mean",
+            "denominator": 25,
+            "unit": "mean over graphs",
+            "value": 0.9772
+          },
+          "network.degree.max_abs_error": {
+            "ci95": null,
+            "denominator": 25,
+            "note": "max over graphs of max |app - reference| over nodes",
+            "value": 5e-05
+          },
+          "network.eigenvector.max_abs_error_vs_numpy_reference": {
+            "ci95": null,
+            "denominator": 0,
+            "note": "max over graphs of max |app - reference| over nodes",
+            "value": null
+          },
+          "network.pagerank.max_abs_error": {
+            "ci95": null,
+            "denominator": 25,
+            "note": "max over graphs of max |app - reference| over nodes",
+            "value": 5.6e-05
+          }
+        },
+        "suite": "network",
+        "units": {
+          "graphs": 25
+        }
+      },
+      "propagation": {
+        "definitions": {
+          "inferred propagation": "whether the first observed platform equals the TRUE origin; degraded by collection gaps, which the platform cannot see",
+          "observed ordering": "platform order by earliest COLLECTED record with a parseable timestamp - what the detector can know"
+        },
+        "detector": "app.network.propagation.analyze_cross_platform_propagation",
+        "examples": {
+          "ordering_mismatches": []
+        },
+        "headline": {
+          "propagation.epistemic_caveat_present.rate": {
+            "ci95": [
+              0.975,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 150,
+            "numerator": 150,
+            "value": 1.0
+          },
+          "propagation.inferred_true_origin.accuracy": {
+            "ci95": [
+              0.6224,
+              0.7676
+            ],
+            "ci_method": "wilson",
+            "denominator": 150,
+            "numerator": 105,
+            "value": 0.7
+          },
+          "propagation.observed_first_platform.accuracy": {
+            "ci95": [
+              0.975,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 150,
+            "numerator": 150,
+            "value": 1.0
+          },
+          "propagation.observed_lag.max_abs_error_hours": {
+            "ci95": null,
+            "denominator": 150,
+            "note": "max over cascades and platforms; outputs rounded to 0.1 h",
+            "value": 0.05
+          },
+          "propagation.observed_sequence.accuracy": {
+            "ci95": [
+              0.975,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 150,
+            "numerator": 150,
+            "value": 1.0
+          }
+        },
+        "inferred_true_origin_when_origin_collected": {
+          "ci95": [
+            0.9208,
+            0.9904
+          ],
+          "ci_method": "wilson",
+          "denominator": 107,
+          "numerator": 104,
+          "value": 0.972
+        },
+        "inferred_true_origin_when_origin_missed": {
+          "ci95": [
+            0.0041,
+            0.1206
+          ],
+          "ci_method": "wilson",
+          "denominator": 43,
+          "numerator": 1,
+          "value": 0.0233
+        },
+        "suite": "propagation",
+        "units": {
+          "cascades": 150
+        }
+      },
+      "robustness": {
+        "definitions": {
+          "graceful": "function returns without raising (output correctness for corrupted rows is not asserted)"
+        },
+        "detector": "public analytics functions x malformed-record matrix",
+        "failures": [
+          {
+            "case": "citations_text_int",
+            "error": "TypeError: expected string or bytes-like object, got 'int'",
+            "function": "validate_citations",
+            "graceful": false
+          }
+        ],
+        "headline": {
+          "robustness.graceful_rate": {
+            "ci95": [
+              0.9494,
+              0.9984
+            ],
+            "ci_method": "wilson",
+            "denominator": 108,
+            "numerator": 107,
+            "value": 0.9907
+          },
+          "robustness.timestamp_cases.graceful_rate": {
+            "ci95": [
+              0.9011,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 35,
+            "numerator": 35,
+            "value": 1.0
+          }
+        },
+        "suite": "robustness",
+        "units": {
+          "checks": 108
+        }
+      },
+      "scoping": {
+        "definitions": {
+          "note": "provenance scoping is a plumbing check (metadata parsing, LIKE prefilter, merges, synthetic filtering); relevance is the analytically meaningful property",
+          "provenance ground truth": "which investigation(s) the generator ingested the record for (collection metadata, multi-investigation merges, evidence attachment); synthetic and malformed-metadata records are out of operational scope",
+          "relevance ground truth": "generator topic label: keyword-collision records (potato/casino chips collected by the query 'chip export controls') are IRRELEVANT"
+        },
+        "detector": "app.investigations.scoping.get_investigation_documents / get_operational_catalog_documents via real ingestion (app.ingestion.reconciler)",
+        "examples": {
+          "provenance_errors": [],
+          "scoped_but_irrelevant": [
+            {
+              "kind": "a_collision",
+              "text": "seasoning seasoning chip while first major public snack seasoning comment export after new tariff",
+              "world": "W00"
+            },
+            {
+              "kind": "a_collision",
+              "text": "regional poker many export tariff gaming gaming gaming while noted reports tariff region snack new c",
+              "world": "W00"
+            },
+            {
+              "kind": "a_collision",
+              "text": "export export during poker across snack third tariff seasoning city first group plans export gaming ",
+              "world": "W00"
+            },
+            {
+              "kind": "a_collision",
+              "text": "sources tariff chip seasoning after tariff seasoning city according gaming details gaming seasoning ",
+              "world": "W00"
+            },
+            {
+              "kind": "a_collision",
+              "text": "chip chip export chip seasoning regional controls third export people chip export while potato gamin",
+              "world": "W00"
+            }
+          ]
+        },
+        "headline": {
+          "scoping.cross_investigation_leaks": {
+            "ci95": null,
+            "denominator": null,
+            "note": "count of documents leaking B->A plus A->B (ids chosen so B's id textually contains A's)",
+            "value": 0
+          },
+          "scoping.provenance.precision": {
+            "ci95": [
+              0.9924,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 500,
+            "numerator": 500,
+            "value": 1.0
+          },
+          "scoping.provenance.recall": {
+            "ci95": [
+              0.9924,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 500,
+            "numerator": 500,
+            "value": 1.0
+          },
+          "scoping.relevance.precision": {
+            "ci95": [
+              0.7925,
+              0.8585
+            ],
+            "ci_method": "wilson",
+            "denominator": 500,
+            "numerator": 414,
+            "value": 0.828
+          },
+          "scoping.synthetic_leaks": {
+            "ci95": null,
+            "denominator": null,
+            "note": "synthetic docs in operational scopes or operational catalog",
+            "value": 0
+          }
+        },
+        "investigation_B_precision": {
+          "ci95": [
+            0.9897,
+            1.0
+          ],
+          "ci_method": "wilson",
+          "denominator": 369,
+          "numerator": 369,
+          "value": 1.0
+        },
+        "investigation_B_recall": {
+          "ci95": [
+            0.9897,
+            1.0
+          ],
+          "ci_method": "wilson",
+          "denominator": 369,
+          "numerator": 369,
+          "value": 1.0
+        },
+        "suite": "scoping",
+        "synthetic_investigation_exact_scope": {
+          "ci95": [
+            0.7225,
+            1.0
+          ],
+          "ci_method": "wilson",
+          "denominator": 10,
+          "numerator": 10,
+          "value": 1.0
+        },
+        "units": {
+          "documents_scoped_A": 500,
+          "worlds": 10
+        }
+      },
+      "syndication": {
+        "appearance_preservation": {
+          "ci95": [
+            0.9985,
+            1.0
+          ],
+          "ci_method": "wilson",
+          "denominator": 2625,
+          "numerator": 2625,
+          "value": 1.0
+        },
+        "definitions": {
+          "cluster pairwise": "pair positive iff both appearances derive from the same generated story",
+          "exact copy recall": "byte-identical pairs mapped to the same Document / byte-identical pairs",
+          "format variant recall": "same-story pairs differing only by case/whitespace/punctuation/HTML mapped to the same Document / such pairs",
+          "ingest pairwise precision": "pairs mapped to the same Document whose raw texts are byte-identical / pairs mapped to the same Document"
+        },
+        "detector": "app.ingestion.reconciler.ingest_or_reconcile_record (raw SHA-256 dedup) + app.nlp.syndication.analyze_cross_source_syndication (defaults)",
+        "examples": {
+          "category_errors": [
+            {
+              "expected": "NEAR_DUPLICATE_SYNDICATION",
+              "predicted": "EXACT_CROSS_SOURCE_SYNDICATION",
+              "story": "W00-S008",
+              "variants": [
+                "format",
+                "near",
+                "replay",
+                "exact",
+                "near",
+                "original",
+                "exact"
+              ],
+              "world": "W00"
+            },
+            {
+              "expected": "NEAR_DUPLICATE_SYNDICATION",
+              "predicted": "EXACT_CROSS_SOURCE_SYNDICATION",
+              "story": "W00-S021",
+              "variants": [
+                "format",
+                "near",
+                "original"
+              ],
+              "world": "W00"
+            },
+            {
+              "expected": "NEAR_DUPLICATE_SYNDICATION",
+              "predicted": "EXACT_CROSS_SOURCE_SYNDICATION",
+              "story": "W00-S018",
+              "variants": [
+                "near",
+                "original",
+                "exact",
+                "format",
+                "exact"
+              ],
+              "world": "W00"
+            },
+            {
+              "expected": "NEAR_DUPLICATE_SYNDICATION",
+              "predicted": "EXACT_CROSS_SOURCE_SYNDICATION",
+              "story": "W00-S004",
+              "variants": [
+                "near",
+                "format",
+                "original"
+              ],
+              "world": "W00"
+            },
+            {
+              "expected": "NEAR_DUPLICATE_SYNDICATION",
+              "predicted": "EXACT_CROSS_SOURCE_SYNDICATION",
+              "story": "W00-S001",
+              "variants": [
+                "format",
+                "original",
+                "near"
+              ],
+              "world": "W00"
+            }
+          ],
+          "split_copies": [
+            {
+              "copy": "local pharmacy minor clinic comment evening vaccine symptoms first week public week clinic",
+              "jaccard_to_original": 0.556,
+              "original": "concerns pharmacy minor clinic hospital evening vaccine patients vaccine first week screen",
+              "story": "W00-S031",
+              "variant": "near",
+              "world": "W00"
+            },
+            {
+              "copy": "city pharmacy minor morning hospital hospital vaccine patients public dosage vaccine dosag",
+              "jaccard_to_original": 0.444,
+              "original": "concerns pharmacy minor clinic hospital evening vaccine patients vaccine first week screen",
+              "story": "W00-S031",
+              "variant": "near",
+              "world": "W00"
+            },
+            {
+              "copy": "vaccine clinic comment while concerns hospital symptoms third country later officials dosa",
+              "jaccard_to_original": 0.615,
+              "original": "vaccine clinic symptoms comment hospital concerns hospital symptoms noted later officials ",
+              "story": "W00-S002",
+              "variant": "near",
+              "world": "W00"
+            },
+            {
+              "copy": "report reports after outbreak week update later clinic hospital week patients infection sy",
+              "jaccard_to_original": 0.6,
+              "original": "report reports officials outbreak week third clinic clinic clinic hospital hospital week p",
+              "story": "W00-S008",
+              "variant": "near",
+              "world": "W00"
+            },
+            {
+              "copy": "report reports officials outbreak week third clinic clinic pharmacy hospital before week p",
+              "jaccard_to_original": 0.778,
+              "original": "report reports officials outbreak week third clinic clinic clinic hospital hospital week p",
+              "story": "W00-S008",
+              "variant": "near",
+              "world": "W00"
+            }
+          ],
+          "wrongly_merged_clusters": []
+        },
+        "headline": {
+          "syndication.category.accuracy": {
+            "ci95": [
+              0.7791,
+              0.8419
+            ],
+            "ci_method": "wilson",
+            "denominator": 592,
+            "numerator": 481,
+            "value": 0.8125
+          },
+          "syndication.cluster.pairwise_f1": {
+            "ci95": [
+              0.739,
+              0.7726
+            ],
+            "ci_method": "world-level cluster bootstrap (1000 resamples, percentile)",
+            "value": 0.7548
+          },
+          "syndication.cluster.pairwise_precision": {
+            "ci95": [
+              0.999,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 3844,
+            "numerator": 3844,
+            "value": 1.0
+          },
+          "syndication.cluster.pairwise_recall": {
+            "ci95": [
+              0.5941,
+              0.6182
+            ],
+            "ci_method": "wilson",
+            "denominator": 6341,
+            "numerator": 3844,
+            "value": 0.6062
+          },
+          "syndication.corroboration.mean_abs_relative_error": {
+            "ci95": null,
+            "denominator": 15,
+            "note": "mean over worlds of |predicted clusters - true stories| / true stories",
+            "value": 0.888
+          },
+          "syndication.ingest_hash.exact_copy_recall": {
+            "ci95": [
+              0.9961,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 991,
+            "numerator": 991,
+            "value": 1.0
+          },
+          "syndication.ingest_hash.format_variant_recall": {
+            "ci95": [
+              0.0,
+              0.0028
+            ],
+            "ci_method": "wilson",
+            "denominator": 1380,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "syndication.ingest_hash.pairwise_precision": {
+            "ci95": [
+              0.9961,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 991,
+            "numerator": 991,
+            "value": 1.0
+          }
+        },
+        "story_exact_recovery": {
+          "ci95": [
+            0.428,
+            0.5082
+          ],
+          "ci_method": "wilson",
+          "denominator": 592,
+          "numerator": 277,
+          "value": 0.4679
+        },
+        "suite": "syndication",
+        "units": {
+          "appearances": 2625,
+          "stories": 592,
+          "worlds": 15
+        }
+      },
+      "temporal": {
+        "definitions": {
+          "publication_not_ingestion": "among cases where collection-time windows differ from publication-time windows, share where the detector matched publication-time ground truth",
+          "timestamps": "aware datetimes converted to UTC; naive datetimes and offset-less ISO strings assumed UTC; None/''/unparseable are missing (count toward total_volume only)",
+          "windows": "recent=[now-w, +inf), prior=[now-2w, now-w), baseline=[now-3w, now-2w) counted only if the corpus has a record at or before now-3w (documented coverage guard)"
+        },
+        "detector": "app.nlp.themes.detect_emerging_themes(n_themes=1, reference_time=...) - single cluster isolates window arithmetic from clustering",
+        "examples": {
+          "mismatches": []
+        },
+        "future_dated_probe": {
+          "docs_after_reference_time": 3,
+          "docs_in_last_24h": 5,
+          "note": "recent window has no upper bound at reference_time; future-dated records count as recent",
+          "reported_recent_volume": 8
+        },
+        "headline": {
+          "temporal.acceleration.exact_match_rate": {
+            "ci95": [
+              0.969,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 120,
+            "numerator": 120,
+            "value": 1.0
+          },
+          "temporal.publication_not_ingestion.rate": {
+            "ci95": [
+              0.969,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 120,
+            "numerator": 120,
+            "value": 1.0
+          },
+          "temporal.status.exact_match_rate": {
+            "ci95": [
+              0.969,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 120,
+            "numerator": 120,
+            "value": 1.0
+          },
+          "temporal.velocity.exact_match_rate": {
+            "ci95": [
+              0.969,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 120,
+            "numerator": 120,
+            "value": 1.0
+          },
+          "temporal.window_counts.exact_match_rate": {
+            "ci95": [
+              0.969,
+              1.0
+            ],
+            "ci_method": "wilson",
+            "denominator": 120,
+            "numerator": 120,
+            "value": 1.0
+          }
+        },
+        "suite": "temporal",
+        "units": {
+          "cases": 120
+        }
+      },
+      "themes": {
+        "definitions": {
+          "collision merge rate": "share of same-family narrative pairs (sharing surface keywords) whose majority predicted clusters coincide",
+          "default_k": "n_themes=5 as used by the API/dashboard",
+          "oracle_k": "n_themes set to the true number of narratives (an advantage the analyst does not have)"
+        },
+        "detector": "app.nlp.themes.detect_emerging_themes (TF-IDF+SVD embeddings, MiniBatchKMeans) - cluster membership from additive document_ids field",
+        "examples": {
+          "worst_world": {
+            "cluster_keywords": {
+              "0": [
+                "strike",
+                "strikes",
+                "factory",
+                "overtime",
+                "employers"
+              ],
+              "1": [
+                "chip",
+                "export",
+                "chips",
+                "controls",
+                "according"
+              ],
+              "2": [
+                "strikes",
+                "drone",
+                "strike",
+                "drone strikes",
+                "group"
+              ],
+              "3": [
+                "controls",
+                "microelectronics",
+                "chips",
+                "lithography",
+                "transistor"
+              ],
+              "4": [
+                "strike",
+                "strikes",
+                "picket",
+                "battalion",
+                "later"
+              ],
+              "5": [
+                "export",
+                "casino",
+                "dealer",
+                "controls",
+                "chip"
+              ]
+            },
+            "nmi": 0.534,
+            "true_x_predicted": {
+              "chip/casino": {
+                "1": 8,
+                "5": 12
+              },
+              "chip/potato_snack": {
+                "1": 4,
+                "5": 2
+              },
+              "chip/semiconductor": {
+                "1": 5,
+                "3": 3
+              },
+              "strike/labor": {
+                "0": 21,
+                "2": 1,
+                "4": 7
+              },
+              "strike/lightning": {
+                "0": 5,
+                "4": 2
+              },
+              "strike/military": {
+                "0": 3,
+                "2": 3,
+                "4": 8
+              }
+            },
+            "world": "W18"
+          }
+        },
+        "headline": {
+          "themes.default_k.nmi": {
+            "ci95": [
+              0.7652,
+              0.8535
+            ],
+            "ci_method": "world-level bootstrap of the mean",
+            "denominator": 20,
+            "unit": "mean over worlds",
+            "value": 0.8147
+          },
+          "themes.oracle_k.collision_merge_rate": {
+            "ci95": [
+              0.1473,
+              0.3279
+            ],
+            "ci_method": "wilson",
+            "denominator": 80,
+            "numerator": 18,
+            "value": 0.225
+          },
+          "themes.oracle_k.nmi": {
+            "ci95": [
+              0.7648,
+              0.8455
+            ],
+            "ci_method": "world-level bootstrap of the mean",
+            "denominator": 20,
+            "unit": "mean over worlds",
+            "value": 0.8089
+          },
+          "themes.oracle_k.purity": {
+            "ci95": [
+              0.829,
+              0.8857
+            ],
+            "ci_method": "world-level bootstrap of the mean",
+            "denominator": 20,
+            "unit": "mean over worlds",
+            "value": 0.861
+          }
+        },
+        "oracle_k_ari": {
+          "ci95": [
+            0.663,
+            0.7696
+          ],
+          "ci_method": "world-level bootstrap of the mean",
+          "denominator": 20,
+          "unit": "mean over worlds",
+          "value": 0.7207
+        },
+        "per_world": [
+          {
+            "default_k": {
+              "ari": 0.6523,
+              "nmi": 0.8326,
+              "purity": 0.8706
+            },
+            "domain_word_fraction": 0.531,
+            "families": [
+              "chip",
+              "bank"
+            ],
+            "k": 5,
+            "n_docs": 85,
+            "oracle_k": {
+              "ari": 0.6523,
+              "nmi": 0.8326,
+              "purity": 0.8706
+            },
+            "world": "W00"
+          },
+          {
+            "default_k": {
+              "ari": 0.7929,
+              "nmi": 0.9213,
+              "purity": 0.8487
+            },
+            "domain_word_fraction": 0.592,
+            "families": [
+              "chip",
+              "strike"
+            ],
+            "k": 6,
+            "n_docs": 119,
+            "oracle_k": {
+              "ari": 0.7614,
+              "nmi": 0.8979,
+              "purity": 0.8487
+            },
+            "world": "W01"
+          },
+          {
+            "default_k": {
+              "ari": 0.8263,
+              "nmi": 0.903,
+              "purity": 0.9114
+            },
+            "domain_word_fraction": 0.484,
+            "families": [
+              "chip",
+              "crane"
+            ],
+            "k": 5,
+            "n_docs": 79,
+            "oracle_k": {
+              "ari": 0.8263,
+              "nmi": 0.903,
+              "purity": 0.9114
+            },
+            "world": "W02"
+          },
+          {
+            "default_k": {
+              "ari": 0.7563,
+              "nmi": 0.7838,
+              "purity": 0.8557
+            },
+            "domain_word_fraction": 0.364,
+            "families": [
+              "bank",
+              "chip"
+            ],
+            "k": 5,
+            "n_docs": 97,
+            "oracle_k": {
+              "ari": 0.7563,
+              "nmi": 0.7838,
+              "purity": 0.8557
+            },
+            "world": "W03"
+          },
+          {
+            "default_k": {
+              "ari": 0.7662,
+              "nmi": 0.8041,
+              "purity": 0.8714
+            },
+            "domain_word_fraction": 0.526,
+            "families": [
+              "bank",
+              "chip"
+            ],
+            "k": 5,
+            "n_docs": 70,
+            "oracle_k": {
+              "ari": 0.7662,
+              "nmi": 0.8041,
+              "purity": 0.8714
+            },
+            "world": "W04"
+          },
+          {
+            "default_k": {
+              "ari": 0.641,
+              "nmi": 0.8147,
+              "purity": 0.8072
+            },
+            "domain_word_fraction": 0.638,
+            "families": [
+              "crane",
+              "strike"
+            ],
+            "k": 5,
+            "n_docs": 83,
+            "oracle_k": {
+              "ari": 0.641,
+              "nmi": 0.8147,
+              "purity": 0.8072
+            },
+            "world": "W05"
+          },
+          {
+            "default_k": {
+              "ari": 0.7911,
+              "nmi": 0.8829,
+              "purity": 0.9
+            },
+            "domain_word_fraction": 0.611,
+            "families": [
+              "bank",
+              "strike"
+            ],
+            "k": 5,
+            "n_docs": 100,
+            "oracle_k": {
+              "ari": 0.7911,
+              "nmi": 0.8829,
+              "purity": 0.9
+            },
+            "world": "W06"
+          },
+          {
+            "default_k": {
+              "ari": 0.7613,
+              "nmi": 0.8726,
+              "purity": 0.8961
+            },
+            "domain_word_fraction": 0.586,
+            "families": [
+              "crane",
+              "strike"
+            ],
+            "k": 5,
+            "n_docs": 77,
+            "oracle_k": {
+              "ari": 0.7613,
+              "nmi": 0.8726,
+              "purity": 0.8961
+            },
+            "world": "W07"
+          },
+          {
+            "default_k": {
+              "ari": 0.7751,
+              "nmi": 0.8131,
+              "purity": 0.8824
+            },
+            "domain_word_fraction": 0.339,
+            "families": [
+              "chip",
+              "bank"
+            ],
+            "k": 5,
+            "n_docs": 68,
+            "oracle_k": {
+              "ari": 0.7751,
+              "nmi": 0.8131,
+              "purity": 0.8824
+            },
+            "world": "W08"
+          },
+          {
+            "default_k": {
+              "ari": 0.7482,
+              "nmi": 0.8474,
+              "purity": 0.8777
+            },
+            "domain_word_fraction": 0.437,
+            "families": [
+              "crane",
+              "strike"
+            ],
+            "k": 5,
+            "n_docs": 139,
+            "oracle_k": {
+              "ari": 0.7482,
+              "nmi": 0.8474,
+              "purity": 0.8777
+            },
+            "world": "W09"
+          },
+          {
+            "default_k": {
+              "ari": 0.7724,
+              "nmi": 0.905,
+              "purity": 1.0
+            },
+            "domain_word_fraction": 0.53,
+            "families": [
+              "crane",
+              "bank"
+            ],
+            "k": 4,
+            "n_docs": 61,
+            "oracle_k": {
+              "ari": 0.5574,
+              "nmi": 0.7229,
+              "purity": 0.8361
+            },
+            "world": "W10"
+          },
+          {
+            "default_k": {
+              "ari": 0.8477,
+              "nmi": 0.9082,
+              "purity": 0.875
+            },
+            "domain_word_fraction": 0.647,
+            "families": [
+              "crane",
+              "strike"
+            ],
+            "k": 5,
+            "n_docs": 80,
+            "oracle_k": {
+              "ari": 0.8477,
+              "nmi": 0.9082,
+              "purity": 0.875
+            },
+            "world": "W11"
+          },
+          {
+            "default_k": {
+              "ari": 0.7804,
+              "nmi": 0.8729,
+              "purity": 0.8916
+            },
+            "domain_word_fraction": 0.501,
+            "families": [
+              "crane",
+              "strike"
+            ],
+            "k": 5,
+            "n_docs": 83,
+            "oracle_k": {
+              "ari": 0.7804,
+              "nmi": 0.8729,
+              "purity": 0.8916
+            },
+            "world": "W12"
+          },
+          {
+            "default_k": {
+              "ari": 0.8046,
+              "nmi": 0.8091,
+              "purity": 0.8947
+            },
+            "domain_word_fraction": 0.367,
+            "families": [
+              "strike",
+              "bank"
+            ],
+            "k": 5,
+            "n_docs": 95,
+            "oracle_k": {
+              "ari": 0.8046,
+              "nmi": 0.8091,
+              "purity": 0.8947
+            },
+            "world": "W13"
+          },
+          {
+            "default_k": {
+              "ari": 0.596,
+              "nmi": 0.7542,
+              "purity": 0.9091
+            },
+            "domain_word_fraction": 0.584,
+            "families": [
+              "bank",
+              "crane"
+            ],
+            "k": 4,
+            "n_docs": 77,
+            "oracle_k": {
+              "ari": 0.722,
+              "nmi": 0.8039,
+              "purity": 0.9091
+            },
+            "world": "W14"
+          },
+          {
+            "default_k": {
+              "ari": 0.4561,
+              "nmi": 0.5727,
+              "purity": 0.7273
+            },
+            "domain_word_fraction": 0.35,
+            "families": [
+              "bank",
+              "chip"
+            ],
+            "k": 5,
+            "n_docs": 77,
+            "oracle_k": {
+              "ari": 0.4561,
+              "nmi": 0.5727,
+              "purity": 0.7273
+            },
+            "world": "W15"
+          },
+          {
+            "default_k": {
+              "ari": 0.8095,
+              "nmi": 0.8553,
+              "purity": 0.9167
+            },
+            "domain_word_fraction": 0.436,
+            "families": [
+              "strike",
+              "bank"
+            ],
+            "k": 5,
+            "n_docs": 84,
+            "oracle_k": {
+              "ari": 0.8095,
+              "nmi": 0.8553,
+              "purity": 0.9167
+            },
+            "world": "W16"
+          },
+          {
+            "default_k": {
+              "ari": 0.7815,
+              "nmi": 0.8073,
+              "purity": 0.8904
+            },
+            "domain_word_fraction": 0.456,
+            "families": [
+              "chip",
+              "bank"
+            ],
+            "k": 5,
+            "n_docs": 73,
+            "oracle_k": {
+              "ari": 0.7815,
+              "nmi": 0.8073,
+              "purity": 0.8904
+            },
+            "world": "W17"
+          },
+          {
+            "default_k": {
+              "ari": 0.372,
+              "nmi": 0.4956,
+              "purity": 0.6548
+            },
+            "domain_word_fraction": 0.335,
+            "families": [
+              "strike",
+              "chip"
+            ],
+            "k": 6,
+            "n_docs": 84,
+            "oracle_k": {
+              "ari": 0.3726,
+              "nmi": 0.534,
+              "purity": 0.6548
+            },
+            "world": "W18"
+          },
+          {
+            "default_k": {
+              "ari": 0.8029,
+              "nmi": 0.8389,
+              "purity": 0.9022
+            },
+            "domain_word_fraction": 0.373,
+            "families": [
+              "chip",
+              "crane"
+            ],
+            "k": 5,
+            "n_docs": 92,
+            "oracle_k": {
+              "ari": 0.8029,
+              "nmi": 0.8389,
+              "purity": 0.9022
+            },
+            "world": "W19"
+          }
+        ],
+        "suite": "themes",
+        "units": {
+          "documents": 1723,
+          "worlds": 20
+        }
+      }
+    }
+  },
+  "timings_seconds": {
+    "development": {
+      "coordination": 0.06,
+      "syndication": 0.36,
+      "scoping": 0.13,
+      "citations": 0.03,
+      "temporal": 0.13,
+      "lifecycle": 0.06,
+      "themes": 0.22,
+      "network": 0.05,
+      "propagation": 0.08,
+      "robustness": 3.64
+    },
+    "heldout": {
+      "coordination": 0.39,
+      "syndication": 2.06,
+      "scoping": 0.56,
+      "citations": 0.14,
+      "temporal": 0.51,
+      "lifecycle": 0.29,
+      "themes": 0.71,
+      "network": 0.39,
+      "propagation": 0.44,
+      "robustness": 3.63
+    }
+  },
+  "thresholds": {
+    "coordination.account.precision": {
+      "min": 0.8
+    },
+    "coordination.account.recall": {
+      "min": 0.8
+    },
+    "coordination.account.f1": {
+      "min": 0.8
+    },
+    "coordination.account.fpr": {
+      "max": 0.05
+    },
+    "coordination.group.positive_recall": {
+      "min": 0.8
+    },
+    "coordination.group.recall.loose_jitter": {
+      "min": 0.7
+    },
+    "coordination.group.recall.light_edit": {
+      "min": 0.7
+    },
+    "coordination.group.recall.heavy_edit": {
+      "report_only": true
+    },
+    "coordination.group.negative_control_fpr": {
+      "max": 0.1
+    },
+    "coordination.group.fpr.wire_syndication": {
+      "max": 0.1
+    },
+    "coordination.group.fpr.organic_burst": {
+      "max": 0.1
+    },
+    "coordination.group.fpr.organic_quote": {
+      "max": 0.1
+    },
+    "coordination.world.alarm_fpr": {
+      "max": 0.2
+    },
+    "coordination.world.alarm_recall": {
+      "min": 0.9
+    },
+    "syndication.ingest_hash.pairwise_precision": {
+      "min": 0.999
+    },
+    "syndication.ingest_hash.exact_copy_recall": {
+      "min": 0.999
+    },
+    "syndication.ingest_hash.format_variant_recall": {
+      "report_only": true
+    },
+    "syndication.cluster.pairwise_precision": {
+      "min": 0.9
+    },
+    "syndication.cluster.pairwise_recall": {
+      "min": 0.85
+    },
+    "syndication.cluster.pairwise_f1": {
+      "min": 0.85
+    },
+    "syndication.category.accuracy": {
+      "min": 0.85
+    },
+    "syndication.corroboration.mean_abs_relative_error": {
+      "max": 0.1
+    },
+    "scoping.provenance.precision": {
+      "min": 0.999
+    },
+    "scoping.provenance.recall": {
+      "min": 0.999
+    },
+    "scoping.cross_investigation_leaks": {
+      "max": 0
+    },
+    "scoping.synthetic_leaks": {
+      "max": 0
+    },
+    "scoping.relevance.precision": {
+      "min": 0.9
+    },
+    "citations.invalid_rejection_recall": {
+      "min": 0.999
+    },
+    "citations.valid_acceptance_rate": {
+      "min": 0.99
+    },
+    "citations.sanitization_correct_rate": {
+      "min": 0.999
+    },
+    "temporal.window_counts.exact_match_rate": {
+      "min": 0.999
+    },
+    "temporal.velocity.exact_match_rate": {
+      "min": 0.999
+    },
+    "temporal.acceleration.exact_match_rate": {
+      "min": 0.999
+    },
+    "temporal.status.exact_match_rate": {
+      "min": 0.999
+    },
+    "temporal.publication_not_ingestion.rate": {
+      "min": 0.999
+    },
+    "lifecycle.peak_day.accuracy": {
+      "min": 0.999
+    },
+    "lifecycle.peak_volume.accuracy": {
+      "min": 0.999
+    },
+    "lifecycle.formula_fields.accuracy": {
+      "min": 0.999
+    },
+    "lifecycle.phase_vs_generative.accuracy": {
+      "min": 0.8
+    },
+    "themes.oracle_k.nmi": {
+      "min": 0.6
+    },
+    "themes.oracle_k.purity": {
+      "min": 0.75
+    },
+    "themes.oracle_k.collision_merge_rate": {
+      "max": 0.2
+    },
+    "themes.default_k.nmi": {
+      "report_only": true
+    },
+    "network.degree.max_abs_error": {
+      "max": 0.001
+    },
+    "network.closeness.max_abs_error": {
+      "max": 0.001
+    },
+    "network.pagerank.max_abs_error": {
+      "max": 0.001
+    },
+    "network.betweenness.max_abs_error_vs_strength_semantics": {
+      "max": 0.001
+    },
+    "network.eigenvector.max_abs_error_vs_numpy_reference": {
+      "max": 0.001
+    },
+    "network.communities.component_purity": {
+      "min": 0.999
+    },
+    "network.communities.nmi_vs_planted": {
+      "min": 0.8
+    },
+    "propagation.observed_first_platform.accuracy": {
+      "min": 0.999
+    },
+    "propagation.observed_sequence.accuracy": {
+      "min": 0.999
+    },
+    "propagation.observed_lag.max_abs_error_hours": {
+      "max": 0.051
+    },
+    "propagation.inferred_true_origin.accuracy": {
+      "report_only": true
+    },
+    "propagation.epistemic_caveat_present.rate": {
+      "min": 0.999
+    },
+    "robustness.graceful_rate": {
+      "min": 0.95
+    },
+    "robustness.timestamp_cases.graceful_rate": {
+      "min": 0.999
+    },
+    "reproducibility.identical_metrics": {
+      "min": 1
+    }
+  },
+  "heldout_verdicts": [
+    {
+      "metric": "citations.invalid_rejection_recall",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "citations",
+      "numerator": 861,
+      "denominator": 861,
+      "ci95": [
+        0.9956,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "citations.sanitization_correct_rate",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "citations",
+      "numerator": 336,
+      "denominator": 336,
+      "ci95": [
+        0.9887,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "citations.valid_acceptance_rate",
+      "value": 1.0,
+      "threshold": ">= 0.99",
+      "verdict": "PASS",
+      "suite": "citations",
+      "numerator": 288,
+      "denominator": 288,
+      "ci95": [
+        0.9868,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.account.f1",
+      "value": 0.5733,
+      "threshold": ">= 0.8",
+      "verdict": "FAIL",
+      "suite": "coordination",
+      "numerator": null,
+      "denominator": null,
+      "ci95": [
+        0.4718,
+        0.6531
+      ],
+      "ci_method": "world-level cluster bootstrap (1000 resamples, percentile)"
+    },
+    {
+      "metric": "coordination.account.fpr",
+      "value": 0.0522,
+      "threshold": "<= 0.05",
+      "verdict": "FAIL",
+      "suite": "coordination",
+      "numerator": 176,
+      "denominator": 3372,
+      "ci95": [
+        0.0452,
+        0.0602
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.account.precision",
+      "value": 0.6,
+      "threshold": ">= 0.8",
+      "verdict": "FAIL",
+      "suite": "coordination",
+      "numerator": 264,
+      "denominator": 440,
+      "ci95": [
+        0.5535,
+        0.6447
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.account.recall",
+      "value": 0.5489,
+      "threshold": ">= 0.8",
+      "verdict": "FAIL",
+      "suite": "coordination",
+      "numerator": 264,
+      "denominator": 481,
+      "ci95": [
+        0.5042,
+        0.5928
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.group.fpr.organic_burst",
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "verdict": "PASS",
+      "suite": "coordination",
+      "numerator": 0,
+      "denominator": 32,
+      "ci95": [
+        0.0,
+        0.1072
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.group.fpr.organic_quote",
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "verdict": "PASS",
+      "suite": "coordination",
+      "numerator": 0,
+      "denominator": 23,
+      "ci95": [
+        0.0,
+        0.1431
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.group.fpr.wire_syndication",
+      "value": 1.0,
+      "threshold": "<= 0.1",
+      "verdict": "FAIL",
+      "suite": "coordination",
+      "numerator": 30,
+      "denominator": 30,
+      "ci95": [
+        0.8865,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.group.negative_control_fpr",
+      "value": 0.3529,
+      "threshold": "<= 0.1",
+      "verdict": "FAIL",
+      "suite": "coordination",
+      "numerator": 30,
+      "denominator": 85,
+      "ci95": [
+        0.2597,
+        0.4589
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.group.positive_recall",
+      "value": 0.5312,
+      "threshold": ">= 0.8",
+      "verdict": "FAIL",
+      "suite": "coordination",
+      "numerator": 34,
+      "denominator": 64,
+      "ci95": [
+        0.4107,
+        0.6482
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.group.recall.heavy_edit",
+      "value": 0.0,
+      "threshold": "report_only",
+      "verdict": "REPORT_ONLY",
+      "suite": "coordination",
+      "numerator": 0,
+      "denominator": 18,
+      "ci95": [
+        0.0,
+        0.1759
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.group.recall.light_edit",
+      "value": 0.7222,
+      "threshold": ">= 0.7",
+      "verdict": "PASS",
+      "suite": "coordination",
+      "numerator": 13,
+      "denominator": 18,
+      "ci95": [
+        0.4913,
+        0.875
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.group.recall.loose_jitter",
+      "value": 0.5625,
+      "threshold": ">= 0.7",
+      "verdict": "FAIL",
+      "suite": "coordination",
+      "numerator": 9,
+      "denominator": 16,
+      "ci95": [
+        0.3318,
+        0.769
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.world.alarm_fpr",
+      "value": 1.0,
+      "threshold": "<= 0.2",
+      "verdict": "FAIL",
+      "suite": "coordination",
+      "numerator": 9,
+      "denominator": 9,
+      "ci95": [
+        0.7009,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.world.alarm_recall",
+      "value": 1.0,
+      "threshold": ">= 0.9",
+      "verdict": "PASS",
+      "suite": "coordination",
+      "numerator": 31,
+      "denominator": 31,
+      "ci95": [
+        0.8897,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "lifecycle.formula_fields.accuracy",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "lifecycle",
+      "numerator": 80,
+      "denominator": 80,
+      "ci95": [
+        0.9542,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "lifecycle.peak_day.accuracy",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "lifecycle",
+      "numerator": 80,
+      "denominator": 80,
+      "ci95": [
+        0.9542,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "lifecycle.peak_volume.accuracy",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "lifecycle",
+      "numerator": 80,
+      "denominator": 80,
+      "ci95": [
+        0.9542,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "lifecycle.phase_vs_generative.accuracy",
+      "value": 1.0,
+      "threshold": ">= 0.8",
+      "verdict": "PASS",
+      "suite": "lifecycle",
+      "numerator": 80,
+      "denominator": 80,
+      "ci95": [
+        0.9542,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "network.betweenness.max_abs_error_vs_strength_semantics",
+      "value": 5e-05,
+      "threshold": "<= 0.001",
+      "verdict": "PASS",
+      "suite": "network",
+      "numerator": null,
+      "denominator": 25,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "network.closeness.max_abs_error",
+      "value": 5e-05,
+      "threshold": "<= 0.001",
+      "verdict": "PASS",
+      "suite": "network",
+      "numerator": null,
+      "denominator": 25,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "network.communities.component_purity",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "network",
+      "numerator": 235,
+      "denominator": 235,
+      "ci95": [
+        0.9839,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "network.communities.nmi_vs_planted",
+      "value": 0.9772,
+      "threshold": ">= 0.8",
+      "verdict": "PASS",
+      "suite": "network",
+      "numerator": null,
+      "denominator": 25,
+      "ci95": [
+        0.9635,
+        0.9884
+      ],
+      "ci_method": "graph-level bootstrap of the mean"
+    },
+    {
+      "metric": "network.degree.max_abs_error",
+      "value": 5e-05,
+      "threshold": "<= 0.001",
+      "verdict": "PASS",
+      "suite": "network",
+      "numerator": null,
+      "denominator": 25,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "network.eigenvector.max_abs_error_vs_numpy_reference",
+      "value": null,
+      "threshold": {
+        "max": 0.001
+      },
+      "verdict": "NOT_COMPUTABLE",
+      "suite": "network",
+      "numerator": null,
+      "denominator": 0,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "network.pagerank.max_abs_error",
+      "value": 5.6e-05,
+      "threshold": "<= 0.001",
+      "verdict": "PASS",
+      "suite": "network",
+      "numerator": null,
+      "denominator": 25,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "propagation.epistemic_caveat_present.rate",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "propagation",
+      "numerator": 150,
+      "denominator": 150,
+      "ci95": [
+        0.975,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "propagation.inferred_true_origin.accuracy",
+      "value": 0.7,
+      "threshold": "report_only",
+      "verdict": "REPORT_ONLY",
+      "suite": "propagation",
+      "numerator": 105,
+      "denominator": 150,
+      "ci95": [
+        0.6224,
+        0.7676
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "propagation.observed_first_platform.accuracy",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "propagation",
+      "numerator": 150,
+      "denominator": 150,
+      "ci95": [
+        0.975,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "propagation.observed_lag.max_abs_error_hours",
+      "value": 0.05,
+      "threshold": "<= 0.051",
+      "verdict": "PASS",
+      "suite": "propagation",
+      "numerator": null,
+      "denominator": 150,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "propagation.observed_sequence.accuracy",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "propagation",
+      "numerator": 150,
+      "denominator": 150,
+      "ci95": [
+        0.975,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "robustness.graceful_rate",
+      "value": 0.9907,
+      "threshold": ">= 0.95",
+      "verdict": "PASS",
+      "suite": "robustness",
+      "numerator": 107,
+      "denominator": 108,
+      "ci95": [
+        0.9494,
+        0.9984
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "robustness.timestamp_cases.graceful_rate",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "robustness",
+      "numerator": 35,
+      "denominator": 35,
+      "ci95": [
+        0.9011,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "scoping.cross_investigation_leaks",
+      "value": 0,
+      "threshold": "<= 0",
+      "verdict": "PASS",
+      "suite": "scoping",
+      "numerator": null,
+      "denominator": null,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "scoping.provenance.precision",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "scoping",
+      "numerator": 500,
+      "denominator": 500,
+      "ci95": [
+        0.9924,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "scoping.provenance.recall",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "scoping",
+      "numerator": 500,
+      "denominator": 500,
+      "ci95": [
+        0.9924,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "scoping.relevance.precision",
+      "value": 0.828,
+      "threshold": ">= 0.9",
+      "verdict": "FAIL",
+      "suite": "scoping",
+      "numerator": 414,
+      "denominator": 500,
+      "ci95": [
+        0.7925,
+        0.8585
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "scoping.synthetic_leaks",
+      "value": 0,
+      "threshold": "<= 0",
+      "verdict": "PASS",
+      "suite": "scoping",
+      "numerator": null,
+      "denominator": null,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "syndication.category.accuracy",
+      "value": 0.8125,
+      "threshold": ">= 0.85",
+      "verdict": "FAIL",
+      "suite": "syndication",
+      "numerator": 481,
+      "denominator": 592,
+      "ci95": [
+        0.7791,
+        0.8419
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "syndication.cluster.pairwise_f1",
+      "value": 0.7548,
+      "threshold": ">= 0.85",
+      "verdict": "FAIL",
+      "suite": "syndication",
+      "numerator": null,
+      "denominator": null,
+      "ci95": [
+        0.739,
+        0.7726
+      ],
+      "ci_method": "world-level cluster bootstrap (1000 resamples, percentile)"
+    },
+    {
+      "metric": "syndication.cluster.pairwise_precision",
+      "value": 1.0,
+      "threshold": ">= 0.9",
+      "verdict": "PASS",
+      "suite": "syndication",
+      "numerator": 3844,
+      "denominator": 3844,
+      "ci95": [
+        0.999,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "syndication.cluster.pairwise_recall",
+      "value": 0.6062,
+      "threshold": ">= 0.85",
+      "verdict": "FAIL",
+      "suite": "syndication",
+      "numerator": 3844,
+      "denominator": 6341,
+      "ci95": [
+        0.5941,
+        0.6182
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "syndication.corroboration.mean_abs_relative_error",
+      "value": 0.888,
+      "threshold": "<= 0.1",
+      "verdict": "FAIL",
+      "suite": "syndication",
+      "numerator": null,
+      "denominator": 15,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "syndication.ingest_hash.exact_copy_recall",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "syndication",
+      "numerator": 991,
+      "denominator": 991,
+      "ci95": [
+        0.9961,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "syndication.ingest_hash.format_variant_recall",
+      "value": 0.0,
+      "threshold": "report_only",
+      "verdict": "REPORT_ONLY",
+      "suite": "syndication",
+      "numerator": 0,
+      "denominator": 1380,
+      "ci95": [
+        0.0,
+        0.0028
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "syndication.ingest_hash.pairwise_precision",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "syndication",
+      "numerator": 991,
+      "denominator": 991,
+      "ci95": [
+        0.9961,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "temporal.acceleration.exact_match_rate",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "temporal",
+      "numerator": 120,
+      "denominator": 120,
+      "ci95": [
+        0.969,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "temporal.publication_not_ingestion.rate",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "temporal",
+      "numerator": 120,
+      "denominator": 120,
+      "ci95": [
+        0.969,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "temporal.status.exact_match_rate",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "temporal",
+      "numerator": 120,
+      "denominator": 120,
+      "ci95": [
+        0.969,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "temporal.velocity.exact_match_rate",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "temporal",
+      "numerator": 120,
+      "denominator": 120,
+      "ci95": [
+        0.969,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "temporal.window_counts.exact_match_rate",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "temporal",
+      "numerator": 120,
+      "denominator": 120,
+      "ci95": [
+        0.969,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "themes.default_k.nmi",
+      "value": 0.8147,
+      "threshold": "report_only",
+      "verdict": "REPORT_ONLY",
+      "suite": "themes",
+      "numerator": null,
+      "denominator": 20,
+      "ci95": [
+        0.7652,
+        0.8535
+      ],
+      "ci_method": "world-level bootstrap of the mean"
+    },
+    {
+      "metric": "themes.oracle_k.collision_merge_rate",
+      "value": 0.225,
+      "threshold": "<= 0.2",
+      "verdict": "FAIL",
+      "suite": "themes",
+      "numerator": 18,
+      "denominator": 80,
+      "ci95": [
+        0.1473,
+        0.3279
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "themes.oracle_k.nmi",
+      "value": 0.8089,
+      "threshold": ">= 0.6",
+      "verdict": "PASS",
+      "suite": "themes",
+      "numerator": null,
+      "denominator": 20,
+      "ci95": [
+        0.7648,
+        0.8455
+      ],
+      "ci_method": "world-level bootstrap of the mean"
+    },
+    {
+      "metric": "themes.oracle_k.purity",
+      "value": 0.861,
+      "threshold": ">= 0.75",
+      "verdict": "PASS",
+      "suite": "themes",
+      "numerator": null,
+      "denominator": 20,
+      "ci95": [
+        0.829,
+        0.8857
+      ],
+      "ci_method": "world-level bootstrap of the mean"
+    },
+    {
+      "metric": "reproducibility.identical_metrics",
+      "value": 1,
+      "threshold": ">= 1",
+      "verdict": "PASS",
+      "suite": "reproducibility",
+      "numerator": 10,
+      "denominator": 10
+    }
+  ],
+  "summary": {
+    "PASS": 38,
+    "FAIL": 15,
+    "REPORT_ONLY": 4,
+    "NOT_MEASURED": 0,
+    "NOT_COMPUTABLE": 1,
+    "UNDECLARED": 0
+  },
+  "failed_metrics": [
+    "coordination.account.f1",
+    "coordination.account.fpr",
+    "coordination.account.precision",
+    "coordination.account.recall",
+    "coordination.group.fpr.wire_syndication",
+    "coordination.group.negative_control_fpr",
+    "coordination.group.positive_recall",
+    "coordination.group.recall.loose_jitter",
+    "coordination.world.alarm_fpr",
+    "scoping.relevance.precision",
+    "syndication.category.accuracy",
+    "syndication.cluster.pairwise_f1",
+    "syndication.cluster.pairwise_recall",
+    "syndication.corroboration.mean_abs_relative_error",
+    "themes.oracle_k.collision_merge_rate"
+  ],
+  "development_verdicts_informational_only": [
+    {
+      "metric": "citations.invalid_rejection_recall",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "citations",
+      "numerator": 144,
+      "denominator": 144,
+      "ci95": [
+        0.974,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "citations.sanitization_correct_rate",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "citations",
+      "numerator": 58,
+      "denominator": 58,
+      "ci95": [
+        0.9379,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "citations.valid_acceptance_rate",
+      "value": 1.0,
+      "threshold": ">= 0.99",
+      "verdict": "PASS",
+      "suite": "citations",
+      "numerator": 39,
+      "denominator": 39,
+      "ci95": [
+        0.9103,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.account.f1",
+      "value": 0.6531,
+      "threshold": ">= 0.8",
+      "verdict": "FAIL",
+      "suite": "coordination",
+      "numerator": null,
+      "denominator": null,
+      "ci95": [
+        0.4277,
+        0.781
+      ],
+      "ci_method": "world-level cluster bootstrap (1000 resamples, percentile)"
+    },
+    {
+      "metric": "coordination.account.fpr",
+      "value": 0.0464,
+      "threshold": "<= 0.05",
+      "verdict": "PASS",
+      "suite": "coordination",
+      "numerator": 30,
+      "denominator": 646,
+      "ci95": [
+        0.0327,
+        0.0655
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.account.precision",
+      "value": 0.6809,
+      "threshold": ">= 0.8",
+      "verdict": "FAIL",
+      "suite": "coordination",
+      "numerator": 64,
+      "denominator": 94,
+      "ci95": [
+        0.5811,
+        0.7664
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.account.recall",
+      "value": 0.6275,
+      "threshold": ">= 0.8",
+      "verdict": "FAIL",
+      "suite": "coordination",
+      "numerator": 64,
+      "denominator": 102,
+      "ci95": [
+        0.5306,
+        0.7151
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.group.fpr.organic_burst",
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "verdict": "PASS",
+      "suite": "coordination",
+      "numerator": 0,
+      "denominator": 7,
+      "ci95": [
+        0.0,
+        0.3543
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.group.fpr.organic_quote",
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "verdict": "PASS",
+      "suite": "coordination",
+      "numerator": 0,
+      "denominator": 4,
+      "ci95": [
+        0.0,
+        0.4899
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.group.fpr.wire_syndication",
+      "value": 1.0,
+      "threshold": "<= 0.1",
+      "verdict": "FAIL",
+      "suite": "coordination",
+      "numerator": 7,
+      "denominator": 7,
+      "ci95": [
+        0.6457,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.group.negative_control_fpr",
+      "value": 0.3889,
+      "threshold": "<= 0.1",
+      "verdict": "FAIL",
+      "suite": "coordination",
+      "numerator": 7,
+      "denominator": 18,
+      "ci95": [
+        0.2031,
+        0.6138
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.group.positive_recall",
+      "value": 0.6471,
+      "threshold": ">= 0.8",
+      "verdict": "FAIL",
+      "suite": "coordination",
+      "numerator": 11,
+      "denominator": 17,
+      "ci95": [
+        0.413,
+        0.8269
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.group.recall.heavy_edit",
+      "value": 0.0,
+      "threshold": "report_only",
+      "verdict": "REPORT_ONLY",
+      "suite": "coordination",
+      "numerator": 0,
+      "denominator": 6,
+      "ci95": [
+        0.0,
+        0.3903
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.group.recall.light_edit",
+      "value": 1.0,
+      "threshold": ">= 0.7",
+      "verdict": "PASS",
+      "suite": "coordination",
+      "numerator": 3,
+      "denominator": 3,
+      "ci95": [
+        0.4385,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.group.recall.loose_jitter",
+      "value": 1.0,
+      "threshold": ">= 0.7",
+      "verdict": "PASS",
+      "suite": "coordination",
+      "numerator": 4,
+      "denominator": 4,
+      "ci95": [
+        0.5101,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.world.alarm_fpr",
+      "value": 1.0,
+      "threshold": "<= 0.2",
+      "verdict": "FAIL",
+      "suite": "coordination",
+      "numerator": 3,
+      "denominator": 3,
+      "ci95": [
+        0.4385,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "coordination.world.alarm_recall",
+      "value": 1.0,
+      "threshold": ">= 0.9",
+      "verdict": "PASS",
+      "suite": "coordination",
+      "numerator": 9,
+      "denominator": 9,
+      "ci95": [
+        0.7009,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "lifecycle.formula_fields.accuracy",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "lifecycle",
+      "numerator": 20,
+      "denominator": 20,
+      "ci95": [
+        0.8389,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "lifecycle.peak_day.accuracy",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "lifecycle",
+      "numerator": 20,
+      "denominator": 20,
+      "ci95": [
+        0.8389,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "lifecycle.peak_volume.accuracy",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "lifecycle",
+      "numerator": 20,
+      "denominator": 20,
+      "ci95": [
+        0.8389,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "lifecycle.phase_vs_generative.accuracy",
+      "value": 1.0,
+      "threshold": ">= 0.8",
+      "verdict": "PASS",
+      "suite": "lifecycle",
+      "numerator": 20,
+      "denominator": 20,
+      "ci95": [
+        0.8389,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "network.betweenness.max_abs_error_vs_strength_semantics",
+      "value": 4.9e-05,
+      "threshold": "<= 0.001",
+      "verdict": "PASS",
+      "suite": "network",
+      "numerator": null,
+      "denominator": 6,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "network.closeness.max_abs_error",
+      "value": 4.9e-05,
+      "threshold": "<= 0.001",
+      "verdict": "PASS",
+      "suite": "network",
+      "numerator": null,
+      "denominator": 6,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "network.communities.component_purity",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "network",
+      "numerator": 31,
+      "denominator": 31,
+      "ci95": [
+        0.8897,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "network.communities.nmi_vs_planted",
+      "value": 0.9769,
+      "threshold": ">= 0.8",
+      "verdict": "PASS",
+      "suite": "network",
+      "numerator": null,
+      "denominator": 6,
+      "ci95": [
+        0.9528,
+        1.0
+      ],
+      "ci_method": "graph-level bootstrap of the mean"
+    },
+    {
+      "metric": "network.degree.max_abs_error",
+      "value": 4.7e-05,
+      "threshold": "<= 0.001",
+      "verdict": "PASS",
+      "suite": "network",
+      "numerator": null,
+      "denominator": 6,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "network.eigenvector.max_abs_error_vs_numpy_reference",
+      "value": null,
+      "threshold": {
+        "max": 0.001
+      },
+      "verdict": "NOT_COMPUTABLE",
+      "suite": "network",
+      "numerator": null,
+      "denominator": 0,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "network.pagerank.max_abs_error",
+      "value": 5e-05,
+      "threshold": "<= 0.001",
+      "verdict": "PASS",
+      "suite": "network",
+      "numerator": null,
+      "denominator": 6,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "propagation.epistemic_caveat_present.rate",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "propagation",
+      "numerator": 30,
+      "denominator": 30,
+      "ci95": [
+        0.8865,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "propagation.inferred_true_origin.accuracy",
+      "value": 0.8667,
+      "threshold": "report_only",
+      "verdict": "REPORT_ONLY",
+      "suite": "propagation",
+      "numerator": 26,
+      "denominator": 30,
+      "ci95": [
+        0.7032,
+        0.9469
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "propagation.observed_first_platform.accuracy",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "propagation",
+      "numerator": 30,
+      "denominator": 30,
+      "ci95": [
+        0.8865,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "propagation.observed_lag.max_abs_error_hours",
+      "value": 0.0496,
+      "threshold": "<= 0.051",
+      "verdict": "PASS",
+      "suite": "propagation",
+      "numerator": null,
+      "denominator": 30,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "propagation.observed_sequence.accuracy",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "propagation",
+      "numerator": 30,
+      "denominator": 30,
+      "ci95": [
+        0.8865,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "robustness.graceful_rate",
+      "value": 0.9907,
+      "threshold": ">= 0.95",
+      "verdict": "PASS",
+      "suite": "robustness",
+      "numerator": 107,
+      "denominator": 108,
+      "ci95": [
+        0.9494,
+        0.9984
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "robustness.timestamp_cases.graceful_rate",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "robustness",
+      "numerator": 35,
+      "denominator": 35,
+      "ci95": [
+        0.9011,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "scoping.cross_investigation_leaks",
+      "value": 0,
+      "threshold": "<= 0",
+      "verdict": "PASS",
+      "suite": "scoping",
+      "numerator": null,
+      "denominator": null,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "scoping.provenance.precision",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "scoping",
+      "numerator": 103,
+      "denominator": 103,
+      "ci95": [
+        0.964,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "scoping.provenance.recall",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "scoping",
+      "numerator": 103,
+      "denominator": 103,
+      "ci95": [
+        0.964,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "scoping.relevance.precision",
+      "value": 0.7961,
+      "threshold": ">= 0.9",
+      "verdict": "FAIL",
+      "suite": "scoping",
+      "numerator": 82,
+      "denominator": 103,
+      "ci95": [
+        0.7083,
+        0.8626
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "scoping.synthetic_leaks",
+      "value": 0,
+      "threshold": "<= 0",
+      "verdict": "PASS",
+      "suite": "scoping",
+      "numerator": null,
+      "denominator": null,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "syndication.category.accuracy",
+      "value": 0.8532,
+      "threshold": ">= 0.85",
+      "verdict": "PASS",
+      "suite": "syndication",
+      "numerator": 93,
+      "denominator": 109,
+      "ci95": [
+        0.7748,
+        0.9076
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "syndication.cluster.pairwise_f1",
+      "value": 0.8859,
+      "threshold": ">= 0.85",
+      "verdict": "PASS",
+      "suite": "syndication",
+      "numerator": null,
+      "denominator": null,
+      "ci95": [
+        0.8802,
+        0.8943
+      ],
+      "ci_method": "world-level cluster bootstrap (1000 resamples, percentile)"
+    },
+    {
+      "metric": "syndication.cluster.pairwise_precision",
+      "value": 1.0,
+      "threshold": ">= 0.9",
+      "verdict": "PASS",
+      "suite": "syndication",
+      "numerator": 633,
+      "denominator": 633,
+      "ci95": [
+        0.994,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "syndication.cluster.pairwise_recall",
+      "value": 0.7952,
+      "threshold": ">= 0.85",
+      "verdict": "FAIL",
+      "suite": "syndication",
+      "numerator": 633,
+      "denominator": 796,
+      "ci95": [
+        0.7658,
+        0.8218
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "syndication.corroboration.mean_abs_relative_error",
+      "value": 0.3517,
+      "threshold": "<= 0.1",
+      "verdict": "FAIL",
+      "suite": "syndication",
+      "numerator": null,
+      "denominator": 4,
+      "ci95": null,
+      "ci_method": null
+    },
+    {
+      "metric": "syndication.ingest_hash.exact_copy_recall",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "syndication",
+      "numerator": 211,
+      "denominator": 211,
+      "ci95": [
+        0.9821,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "syndication.ingest_hash.format_variant_recall",
+      "value": 0.0,
+      "threshold": "report_only",
+      "verdict": "REPORT_ONLY",
+      "suite": "syndication",
+      "numerator": 0,
+      "denominator": 185,
+      "ci95": [
+        0.0,
+        0.0203
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "syndication.ingest_hash.pairwise_precision",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "syndication",
+      "numerator": 211,
+      "denominator": 211,
+      "ci95": [
+        0.9821,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "temporal.acceleration.exact_match_rate",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "temporal",
+      "numerator": 30,
+      "denominator": 30,
+      "ci95": [
+        0.8865,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "temporal.publication_not_ingestion.rate",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "temporal",
+      "numerator": 30,
+      "denominator": 30,
+      "ci95": [
+        0.8865,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "temporal.status.exact_match_rate",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "temporal",
+      "numerator": 30,
+      "denominator": 30,
+      "ci95": [
+        0.8865,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "temporal.velocity.exact_match_rate",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "temporal",
+      "numerator": 30,
+      "denominator": 30,
+      "ci95": [
+        0.8865,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "temporal.window_counts.exact_match_rate",
+      "value": 1.0,
+      "threshold": ">= 0.999",
+      "verdict": "PASS",
+      "suite": "temporal",
+      "numerator": 30,
+      "denominator": 30,
+      "ci95": [
+        0.8865,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "themes.default_k.nmi",
+      "value": 0.8383,
+      "threshold": "report_only",
+      "verdict": "REPORT_ONLY",
+      "suite": "themes",
+      "numerator": null,
+      "denominator": 6,
+      "ci95": [
+        0.7582,
+        0.9175
+      ],
+      "ci_method": "world-level bootstrap of the mean"
+    },
+    {
+      "metric": "themes.oracle_k.collision_merge_rate",
+      "value": 0.1786,
+      "threshold": "<= 0.2",
+      "verdict": "PASS",
+      "suite": "themes",
+      "numerator": 5,
+      "denominator": 28,
+      "ci95": [
+        0.0788,
+        0.3559
+      ],
+      "ci_method": "wilson"
+    },
+    {
+      "metric": "themes.oracle_k.nmi",
+      "value": 0.8504,
+      "threshold": ">= 0.6",
+      "verdict": "PASS",
+      "suite": "themes",
+      "numerator": null,
+      "denominator": 6,
+      "ci95": [
+        0.7712,
+        0.9249
+      ],
+      "ci_method": "world-level bootstrap of the mean"
+    },
+    {
+      "metric": "themes.oracle_k.purity",
+      "value": 0.8638,
+      "threshold": ">= 0.75",
+      "verdict": "PASS",
+      "suite": "themes",
+      "numerator": null,
+      "denominator": 6,
+      "ci95": [
+        0.7986,
+        0.9292
+      ],
+      "ci_method": "world-level bootstrap of the mean"
+    }
+  ],
+  "reproducibility": {
+    "method": "held-out split executed twice in the same process with fresh in-memory databases; canonical JSON of all suite results compared (timings excluded)",
+    "identical": true,
+    "differing_suites": []
+  },
+  "legacy_m3_curated_scenarios": {
+    "benchmark_scenario_count": 14,
+    "database_isolation": "sqlite:///:memory:",
+    "fixtures_loaded": {
+      "appearances_created": 110,
+      "documents_created": 103,
+      "evidence_created": 5,
+      "scenarios_loaded": 14
+    },
+    "overall_status": "FAIL",
+    "phases": {
+      "scenario_expectations": {
+        "agreement_rate": 0.8651,
+        "agreements": 109,
+        "comparisons": 126,
+        "fields": {
+          "expected_acceleration_status": {
+            "agree": 6,
+            "agreement_rate": 0.4286,
+            "disagreements": [
+              {
+                "expected": "unavailable",
+                "observed": "insufficient_history",
+                "scenario": "SCN-04"
+              },
+              {
+                "expected": "unavailable",
+                "observed": "insufficient_history",
+                "scenario": "SCN-05"
+              },
+              {
+                "expected": "insufficient_history",
+                "observed": "unavailable",
+                "scenario": "SCN-06"
+              },
+              {
+                "expected": "insufficient_history",
+                "observed": "unavailable",
+                "scenario": "SCN-07"
+              },
+              {
+                "expected": "insufficient_history",
+                "observed": "unavailable",
+                "scenario": "SCN-08"
+              },
+              {
+                "expected": "insufficient_history",
+                "observed": "unavailable",
+                "scenario": "SCN-10"
+              },
+              {
+                "expected": "insufficient_history",
+                "observed": "unavailable",
+                "scenario": "SCN-11"
+              },
+              {
+                "expected": "insufficient_history",
+                "observed": "unavailable",
+                "scenario": "SCN-12"
+              }
+            ],
+            "total": 14
+          },
+          "expected_contradiction_present": {
+            "agree": 14,
+            "agreement_rate": 1.0,
+            "disagreements": [],
+            "total": 14
+          },
+          "expected_evidence_grounded": {
+            "agree": 14,
+            "agreement_rate": 1.0,
+            "disagreements": [],
+            "total": 14
+          },
+          "expected_platform_count": {
+            "agree": 14,
+            "agreement_rate": 1.0,
+            "disagreements": [],
+            "total": 14
+          },
+          "expected_publisher_count": {
+            "agree": 13,
+            "agreement_rate": 0.9286,
+            "disagreements": [
+              {
+                "expected": 4,
+                "observed": 6,
+                "scenario": "SCN-02"
+              }
+            ],
+            "total": 14
+          },
+          "expected_synthetic_isolated": {
+            "agree": 14,
+            "agreement_rate": 1.0,
+            "disagreements": [],
+            "total": 14
+          },
+          "expected_temporal_status": {
+            "agree": 12,
+            "agreement_rate": 0.8571,
+            "disagreements": [
+              {
+                "expected": "inactive",
+                "observed": {
+                  "recent_volume": 3,
+                  "sample": "sparse",
+                  "velocity": null,
+                  "velocity_status": "newly_observed"
+                },
+                "scenario": "SCN-13"
+              },
+              {
+                "expected": "inactive",
+                "observed": {
+                  "recent_volume": 3,
+                  "sample": "sparse",
+                  "velocity": null,
+                  "velocity_status": "newly_observed"
+                },
+                "scenario": "SCN-14"
+              }
+            ],
+            "total": 14
+          },
+          "expected_unique_story_count": {
+            "agree": 14,
+            "agreement_rate": 1.0,
+            "disagreements": [],
+            "total": 14
+          },
+          "expected_velocity_direction": {
+            "agree": 8,
+            "agreement_rate": 0.5714,
+            "disagreements": [
+              {
+                "expected": null,
+                "observed": "positive",
+                "scenario": "SCN-07"
+              },
+              {
+                "expected": null,
+                "observed": "positive",
+                "scenario": "SCN-08"
+              },
+              {
+                "expected": null,
+                "observed": "positive",
+                "scenario": "SCN-09"
+              },
+              {
+                "expected": null,
+                "observed": "positive",
+                "scenario": "SCN-10"
+              },
+              {
+                "expected": null,
+                "observed": "positive",
+                "scenario": "SCN-13"
+              },
+              {
+                "expected": null,
+                "observed": "positive",
+                "scenario": "SCN-14"
+              }
+            ],
+            "total": 14
+          }
+        },
+        "not_machine_checked": [
+          "expected_relevance (used by scoping phase)",
+          "expected_investigation_scope_included (provenance, circular)",
+          "sample_size_category"
+        ],
+        "phase": "Scenario expectation agreement (expected_* fields vs platform output)",
+        "status": "FAIL"
+      },
+      "scoping": {
+        "accuracy": 0.9612,
+        "actual_scoped_count": 97,
+        "cross_investigation_isolated": true,
+        "cross_investigation_leaked_count": 0,
+        "empty_investigation_handled_safely": true,
+        "expected_excluded_count": 10,
+        "expected_included_count": 93,
+        "false_negatives": 0,
+        "false_positives": 4,
+        "headline_ground_truth": "relevance (scenario.expected_relevance)",
+        "phase": "Phase 2: Investigation Relevance & Scoping",
+        "precision": 0.9588,
+        "provenance": {
+          "accuracy": 1.0,
+          "expected_included_count": 97,
+          "false_negative_examples": [],
+          "false_negatives": 0,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "note": "Circular plumbing check: ground truth is the investigation_id written by the fixture loader.",
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_negatives": 6,
+          "true_positives": 97
+        },
+        "recall": 1.0,
+        "relevance": {
+          "accuracy": 0.9612,
+          "expected_included_count": 93,
+          "false_negative_examples": [],
+          "false_negatives": 0,
+          "false_positive_examples": [
+            {
+              "doc_id": 701,
+              "scenario": "SCN-07"
+            },
+            {
+              "doc_id": 702,
+              "scenario": "SCN-07"
+            },
+            {
+              "doc_id": 703,
+              "scenario": "SCN-07"
+            },
+            {
+              "doc_id": 704,
+              "scenario": "SCN-07"
+            }
+          ],
+          "false_positives": 4,
+          "note": "Ground truth is scenario.expected_relevance. Scoping is provenance-based and has no relevance filter, so keyword-collision documents collected under the investigation are false positives.",
+          "precision": 0.9588,
+          "recall": 1.0,
+          "true_negatives": 6,
+          "true_positives": 93
+        },
+        "status": "FAIL",
+        "synthetic_fixtures_isolated": true,
+        "synthetic_fixtures_leaked_count": 0,
+        "target_investigation_id": 3,
+        "total_benchmark_documents": 103,
+        "true_negatives": 6,
+        "true_positives": 93
+      },
+      "temporal": {
+        "details": {
+          "SCN-01_sustained": {
+            "details": {
+              "acceleration": 0.0,
+              "acceleration_display": "+0",
+              "acceleration_status": "measured",
+              "cluster_id": 0,
+              "cross_platform_count": 1,
+              "data_sufficiency": "sufficient",
+              "document_ids": [
+                101,
+                102,
+                103,
+                104,
+                105,
+                106,
+                107,
+                108,
+                109
+              ],
+              "emerging_score": 0.194,
+              "exemplar_id": 101,
+              "exemplar_text": "Delegates convened to review multilateral export controls on dual-use semiconductor fabrication equipment.",
+              "keywords": [
+                "semiconductor",
+                "export",
+                "equipment",
+                "semiconductor export",
+                "dual",
+                "dual use"
+              ],
+              "novelty_ratio": 0.333,
+              "platforms": [
+                "Google News"
+              ],
+              "prior_volume": 3,
+              "recent_volume": 3,
+              "sample_size_status": "adequate",
+              "syndication_ratio": 1.0,
+              "title": "Semiconductor / Export / Equipment",
+              "total_volume": 9,
+              "unique_stories": 9,
+              "velocity": 0.0,
+              "velocity_display": "+0.0x",
+              "velocity_status": "measured",
+              "volume_delta": 0
+            },
+            "expectation": "velocity ~0.0x, volume_delta=0, acceleration=0",
+            "passed": true
+          },
+          "SCN-02_emerging": {
+            "details": {
+              "acceleration": 5.0,
+              "acceleration_display": "+5",
+              "acceleration_status": "measured",
+              "cluster_id": 0,
+              "cross_platform_count": 1,
+              "data_sufficiency": "sufficient",
+              "document_ids": [
+                201,
+                202,
+                203,
+                204,
+                205,
+                206,
+                207,
+                208,
+                209,
+                210,
+                211,
+                212,
+                213,
+                214
+              ],
+              "emerging_score": 0.508,
+              "exemplar_id": 201,
+              "exemplar_text": "Border officials noted preliminary inquiries into transshipment routes for high-end AI processors.",
+              "keywords": [
+                "across",
+                "across maritime",
+                "ai semiconductor",
+                "batch",
+                "coordinated",
+                "coordinated raids"
+              ],
+              "novelty_ratio": 0.714,
+              "platforms": [
+                "Google News"
+              ],
+              "prior_volume": 3,
+              "recent_volume": 10,
+              "sample_size_status": "adequate",
+              "syndication_ratio": 1.0,
+              "title": "Across / Across Maritime / Ai Semiconductor",
+              "total_volume": 14,
+              "unique_stories": 14,
+              "velocity": 2.33,
+              "velocity_display": "+2.3x",
+              "velocity_status": "measured",
+              "volume_delta": 7
+            },
+            "expectation": "velocity >= 2.0x, acceleration > 0, novelty > 0.6",
+            "passed": true
+          },
+          "SCN-03_high_volume_stable": {
+            "details": {
+              "acceleration": 0.0,
+              "acceleration_display": "+0",
+              "acceleration_status": "measured",
+              "cluster_id": 0,
+              "cross_platform_count": 1,
+              "data_sufficiency": "sufficient",
+              "document_ids": [
+                301,
+                302,
+                303,
+                304,
+                305,
+                306,
+                307,
+                308,
+                309,
+                310,
+                311,
+                312,
+                313,
+                314,
+                315,
+                316,
+                317,
+                318,
+                319,
+                320,
+                321,
+                322,
+                323,
+                324,
+                325,
+                326,
+                327,
+                328,
+                329,
+                330
+              ],
+              "emerging_score": 0.257,
+              "exemplar_id": 301,
+              "exemplar_text": "Macroeconomic analysis of capital expenditure trends and fab tool procurement schedules across global semiconductor fabs series #301.",
+              "keywords": [
+                "across",
+                "across global",
+                "analysis",
+                "analysis of",
+                "capital",
+                "capital expenditure"
+              ],
+              "novelty_ratio": 0.333,
+              "platforms": [
+                "Google News"
+              ],
+              "prior_volume": 10,
+              "recent_volume": 10,
+              "sample_size_status": "adequate",
+              "syndication_ratio": 1.0,
+              "title": "Across / Across Global / Analysis",
+              "total_volume": 30,
+              "unique_stories": 30,
+              "velocity": 0.0,
+              "velocity_display": "+0.0x",
+              "velocity_status": "measured",
+              "volume_delta": 0
+            },
+            "expectation": "total_volume=30, velocity ~0.0x, acceleration=0",
+            "passed": true
+          },
+          "SCN-04_collection_burst": {
+            "details": {
+              "acceleration": null,
+              "acceleration_display": "N/A",
+              "acceleration_status": "insufficient_history",
+              "cluster_id": 0,
+              "cross_platform_count": 1,
+              "data_sufficiency": "sufficient",
+              "document_ids": [
+                401,
+                402,
+                403,
+                404,
+                405,
+                406,
+                407,
+                408,
+                409,
+                410,
+                411,
+                412
+              ],
+              "emerging_score": 0.119,
+              "exemplar_id": 401,
+              "exemplar_text": "Retrospective analysis of trade sanctions and export control administrative penalties #1.",
+              "keywords": [
+                "administrative",
+                "administrative penalties",
+                "analysis",
+                "analysis of",
+                "control",
+                "control administrative"
+              ],
+              "novelty_ratio": 0.0,
+              "platforms": [
+                "Google News"
+              ],
+              "prior_volume": 0,
+              "recent_volume": 0,
+              "sample_size_status": "adequate",
+              "syndication_ratio": 1.0,
+              "title": "Administrative / Administrative Penalties / Analysis",
+              "total_volume": 12,
+              "unique_stories": 12,
+              "velocity": null,
+              "velocity_display": "N/A",
+              "velocity_status": "inactive",
+              "volume_delta": 0
+            },
+            "expectation": "recent_volume=0, velocity_status='inactive', novelty=0.0",
+            "passed": true
+          },
+          "SCN-05_backfilled_historical": {
+            "details": {
+              "acceleration": null,
+              "acceleration_display": "N/A",
+              "acceleration_status": "insufficient_history",
+              "cluster_id": 0,
+              "cross_platform_count": 1,
+              "data_sufficiency": "sufficient",
+              "document_ids": [
+                501,
+                502,
+                503,
+                504,
+                505,
+                506
+              ],
+              "emerging_score": 0.101,
+              "exemplar_id": 501,
+              "exemplar_text": "Historical legislative summary and initial entity list determinations for advanced computing #1.",
+              "keywords": [
+                "advanced",
+                "advanced computing",
+                "computing",
+                "determinations",
+                "determinations advanced",
+                "entity"
+              ],
+              "novelty_ratio": 0.0,
+              "platforms": [
+                "Google News"
+              ],
+              "prior_volume": 0,
+              "recent_volume": 0,
+              "sample_size_status": "adequate",
+              "syndication_ratio": 1.0,
+              "title": "Advanced / Advanced Computing / Computing",
+              "total_volume": 6,
+              "unique_stories": 6,
+              "velocity": null,
+              "velocity_display": "N/A",
+              "velocity_status": "inactive",
+              "volume_delta": 0
+            },
+            "expectation": "recent=0, prior=0, velocity='inactive', novelty=0.0",
+            "passed": true
+          },
+          "SCN-06_syndication_tracking": {
+            "details": {
+              "acceleration": null,
+              "acceleration_display": "N/A",
+              "acceleration_status": "unavailable",
+              "cluster_id": 0,
+              "cross_platform_count": 1,
+              "data_sufficiency": "sufficient",
+              "document_ids": [
+                601,
+                602,
+                603,
+                604,
+                605,
+                606,
+                607,
+                608
+              ],
+              "emerging_score": 0.707,
+              "exemplar_id": 601,
+              "exemplar_text": "Trade regulator issues updated export licensing clarification for advanced lithography stepper optics.",
+              "keywords": [
+                "advanced",
+                "advanced lithography",
+                "clarification",
+                "clarification advanced",
+                "commerce",
+                "commerce department"
+              ],
+              "novelty_ratio": 1.0,
+              "platforms": [
+                "Google News"
+              ],
+              "prior_volume": 0,
+              "recent_volume": 8,
+              "sample_size_status": "adequate",
+              "syndication_ratio": 8.0,
+              "title": "Advanced / Advanced Lithography / Clarification",
+              "total_volume": 8,
+              "unique_stories": 1,
+              "velocity": null,
+              "velocity_display": "New",
+              "velocity_status": "newly_observed",
+              "volume_delta": 8
+            },
+            "expectation": "total_volume=8, unique_stories=1, syndication_ratio=8.0",
+            "passed": true
+          },
+          "SCN-10_sparse_cluster": {
+            "details": {
+              "acceleration": null,
+              "acceleration_display": "N/A",
+              "acceleration_status": "unavailable",
+              "cluster_id": 0,
+              "cross_platform_count": 1,
+              "data_sufficiency": "sufficient",
+              "document_ids": [
+                1001,
+                1002
+              ],
+              "emerging_score": 0.171,
+              "exemplar_id": 1001,
+              "exemplar_text": "Department issues narrow regulatory amendment on chemical precursor exports for power electronics.",
+              "keywords": [
+                "precursor",
+                "amendment",
+                "amendment chemical",
+                "chemical",
+                "chemical precursor",
+                "department"
+              ],
+              "novelty_ratio": 1.0,
+              "platforms": [
+                "Google News"
+              ],
+              "prior_volume": 0,
+              "recent_volume": 2,
+              "sample_size_status": "sparse",
+              "syndication_ratio": 1.0,
+              "title": "Precursor / Amendment / Amendment Chemical",
+              "total_volume": 2,
+              "unique_stories": 2,
+              "velocity": null,
+              "velocity_display": "New",
+              "velocity_status": "newly_observed",
+              "volume_delta": 2
+            },
+            "expectation": "total_volume=2, sample_size_status='sparse', emerging_score <= 0.40",
+            "passed": true
+          },
+          "insufficient_baseline_acceleration": {
+            "details": {
+              "acceleration": null,
+              "acceleration_display": "N/A",
+              "acceleration_status": "insufficient_history",
+              "cluster_id": 0,
+              "cross_platform_count": 1,
+              "data_sufficiency": "sufficient",
+              "document_ids": [
+                8801,
+                8802,
+                8803,
+                8804,
+                8805
+              ],
+              "emerging_score": 0.567,
+              "exemplar_id": 8801,
+              "exemplar_text": "Novel emerging technical specification disclosed",
+              "keywords": [
+                "disclosed",
+                "emerging",
+                "emerging technical",
+                "novel",
+                "novel emerging",
+                "specification"
+              ],
+              "novelty_ratio": 1.0,
+              "platforms": [
+                "Google News"
+              ],
+              "prior_volume": 0,
+              "recent_volume": 5,
+              "sample_size_status": "adequate",
+              "syndication_ratio": 1.0,
+              "title": "Disclosed / Emerging / Emerging Technical",
+              "total_volume": 5,
+              "unique_stories": 5,
+              "velocity": null,
+              "velocity_display": "New",
+              "velocity_status": "newly_observed",
+              "volume_delta": 5
+            },
+            "expectation": "acceleration=None, acceleration_display='N/A', status='insufficient_history'",
+            "passed": true
+          },
+          "malformed_timestamps_graceful_handling": {
+            "details": {
+              "acceleration": null,
+              "acceleration_display": "N/A",
+              "acceleration_status": "unavailable",
+              "cluster_id": 0,
+              "cross_platform_count": 1,
+              "data_sufficiency": "sufficient",
+              "document_ids": [
+                9901,
+                9902
+              ],
+              "emerging_score": 0.036,
+              "exemplar_id": 9901,
+              "exemplar_text": "Document with completely malformed timestamp string",
+              "keywords": [
+                "document",
+                "timestamp",
+                "document null",
+                "null",
+                "null publication",
+                "publication"
+              ],
+              "novelty_ratio": 0.0,
+              "platforms": [
+                "news"
+              ],
+              "prior_volume": 0,
+              "recent_volume": 0,
+              "sample_size_status": "sparse",
+              "syndication_ratio": 1.0,
+              "title": "Document / Timestamp / Document Null",
+              "total_volume": 2,
+              "unique_stories": 2,
+              "velocity": null,
+              "velocity_display": "N/A",
+              "velocity_status": "missing_timestamps",
+              "volume_delta": 0
+            },
+            "expectation": "graceful handling without exception, velocity='N/A', acceleration='N/A'",
+            "passed": true
+          }
+        },
+        "pass_rate": 1.0,
+        "phase": "Phase 3: Temporal Metrics Validation",
+        "status": "PASS",
+        "tests_passed": 9,
+        "tests_total": 9
+      },
+      "thematic": {
+        "details": {
+          "keyword_collision_separation": {
+            "false_semiconductor_matches": [],
+            "passed": true,
+            "s7_extracted_keywords": [
+              "chip",
+              "gaming",
+              "export",
+              "controls",
+              "crisp"
+            ]
+          },
+          "platform_vs_publisher_diversity": {
+            "passed": true,
+            "scn11_expected_platform_count": 1,
+            "scn11_expected_publisher_count": 6,
+            "scn11_platform_count": 1,
+            "scn12_expected_platform_count": 4,
+            "scn12_platform_count": 4
+          },
+          "publisher_name_exclusion": {
+            "extracted_keywords": [
+              [
+                "semiconductor",
+                0.594
+              ],
+              [
+                "advanced",
+                0.31
+              ],
+              [
+                "advanced lithography",
+                0.31
+              ],
+              [
+                "authorities",
+                0.31
+              ],
+              [
+                "authorities evaluate",
+                0.31
+              ],
+              [
+                "conduit",
+                0.31
+              ]
+            ],
+            "passed": true,
+            "publisher_leakage": []
+          }
+        },
+        "pass_rate": 1.0,
+        "phase": "Phase 5: Thematic Quality Evaluation",
+        "status": "PASS",
+        "tests_passed": 3,
+        "tests_total": 3
+      },
+      "traceability": {
+        "details": {
+          "authorized_citation_acceptance": {
+            "passed": true
+          },
+          "contradictory_evidence_preservation": {
+            "allegations_mislabelled_as_opposing": 0,
+            "both_evidence_tokens_validate": true,
+            "denial_denominator": 2,
+            "denial_detection_recall": 1.0,
+            "passed": true,
+            "stance_rows": [
+              {
+                "classifier_stance": "neutral_reporting",
+                "doc_id": 801,
+                "ground_truth_stance": "allegation",
+                "in_operational_scope": true
+              },
+              {
+                "classifier_stance": "neutral_reporting",
+                "doc_id": 802,
+                "ground_truth_stance": "allegation",
+                "in_operational_scope": true
+              },
+              {
+                "classifier_stance": "opposing",
+                "doc_id": 803,
+                "ground_truth_stance": "denial",
+                "in_operational_scope": true
+              },
+              {
+                "classifier_stance": "opposing",
+                "doc_id": 804,
+                "ground_truth_stance": "denial",
+                "in_operational_scope": true
+              }
+            ]
+          },
+          "foreign_investigation_evidence_rejected": {
+            "passed": true
+          },
+          "human_validation_boundary_preserved": {
+            "passed": true,
+            "service": "app.investigations.workflow.save_synthesis_as_finding",
+            "stored_evidence_ids": [
+              "EVID-000301"
+            ]
+          },
+          "invented_citation_rejection_and_sanitization": {
+            "passed": true
+          }
+        },
+        "pass_rate": 1.0,
+        "phase": "Phase 4: Evidence Traceability & Citation Integrity",
+        "status": "PASS",
+        "tests_passed": 5,
+        "tests_total": 5
+      }
+    },
+    "timestamp": "2026-10-10T17:57:42.077668+00:00"
+  }
+}
